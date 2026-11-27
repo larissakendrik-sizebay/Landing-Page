@@ -180,17 +180,24 @@
   root.dataset.ready = '1';
 
   /* Entrada só quando o bloco for rolado até a tela (sem timers: nada anima antes de o visitante chegar aqui).
-     IntersectionObserver + verificação na rolagem como reserva. */
-  function whenVisible(el, cb) {
-    var done = false, io = null;
+     IntersectionObserver + verificação na rolagem como reserva. Só "arma" depois que a página terminou de carregar
+     (imagens, fontes e o formulário do RD mudam a altura da página): assim um bloco que está longe não é tratado como
+     visível por causa de um layout ainda incompleto. A hero (early) não espera o carregamento completo. */
+  function whenVisible(el, cb, early) {
+    var done = false, io = null, armed = !!early;
     function inView() { var r = el.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight; return r.top < h * 0.88 && r.bottom > h * 0.05; }
-    function go() { if (done) return; done = true; if (io) io.disconnect(); window.removeEventListener('scroll', check); window.removeEventListener('resize', check); cb(); }
-    function check() { if (inView()) go(); }
+    function go() { if (done) return; done = true; if (io) io.disconnect(); window.removeEventListener('scroll', check, true); window.removeEventListener('resize', check); cb(); }
+    function check() { if (armed && inView()) go(); }
+    function arm() { armed = true; check(); }
+    if (!early) {
+      if (document.readyState === 'complete') setTimeout(arm, 500);
+      else window.addEventListener('load', function () { setTimeout(arm, 500); });
+    }
     if ('IntersectionObserver' in window) {
-      io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) go(); }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+      io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) check(); }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
       io.observe(el);
     }
-    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('scroll', check, { passive: true, capture: true });   // capture: também pega rolagem dentro de wrappers
     window.addEventListener('resize', check);
     check();
   }
