@@ -274,3 +274,4 @@ Figma: PT nó 1064:2 ("TYP PT") · EN nó 1067:3638 ("TYP EN"), no arquivo Landi
 - Só mexe em opacidade e posição (transform); não altera tamanho nem layout. O hover do botão do CSS do bloco 5 continua igual (testado: sobe 2px).
 - Anula a animação de entrada ao carregar que existia no CSS do bloco 5 (ela rodava fora da tela). O arquivo `05-css-rd.css` não precisa ser trocado.
 - Sem JS ou com "reduzir movimento": o card aparece normalmente.
+- **Seção com imagem de fundo (`#rd-section-mwxscreo`):** o mesmo componente copia a imagem de fundo da seção para um `::before` e a anima (fade + zoom suave de 1,14 para 1) quando a seção entra na tela; depois entram o card, o título, o formulário e o botão. A seção ganha `position: relative; isolation: isolate; clip-path: inset(0)` (sem mudar a altura nem o layout). Se a seção não tiver imagem de fundo, nada é feito nela.

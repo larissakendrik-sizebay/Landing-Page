@@ -3,12 +3,22 @@
   Cole este arquivo inteiro em um componente "HTML" do RD Station, em qualquer lugar da página
   (ele não mostra nada: só anima o card nativo do formulário quando o visitante rola até ele).
   Alvos (os mesmos do CSS do bloco 5):
-    card #rd-box-mwxs78b1 · título #rd-text-mwxu2l3a · formulário #rd-form-joq3m2m5
+    seção (imagem de fundo) #rd-section-mwxscreo · card #rd-box-mwxs78b1 · título #rd-text-mwxu2l3a · formulário #rd-form-joq3m2m5
   Só mexe em opacidade e posição (transform): não altera tamanho nem layout do formulário.
   Sem JS, ou com "reduzir movimento" ligado, o card aparece normalmente.
 ============================================================ -->
 
 <style>
+  /* Imagem de fundo da seção: a imagem original sai de cena e uma cópia dela (::before) entra com fade + zoom suave.
+     (só acontece quando o JS marca a seção com .cm27-fxs; sem JS a imagem fica como está) */
+  #rd-section-mwxscreo.cm27-fxs { position: relative; isolation: isolate; clip-path: inset(0); background-image: none !important; }
+  #rd-section-mwxscreo.cm27-fxs::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: var(--cm27-sec-bg); background-size: var(--cm27-sec-size, cover); background-position: var(--cm27-sec-pos, center); background-repeat: no-repeat;
+    opacity: 0; transform: scale(1.14);
+  }
+  #rd-section-mwxscreo.cm27-fxs.cm27-fxs-in::before { opacity: 1; transform: none; transition: opacity 1.2s ease, transform 1.8s cubic-bezier(.2, .7, .2, 1); }
+
   /* Estado inicial (só existe quando o JS marca o card com .cm27-fx-pre) */
   #rd-box-mwxs78b1.cm27-fx-pre { opacity: 0 !important; transform: translateY(46px) scale(.97) !important; }
   #rd-box-mwxs78b1.cm27-fx-pre #rd-text-mwxu2l3a { opacity: 0 !important; transform: translateY(24px) !important; }
@@ -54,6 +64,22 @@
     check();
   }
 
+  /* Seção com imagem de fundo: copia a imagem para o ::before e anima quando a seção aparecer */
+  function initSection() {
+    var sec = document.getElementById('rd-section-mwxscreo');
+    if (!sec) return false;
+    if (sec.getAttribute('data-cm27-fxs')) return true;
+    var cs = window.getComputedStyle(sec), bg = cs.backgroundImage;
+    sec.setAttribute('data-cm27-fxs', '1');
+    if (!bg || bg === 'none') return true;                      // sem imagem de fundo: nada a animar
+    sec.style.setProperty('--cm27-sec-bg', bg);
+    sec.style.setProperty('--cm27-sec-size', cs.backgroundSize || 'cover');
+    sec.style.setProperty('--cm27-sec-pos', cs.backgroundPosition || 'center');
+    sec.classList.add('cm27-fxs');
+    whenVisible(sec, function () { requestAnimationFrame(function () { sec.classList.add('cm27-fxs-in'); }); });
+    return true;
+  }
+
   function init() {
     var box = document.getElementById(BOX);
     if (!box) return false;                          // o RD pode montar o card um pouco depois: tenta de novo
@@ -64,6 +90,6 @@
     return true;
   }
   var tries = 0;
-  (function tick() { if (init() || ++tries > 60) return; setTimeout(tick, 150); })();
+  (function tick() { var a = initSection(), b = init(); if ((a && b) || ++tries > 60) return; setTimeout(tick, 150); })();
 })();
 </script>

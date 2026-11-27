@@ -50,7 +50,7 @@ EN = [
  ('03-para-quem-e.html', 'Who is the Fashion Calendar 2027 for? (EN)', 'Bloco 3', 'html', 'Componente HTML', 'Quatro cards e o botão que leva ao formulário.'),
  ('04-planeje-antes.html', 'Make the most of every opportunity (EN)', 'Bloco 4', 'html', 'Componente HTML', 'Leque de páginas EN e lista numerada. Imagens EN já configuradas.'),
  ('05-css-rd.css', 'CSS do card, título e formulário (EN)', 'Bloco 5', 'css', 'Edição Avançada → CSS', 'Só aparência. Mesmos IDs da PT, cola inteiro. Não tem pré-visualização porque o formulário é nativo do RD.'),
- ('05-form-entrada.html', 'Entrada do formulário ao rolar (EN)', 'Bloco 5 (extra)', 'script', 'Componente HTML, em qualquer lugar da página', 'Não mostra nada: faz o card do formulário (nativo) aparecer com animação só quando o visitante rola até ele. Mesmos IDs da PT, cola inteiro. Sem pré-visualização.'),
+ ('05-form-entrada.html', 'Entrada do formulário ao rolar (EN)', 'Bloco 5 (extra)', 'script', 'Componente HTML, em qualquer lugar da página', 'Não mostra nada: faz a imagem de fundo da seção e o card do formulário (nativo) aparecerem com animação só quando o visitante rola até eles. Mesmos IDs da PT, cola inteiro. Sem pré-visualização.'),
  ('06-rodape.html', 'Rodapé (EN)', 'Bloco 6', 'html', 'Componente HTML', 'Logo EN, botão Top, texto e redes sociais da Sizebay (site em /en/, Instagram sizebay.global).'),
 ]
 PT = [
@@ -59,7 +59,7 @@ PT = [
  ('03-para-quem-e.html', 'Para quem é', 'Bloco 3', 'html', 'Componente HTML', 'Quatro cards e o botão que leva ao formulário.'),
  ('04-planeje-antes.html', 'Aproveite melhor cada oportunidade', 'Bloco 4', 'html', 'Componente HTML', 'Leque de páginas do ebook e a lista numerada.'),
  ('05-css-rd.css', 'CSS do card, título e formulário', 'Bloco 5', 'css', 'Edição Avançada → CSS', 'Só aparência: card #rd-box-mwxs78b1, título #rd-text-mwxu2l3a e formulário #rd-form-joq3m2m5.'),
- ('05-form-entrada.html', 'Entrada do formulário ao rolar', 'Bloco 5 (extra)', 'script', 'Componente HTML, em qualquer lugar da página', 'Não mostra nada: faz o card do formulário (nativo) aparecer com animação só quando o visitante rola até ele. Cola inteiro, sem trocar nada. Sem pré-visualização porque anima um elemento nativo do RD.'),
+ ('05-form-entrada.html', 'Entrada do formulário ao rolar', 'Bloco 5 (extra)', 'script', 'Componente HTML, em qualquer lugar da página', 'Não mostra nada: faz a imagem de fundo da seção (#rd-section-mwxscreo) e o card do formulário (nativo) aparecerem com animação só quando o visitante rola até eles. Cola inteiro, sem trocar nada. Sem pré-visualização porque anima um elemento nativo do RD.'),
  ('06-rodape.html', 'Rodapé', 'Bloco 6', 'html', 'Componente HTML', 'Logos, botão Topo, texto e redes sociais da Sizebay.'),
 ]
 build('blocks-en', EN, [
