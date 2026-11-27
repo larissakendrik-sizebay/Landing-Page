@@ -267,3 +267,10 @@ Figma: PT nó 1064:2 ("TYP PT") · EN nó 1067:3638 ("TYP EN"), no arquivo Landi
 - **Hero:** anima ao carregar se estiver visível; se o visitante chegar rolado, anima quando voltar a ela.
 - **Aplicado em:** `blocks/` (hero, para quem é, aproveite melhor, rodapé) e `typ/blocks/` (hero, outros materiais, rodapé). **Pendente:** `blocks-en/` e `typ-en/` (mesmo ajuste).
 - **Teste:** página parada 8s sem rolar (só a hero animada), depois rolar até cada bloco (cada um anima ao chegar), em 1440 e 390px.
+
+## 17. Entrada do formulário ao rolar (`05-form-entrada.html`)
+
+- O card do formulário é nativo do RD, então a entrada dele vem de um **componente HTML extra** (`blocks/05-form-entrada.html`, igual em `blocks-en/`), colado em qualquer lugar da página. Ele não mostra nada: marca o card `#rd-box-mwxs78b1` e, quando o visitante rola até ele, anima em sequência o card, o título (`#rd-text-mwxu2l3a`), o formulário (`#rd-form-joq3m2m5`) e por fim o botão.
+- Só mexe em opacidade e posição (transform); não altera tamanho nem layout. O hover do botão do CSS do bloco 5 continua igual (testado: sobe 2px).
+- Anula a animação de entrada ao carregar que existia no CSS do bloco 5 (ela rodava fora da tela). O arquivo `05-css-rd.css` não precisa ser trocado.
+- Sem JS ou com "reduzir movimento": o card aparece normalmente.
