@@ -232,3 +232,23 @@ Os originais estão em `assets-en/` (`hero-mockup-en.webp`, `leque-capa-en.webp`
 - **Hero EN:** logo, título, texto e botão à esquerda no celular (a hero PT segue centralizada no celular).
 - **Entrega:** todo HTML/CSS é entregue numa página Artifact com **Ver como ficou** (computador/celular) e **Copiar código**, sem download. Páginas atuais: PT https://claude.ai/artifact/SrdE7Z3i52NE4wkwj9MJap · EN https://claude.ai/artifact/Fg7fNNJpZUXubcSeshi7CF. Gerador em `tools/` (`page2.tpl` + `build_pv.py`): republicar o mesmo arquivo mantém a URL.
 - **Repositório:** `larissakendrik-sizebay/Landing-Page`, branch `claude/youthful-ramanujan-nxeu4d`, pasta `calendario-de-moda-2027/`.
+
+## 14. Página de obrigada (PT e EN) · `typ/` e `typ-en/`
+
+Figma: PT nó 1064:2 ("TYP PT") · EN nó 1067:3638 ("TYP EN"), no arquivo Landing Page. Quatro blocos, nesta ordem:
+
+| # | Arquivo | O que é |
+|---|---|---|
+| 1 | `01-faixa.html` | Faixa rosa (igual à da LP do idioma) |
+| 2 | `02-hero-obrigada.html` | Logo, título ("Seu calendário já está disponível!" / "Your calendar is now available!"), texto, botão que baixa o PDF e o leque de páginas |
+| 3 | `03-outros-materiais.html` | "Achamos que você também vai gostar" / "We think you'll like these": 2 cards (imagem, título, texto, botão) |
+| 4 | `04-rodape.html` / `06-rodape.html` | Rodapé (igual ao da LP do idioma) |
+
+- **PDF:** o botão da hero usa `href="COLE-AQUI-O-LINK-DO-PDF"` com `download`. Trocar pelo link real (um para PT, um para EN). Se o PDF estiver em outro domínio, o navegador pode abrir em vez de baixar.
+- **Imagens PT dos cards (RD, conta 933366):** custo da incerteza `$6m4vhsxflg7` · anatomia `$t1jzg2m3k4` (base `.../cms/files/933366/1795797871/`).
+- **Imagens EN dos cards:** `typ-en/assets/card-cost-of-size-uncertainty.webp` e `card-anatomy-high-converting-product-page.webp`; subir no RD e trocar `COLE_URL_CARD_CUSTO_INCERTEZA_EN` / `COLE_URL_CARD_ANATOMIA_EN`.
+- **Leque EN na hero:** mesmas imagens do bloco 4 da LP EN.
+- **Links dos botões dos cards:** `conteudos.sizebay.com/e-book-o-custo-da-incerteza` e `.../anatomia-da-pagina-de-produto-de-sucesso` (nos dois idiomas; trocar se houver versão EN).
+- **Entrada em sequência nos cards:** imagem (revela), título, texto e botão; segundo card 0,2s depois.
+- Páginas de cópia: PT https://claude.ai/artifact/BBty5Umd6tckG6C6hUNUje · EN https://claude.ai/artifact/2DFCpkL1HU1x3h8fF6e4hg
+- Detalhe técnico: `.cm27-w` da obrigada tem folga em cima para não cortar acentos (Ê, Á).
