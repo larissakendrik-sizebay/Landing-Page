@@ -49,7 +49,7 @@ Outros arquivos: `blocks/05-css-rd-minimo.css` (versão mínima de segurança do
 | Botões / etiquetas | Instrument Sans Bold, 18px, caixa alta, letter-spacing 1.6px |
 | Container | 1080px centralizado (canvas 1920px) |
 
-**Tamanho de título padrão (todas as seções):** desktop 48px; abaixo disso `clamp(24px, 7.2vw, 48px)` (≈28px em 390px). Exceção: o bloco 4 encolhe entre ~900 e 1040px porque a coluna do texto fica estreita. O título do formulário (nativo) usa `clamp(28px, 8.6vw, 48px)`.
+**Tamanho de título padrão (todas as seções):** desktop 48px; tablet (768–899px) `clamp(24px, 7.2vw, 48px)`; **celular (≤767px) `clamp(28px, 8.6vw, 48px)` em todas as seções, igual ao título do formulário** (≈34px em 390px), com `!important`. Exceção: o bloco 4 encolhe entre ~900 e 1040px porque a coluna do texto fica estreita. O título do formulário (nativo) usa `clamp(28px, 8.6vw, 48px)`.
 
 **Botões de CTA** (hero, bloco 3, formulário): pílula rosa, texto `#202329`, seta ↗; no hover clareia, sobe 2px com sombra e a seta sai pela diagonal enquanto outra entra (no formulário, por CSS, a seta só se desloca).
 
@@ -224,3 +224,11 @@ Os originais estão em `assets-en/` (`hero-mockup-en.webp`, `leque-capa-en.webp`
 **Diferenças em relação ao Figma EN:** os cards do bloco 3 começam em minúscula no Figma e em maiúscula no HTML; o botão do rodapé diz "TOPO" no Figma e "Top" no HTML.
 
 **Como foi feito:** a logo EN foi vetorizada a partir de um print do Figma (não é o vetor original); as páginas do leque vêm do e-book EN (páginas 1, 3, 4 e 32), encaixadas no molde das imagens PT (605×858 dentro de 748×1000, com sombra embutida).
+
+## 13. Ajustes finais de celular (PT e EN) e entrega
+
+- **Títulos (≤767px):** hero, bloco 3 e bloco 4 usam `clamp(28px, 8.6vw, 48px) !important`, o mesmo do título do formulário. Está num bloco `@media (max-width: 767px)` no fim do `<style>` de cada arquivo.
+- **Bloco 3:** título e subtítulo à esquerda no celular (`!important`); no computador continuam centralizados. Conteúdo dos cards à esquerda.
+- **Hero EN:** logo, título, texto e botão à esquerda no celular (a hero PT segue centralizada no celular).
+- **Entrega:** todo HTML/CSS é entregue numa página Artifact com **Ver como ficou** (computador/celular) e **Copiar código**, sem download. Páginas atuais: PT https://claude.ai/artifact/SrdE7Z3i52NE4wkwj9MJap · EN https://claude.ai/artifact/Fg7fNNJpZUXubcSeshi7CF. Gerador em `tools/` (`page2.tpl` + `build_pv.py`): republicar o mesmo arquivo mantém a URL.
+- **Repositório:** `larissakendrik-sizebay/Landing-Page`, branch `claude/youthful-ramanujan-nxeu4d`, pasta `calendario-de-moda-2027/`.

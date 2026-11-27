@@ -95,8 +95,8 @@ Para novos blocos, pedir ao usuário que suba as imagens no RD e envie as URLs (
 
 ## Padrões visuais (valem para todos os blocos)
 
-- **Tamanho dos títulos de seção: um só.** Desktop 48px; abaixo disso `clamp(24px, 7.2vw, 48px)` (≈28px em 390px) em hero, bloco 3, bloco 4 e título do formulário. Não criar fórmulas diferentes por bloco. Exceção conhecida: o bloco 4 ainda encolhe entre ~900 e 1040px porque a coluna do texto fica estreita.
-- **Celular (≤ 767px):** logo, títulos e subtítulos **centralizados** nas seções **exceto o conteúdo dos cards pretos do bloco 3 (sempre à esquerda) e o bloco 4 ("Aproveite melhor cada oportunidade"), que mantém título, subtítulo e lista alinhados à esquerda por pedido do usuário**; **margem lateral de 32px** (`width: min(…, 100% - 64px)`); título do formulário em **2 linhas**; rodapé com logo Sizebay pequena (96px) e logo do calendário grande (até 290px).
+- **Tamanho dos títulos de seção: um só.** Desktop 48px; tablet `clamp(24px, 7.2vw, 48px)`; **celular (≤767px) `clamp(28px, 8.6vw, 48px)` em todas as seções, igual ao título do formulário**. Não criar fórmulas diferentes por bloco. Exceção conhecida: o bloco 4 ainda encolhe entre ~900 e 1040px porque a coluna do texto fica estreita.
+- **Celular (≤ 767px):** logo, títulos e subtítulos **centralizados** nas seções **exceto o conteúdo dos cards pretos do bloco 3 e o título/subtítulo do bloco 3 (sempre à esquerda), a hero EN (à esquerda) e o bloco 4 ("Aproveite melhor cada oportunidade"), que mantém título, subtítulo e lista alinhados à esquerda por pedido do usuário**; **margem lateral de 32px** (`width: min(…, 100% - 64px)`); título do formulário em **2 linhas**; rodapé com logo Sizebay pequena (96px) e logo do calendário grande (até 290px).
 
 ## Hero, faixa e botões
 
