@@ -248,6 +248,22 @@
   if (!root || root.dataset.ready) return;
   root.dataset.ready = '1';
 
+  /* Entrada só quando o bloco for rolado até a tela (sem timers: nada anima antes de o visitante chegar aqui).
+     IntersectionObserver + verificação na rolagem como reserva. */
+  function whenVisible(el, cb) {
+    var done = false, io = null;
+    function inView() { var r = el.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight; return r.top < h * 0.88 && r.bottom > h * 0.05; }
+    function go() { if (done) return; done = true; if (io) io.disconnect(); window.removeEventListener('scroll', check); window.removeEventListener('resize', check); cb(); }
+    function check() { if (inView()) go(); }
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) go(); }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+      io.observe(el);
+    }
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    check();
+  }
+
   /* Full-bleed: ocupa a largura da janela mesmo dentro de container com recuo (RD) */
   function bleed() {
     root.style.width = document.documentElement.clientWidth + 'px';
@@ -278,12 +294,14 @@
     });
   }
 
-  /* Entrada: quando a fonte estiver pronta (ou após 900ms) */
+  /* Entrada: quando a fonte estiver pronta E o bloco estiver na tela (se o visitante chegar rolado, anima ao rolar até aqui) */
   var started = false;
   function start() { if (started) return; started = true; requestAnimationFrame(function () { root.classList.add('is-in'); }); }
   if (reduce) { root.classList.add('is-in'); } else {
-    var ready = [document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()];
-    Promise.all(ready).then(start); setTimeout(start, 900);
+    var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    var armed = false;
+    function arm() { if (armed) return; armed = true; whenVisible(root, start); }
+    fontsReady.then(arm); setTimeout(arm, 900);                  // não espera a fonte para sempre; mas só anima com o bloco visível
   }
   if (reduce) return;
 

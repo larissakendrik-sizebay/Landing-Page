@@ -259,3 +259,11 @@ Figma: PT nó 1064:2 ("TYP PT") · EN nó 1067:3638 ("TYP EN"), no arquivo Landi
 - **Pendente:** colar o link do PDF no botão da hero da obrigada (PT e EN); configurar os rótulos do formulário EN no RD.
 - **Apresentação do HTML (aprovada):** página Artifact por página/idioma, com **Ver como ficou** (computador/celular) e **Copiar código** por bloco, avisos do que trocar antes de colar, e resumo no chat do que mudou e do que foi testado. Seguir assim nas próximas páginas.
 - **Lições desta etapa:** conferir sempre a hierarquia de títulos com acentos (Ê, Á) dentro de máscaras de animação (dar folga em cima); cards lado a lado com `align-items: stretch` e botão com `margin-top:auto`; screenshots do Figma podem mostrar a edição anterior (esperar um instante e conferir de novo).
+
+## 16. Entrada só ao rolar (PT e TYP PT feitos; EN pendente)
+
+- **Regra:** a animação de entrada de cada bloco só começa quando o visitante rola até ele. Nada anima antes disso, mesmo que a página fique parada por muito tempo.
+- **Como:** função `whenVisible(el, cb)` dentro do script de cada bloco (IntersectionObserver com margem de 12% embaixo + verificação na rolagem como reserva, **sem timers**). Antes, os blocos 3, 4 e o rodapé tinham "garantias" com timer de 4,5 a 6s que disparavam a entrada fora da tela.
+- **Hero:** anima ao carregar se estiver visível; se o visitante chegar rolado, anima quando voltar a ela.
+- **Aplicado em:** `blocks/` (hero, para quem é, aproveite melhor, rodapé) e `typ/blocks/` (hero, outros materiais, rodapé). **Pendente:** `blocks-en/` e `typ-en/` (mesmo ajuste).
+- **Teste:** página parada 8s sem rolar (só a hero animada), depois rolar até cada bloco (cada um anima ao chegar), em 1440 e 390px.

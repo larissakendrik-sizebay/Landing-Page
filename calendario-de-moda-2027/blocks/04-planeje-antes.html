@@ -195,6 +195,22 @@
   if (!root || root.dataset.ready) return;
   root.dataset.ready = '1';
 
+  /* Entrada só quando o bloco for rolado até a tela (sem timers: nada anima antes de o visitante chegar aqui).
+     IntersectionObserver + verificação na rolagem como reserva. */
+  function whenVisible(el, cb) {
+    var done = false, io = null;
+    function inView() { var r = el.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight; return r.top < h * 0.88 && r.bottom > h * 0.05; }
+    function go() { if (done) return; done = true; if (io) io.disconnect(); window.removeEventListener('scroll', check); window.removeEventListener('resize', check); cb(); }
+    function check() { if (inView()) go(); }
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) go(); }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+      io.observe(el);
+    }
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    check();
+  }
+
   /* Full-bleed: ocupa a largura da janela mesmo dentro de container com recuo (RD) */
   function bleed() {
     root.style.width = document.documentElement.clientWidth + 'px';
@@ -223,15 +239,10 @@
     });
   }
 
-  /* Entrada quando o bloco aparece na tela (uma vez só) */
+  /* Entrada só quando o bloco for rolado até a tela */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show() { root.classList.add('is-in'); }
-  if (reduce || !('IntersectionObserver' in window)) { show(); }
-  else {
-    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { show(); io.disconnect(); } }, { threshold: 0.25 });
-    io.observe(root);
-    setTimeout(function () { var r = root.getBoundingClientRect(); if (r.top < window.innerHeight * 0.75 && r.bottom > 0) show(); }, 1200);
-  }
+  if (reduce) show(); else whenVisible(root, show);
   if (reduce) return;
 
   /* Interações só com mouse: página sob o cursor vem para a frente + parallax em camadas */

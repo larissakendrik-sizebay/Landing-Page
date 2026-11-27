@@ -135,3 +135,8 @@ Regras da página: reaproveitar a mesma URL (republicar o mesmo arquivo `art/pag
 ## Como apresentar o HTML (aprovado pelo usuário, seguir nas próximas páginas)
 
 Uma página Artifact por página/idioma, um bloco por seção, cada um com: nome e tag do bloco, onde colar, aviso do que trocar antes de colar, **Ver como ficou** (computador e celular) e **Copiar código**. Gerador em `tools/` (`page2.tpl` + `build_*.py`). No chat: link da página, lista curta do que mudou, o que precisa trocar antes de colar, e o que foi testado.
+
+## Animações de entrada: só ao rolar até o bloco (regra)
+
+- Nunca disparar a entrada por timer ou no carregamento da página, exceto a hero (primeiro bloco, e só se estiver visível). Usar `whenVisible(root, show)` (IntersectionObserver com `rootMargin: '0px 0px -12% 0px'` + verificação no `scroll`/`resize` como reserva). **Sem `setTimeout(show, …)` de "garantia"**: isso fazia o bloco animar fora da tela se o visitante demorasse a rolar.
+- Aplicado em PT e TYP PT; **EN e TYP EN ainda precisam do mesmo ajuste** (aplicar quando o usuário pedir).
