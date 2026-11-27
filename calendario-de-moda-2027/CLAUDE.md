@@ -117,3 +117,11 @@ Scripts de teste ficam fora da pasta do projeto.
 
 ## Documentação PT → EN
 Ver `landing-page-material-rico_calendario-de-moda-2027_PT.md`: estrutura completa da versão PT, inventário de textos, assets e roteiro para refazer em EN (Figma EN: node 1046:1407).
+
+## Regra de entrega: ver e copiar sem baixar (vale sempre)
+
+Sempre que o usuário pedir o HTML (ou CSS) de um bloco, **entregar numa página Artifact** em que ele possa:
+1. **Ver como ficou** (pré-visualização do bloco renderizado, desktop e celular) e
+2. **Copiar o código inteiro com um botão** ("Copiar código"), sem baixar nada.
+
+Regras da página: reaproveitar a mesma URL (republicar o mesmo arquivo `art/page*.html`), um bloco por seção, avisar no topo o que precisa trocar antes de colar (URLs de imagem, IDs), e conferir o código exibido contra o arquivo final. PT e EN em páginas separadas. Enviar o arquivo por SendUserFile só como complemento, nunca no lugar da página. Depois de cada edição, **republicar a página** e avisar que é preciso recarregar para não copiar a versão antiga.
