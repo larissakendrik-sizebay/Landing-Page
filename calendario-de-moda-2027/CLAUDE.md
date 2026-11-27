@@ -125,3 +125,13 @@ Sempre que o usuário pedir o HTML (ou CSS) de um bloco, **entregar numa página
 2. **Copiar o código inteiro com um botão** ("Copiar código"), sem baixar nada.
 
 Regras da página: reaproveitar a mesma URL (republicar o mesmo arquivo `art/page*.html`), um bloco por seção, avisar no topo o que precisa trocar antes de colar (URLs de imagem, IDs), e conferir o código exibido contra o arquivo final. PT e EN em páginas separadas. Enviar o arquivo por SendUserFile só como complemento, nunca no lugar da página. Depois de cada edição, **republicar a página** e avisar que é preciso recarregar para não copiar a versão antiga.
+
+## Páginas feitas (status)
+
+- **LP Material Rico Calendário de Moda 2027**: PT (`blocks/`) e EN (`blocks-en/`), 6 blocos cada. **Finalizada.**
+- **Página de obrigada**: PT (`typ/`) e EN (`typ-en/`), 4 blocos cada (faixa, hero com download do PDF, outros materiais, rodapé). **Finalizada.** Falta só colar o link do PDF (`COLE-AQUI-O-LINK-DO-PDF`) no botão da hero de cada idioma.
+- Detalhes, URLs de imagem e links: `landing-page-material-rico_calendario-de-moda-2027_PT.md` (seções 12 a 15).
+
+## Como apresentar o HTML (aprovado pelo usuário, seguir nas próximas páginas)
+
+Uma página Artifact por página/idioma, um bloco por seção, cada um com: nome e tag do bloco, onde colar, aviso do que trocar antes de colar, **Ver como ficou** (computador e celular) e **Copiar código**. Gerador em `tools/` (`page2.tpl` + `build_*.py`). No chat: link da página, lista curta do que mudou, o que precisa trocar antes de colar, e o que foi testado.

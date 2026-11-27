@@ -252,3 +252,10 @@ Figma: PT nó 1064:2 ("TYP PT") · EN nó 1067:3638 ("TYP EN"), no arquivo Landi
 - **Entrada em sequência nos cards:** imagem (revela), título, texto e botão; segundo card 0,2s depois.
 - Páginas de cópia: PT https://claude.ai/artifact/BBty5Umd6tckG6C6hUNUje · EN https://claude.ai/artifact/2DFCpkL1HU1x3h8fF6e4hg
 - Detalhe técnico: `.cm27-w` da obrigada tem folga em cima para não cortar acentos (Ê, Á).
+
+## 15. Estado final e forma de trabalho
+
+- **Concluído:** LP PT e EN (6 blocos cada) e página de obrigada PT e EN (4 blocos cada). Repositório: `larissakendrik-sizebay/Landing-Page`, branch `claude/youthful-ramanujan-nxeu4d`, pasta `calendario-de-moda-2027/` (`blocks/`, `blocks-en/`, `typ/`, `typ-en/`, `assets*/`, `tools/`).
+- **Pendente:** colar o link do PDF no botão da hero da obrigada (PT e EN); configurar os rótulos do formulário EN no RD.
+- **Apresentação do HTML (aprovada):** página Artifact por página/idioma, com **Ver como ficou** (computador/celular) e **Copiar código** por bloco, avisos do que trocar antes de colar, e resumo no chat do que mudou e do que foi testado. Seguir assim nas próximas páginas.
+- **Lições desta etapa:** conferir sempre a hierarquia de títulos com acentos (Ê, Á) dentro de máscaras de animação (dar folga em cima); cards lado a lado com `align-items: stretch` e botão com `margin-top:auto`; screenshots do Figma podem mostrar a edição anterior (esperar um instante e conferir de novo).
