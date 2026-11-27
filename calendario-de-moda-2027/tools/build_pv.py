@@ -57,7 +57,7 @@ PT = [
  ('02-hero.html', 'Hero', 'Bloco 2', 'html', 'Componente HTML', 'Logo, título em 3 linhas, texto, botão e mockup. O botão leva ao formulário.'),
  ('03-para-quem-e.html', 'Para quem é', 'Bloco 3', 'html', 'Componente HTML', 'Quatro cards e o botão que leva ao formulário.'),
  ('04-planeje-antes.html', 'Aproveite melhor cada oportunidade', 'Bloco 4', 'html', 'Componente HTML', 'Leque de páginas do ebook e a lista numerada.'),
- ('05-css-rd.css', 'CSS do card, título e formulário', 'Bloco 5', 'css', 'Edição Avançada → CSS', 'Aparência do formulário nativo (card, título, campos e botão) + entrada ao rolar (só CSS): seção #rd-section-mwxscreo, card #rd-box-mwxs78b1, título #rd-text-mwxu2l3a e formulário #rd-form-joq3m2m5. Se você colou o componente HTML "Entrada do formulário ao rolar" antes, apague-o: este CSS substitui ele.'),
+ ('05-css-rd.css', 'CSS do card, título e formulário', 'Bloco 5', 'css', 'Edição Avançada → CSS', 'Aparência do formulário nativo (card, título, campos e botão) + entrada ao rolar (só CSS): a seção #rd-section-mwxscreo (imagem de fundo) é revelada de cima para baixo e, logo depois, o card #rd-box-mwxs78b1 inteiro entra de uma vez. Formulário: #rd-form-joq3m2m5, título: #rd-text-mwxu2l3a. Se você colou o componente HTML "Entrada do formulário ao rolar" antes, apague-o: este CSS substitui ele.'),
  ('06-rodape.html', 'Rodapé', 'Bloco 6', 'html', 'Componente HTML', 'Logos, botão Topo, texto e redes sociais da Sizebay.'),
 ]
 build('blocks-en', EN, [
