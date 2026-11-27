@@ -241,18 +241,51 @@
   outline-offset: 4px !important;
 }
 
-/* ---------- Entrada: o formulário sobe suavemente ao carregar (sempre termina visível) ---------- */
-@keyframes cm27-form-in {
-  from { opacity: 0; transform: translateY(28px); }
-  to { opacity: 1; transform: none; }
-}
-#rd-form-joq3m2m5,
-.rd-form {
-  animation: cm27-form-in .9s cubic-bezier(.2, .7, .2, 1) .35s backwards;
+/* ---------- Entrada ao rolar (só CSS, sem JavaScript) ----------
+   A seção #rd-section-mwxscreo (imagem de fundo), o card, o título, o formulário e o botão entram em sequência,
+   ligados à rolagem: só aparecem conforme o visitante chega nessa seção, e não ao carregar a página.
+   Navegadores sem suporte (@supports) não recebem animação nenhuma: tudo aparece normalmente.
+   Só anima opacidade, "translate" e "scale" (nunca tamanho nem layout), então o hover do botão continua igual.
+   Obs.: "timeline-scope" no body só declara o nome da linha do tempo, não muda nada visual. */
+@supports (animation-timeline: view()) {
+  body { timeline-scope: --cm27-sec; }
+  #rd-section-mwxscreo { view-timeline: --cm27-sec block; }
+
+  @keyframes cm27-fx-sec   { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes cm27-fx-box   { 0%, 36% { opacity: 0; translate: 0 46px; scale: .97; } 100% { opacity: 1; translate: 0 0; scale: 1; } }
+  @keyframes cm27-fx-title { 0%, 47% { opacity: 0; translate: 0 24px; } 100% { opacity: 1; translate: 0 0; } }
+  @keyframes cm27-fx-form  { 0%, 60% { opacity: 0; translate: 0 28px; } 100% { opacity: 1; translate: 0 0; } }
+  @keyframes cm27-fx-btn   { 0%, 71% { opacity: 0; scale: .94; } 100% { opacity: 1; scale: 1; } }
+
+  #rd-section-mwxscreo {
+    animation: cm27-fx-sec 1s linear forwards;
+    animation-timeline: --cm27-sec; animation-duration: auto; animation-range: cover 0% cover 12%;
+  }
+  #rd-box-mwxs78b1 {
+    animation: cm27-fx-box 1s linear forwards;
+    animation-timeline: --cm27-sec; animation-duration: auto; animation-range: cover 0% cover 28%;
+  }
+  #rd-text-mwxu2l3a {
+    animation: cm27-fx-title 1s linear forwards;
+    animation-timeline: --cm27-sec; animation-duration: auto; animation-range: cover 0% cover 32%;
+  }
+  #rd-form-joq3m2m5,
+  .rd-form {
+    animation: cm27-fx-form 1s linear forwards;
+    animation-timeline: --cm27-sec; animation-duration: auto; animation-range: cover 0% cover 40%;
+  }
+  #rd-form-joq3m2m5 button,
+  .rd-form button {
+    animation: cm27-fx-btn 1s linear forwards;
+    animation-timeline: --cm27-sec; animation-duration: auto; animation-range: cover 0% cover 48%;
+  }
 }
 
 /* ---------- Acessibilidade: reduzir movimento ---------- */
 @media (prefers-reduced-motion: reduce) {
+  #rd-section-mwxscreo,
+  #rd-box-mwxs78b1,
+  #rd-text-mwxu2l3a,
   #rd-form-joq3m2m5,
   .rd-form,
   #rd-form-joq3m2m5 *,

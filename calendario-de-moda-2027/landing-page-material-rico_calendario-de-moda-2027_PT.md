@@ -268,10 +268,9 @@ Figma: PT nó 1064:2 ("TYP PT") · EN nó 1067:3638 ("TYP EN"), no arquivo Landi
 - **Aplicado em:** `blocks/` (hero, para quem é, aproveite melhor, rodapé) e `typ/blocks/` (hero, outros materiais, rodapé). **Pendente:** `blocks-en/` e `typ-en/` (mesmo ajuste).
 - **Teste:** página parada 8s sem rolar (só a hero animada), depois rolar até cada bloco (cada um anima ao chegar), em 1440 e 390px.
 
-## 17. Entrada do formulário ao rolar (`05-form-entrada.html`)
+## 17. Entrada do formulário e da seção ao rolar (dentro do `05-css-rd.css`)
 
-- O card do formulário é nativo do RD, então a entrada dele vem de um **componente HTML extra** (`blocks/05-form-entrada.html`, igual em `blocks-en/`), colado em qualquer lugar da página. Ele não mostra nada: marca o card `#rd-box-mwxs78b1` e, quando o visitante rola até ele, anima em sequência o card, o título (`#rd-text-mwxu2l3a`), o formulário (`#rd-form-joq3m2m5`) e por fim o botão.
-- Só mexe em opacidade e posição (transform); não altera tamanho nem layout. O hover do botão do CSS do bloco 5 continua igual (testado: sobe 2px).
-- Anula a animação de entrada ao carregar que existia no CSS do bloco 5 (ela rodava fora da tela). O arquivo `05-css-rd.css` não precisa ser trocado.
-- Sem JS ou com "reduzir movimento": o card aparece normalmente.
-- **Seção com imagem de fundo (`#rd-section-mwxscreo`):** o mesmo componente copia a imagem de fundo da seção para um `::before` e a anima (fade + zoom suave de 1,14 para 1) quando a seção entra na tela; depois entram o card, o título, o formulário e o botão. A seção ganha `position: relative; isolation: isolate; clip-path: inset(0)` (sem mudar a altura nem o layout). Se a seção não tiver imagem de fundo, nada é feito nela.
+- A entrada fica **no próprio CSS do bloco 5** (um arquivo só, Edição Avançada → CSS), sem JavaScript. Aplica em: seção `#rd-section-mwxscreo` (imagem de fundo), card `#rd-box-mwxs78b1`, título `#rd-text-mwxu2l3a`, formulário `#rd-form-joq3m2m5` e botão. A aparência do formulário não mudou.
+- Técnica: animação ligada à rolagem (`animation-timeline: view()` com linha do tempo nomeada na seção). Cada elemento entra em sequência conforme o visitante chega na seção. Só anima `opacity`, `translate` e `scale` (o hover do botão, que usa `transform`, continua igual). Dentro de `@supports`: navegadores sem suporte (Firefox antigo etc.) mostram tudo normalmente.
+- **Risco conhecido:** se algum elemento acima da seção no RD tiver `overflow` (hidden/auto), a linha do tempo "gruda" nele e a animação trava (elementos ficam semi-apagados). Testado em Chromium: sem wrapper com overflow funciona; com wrapper com overflow trava. **Testar no Pré-visualizar do RD.** Plano B: o componente HTML com JavaScript (`tools/fallback-js/05-form-entrada.html`), que anima ao chegar na tela por IntersectionObserver e já foi aprovado no RD.
+- O componente HTML antigo e o CSS novo não devem ficar juntos na página (se colou o componente, apague).
