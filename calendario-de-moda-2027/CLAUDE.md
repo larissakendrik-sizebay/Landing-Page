@@ -136,7 +136,13 @@ Regras da página: reaproveitar a mesma URL (republicar o mesmo arquivo `art/pag
 
 Uma página Artifact por página/idioma, um bloco por seção, cada um com: nome e tag do bloco, onde colar, aviso do que trocar antes de colar, **Ver como ficou** (computador e celular) e **Copiar código**. Gerador em `tools/` (`page2.tpl` + `build_*.py`). No chat: link da página, lista curta do que mudou, o que precisa trocar antes de colar, e o que foi testado.
 
-## Animações de entrada: só ao rolar até o bloco (regra)
+## Animações de entrada: Scroll-Triggered (REGRA PERMANENTE, vale para toda landing page)
 
-- Nunca disparar a entrada por timer ou no carregamento da página, exceto a hero (primeiro bloco, e só se estiver visível). Usar `whenVisible(root, show)` (IntersectionObserver com `rootMargin: '0px 0px -12% 0px'` + verificação no `scroll`/`resize` como reserva). **Sem `setTimeout(show, …)` de "garantia"**: isso fazia o bloco animar fora da tela se o visitante demorasse a rolar.
-- Aplicado em PT, TYP PT e TYP EN; **a LP EN (`blocks-en/`) ainda precisa do mesmo ajuste** (aplicar quando o usuário pedir).
+**Cada seção/elemento inicia a própria animação de entrada somente quando entra no viewport, independentemente de quanto tempo o visitante levou para chegar até ela.** Nada anima no carregamento da página nem por timer.
+
+- **Gatilho por elemento, não só por bloco:** em blocos altos (cards empilhados no celular, listas, leque), o título e cada card/item têm o próprio gatilho (`whenVisible(el, cb)` marca `.is-in` no próprio elemento). Em colunas lado a lado, entram juntos; empilhados, cada um quando chega. No celular zerar o atraso de fila (`--i: 0 !important`).
+- **Implementação padrão (HTML/JS dos blocos):** `whenVisible` = `IntersectionObserver` com `rootMargin: '0px 0px -12% 0px'` e `threshold: 0` + verificação no `scroll`/`resize` como reserva. O estado escondido só existe com `.is-js` (sem JS tudo aparece) e a entrada usa `animation-fill-mode: backwards`.
+- **Proibido:** `setTimeout(show, …)` de "garantia", disparar a entrada no `load`/`DOMContentLoaded`, ou animação `animation: … ` direta no CSS que rode ao carregar. Exceção única: a hero (1º bloco), que anima ao carregar se estiver visível (e, se o visitante chegar rolado, anima quando voltar a ela).
+- **Elementos nativos do RD (só CSS):** usar animação ligada à rolagem (`animation-timeline: view()` com linha do tempo nomeada na seção, dentro de `@supports`), só com `opacity`/`clip-path`/`translate`/`scale`. Risco: wrapper com `overflow` acima da seção trava a linha do tempo. Testar no Pré-visualizar; plano B: componente HTML com JS (`tools/fallback-js/05-form-entrada.html`).
+- **Testar sempre:** página parada ~8s sem rolar (só a hero animada), depois rolar até cada bloco/elemento (cada um anima ao chegar), em 1440 e 390px; conferir o 2º card/itens de blocos altos no celular.
+- **Status:** aplicado em LP PT, obrigada PT e obrigada EN (e CSS do formulário PT/EN). **Pendente:** LP EN (`blocks-en/`) e gatilho por elemento nos blocos altos da LP (`03-para-quem-e`, `04-planeje-antes`, PT e EN).

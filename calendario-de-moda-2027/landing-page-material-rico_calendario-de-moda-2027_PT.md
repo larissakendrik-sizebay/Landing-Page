@@ -275,3 +275,9 @@ Figma: PT nó 1064:2 ("TYP PT") · EN nó 1067:3638 ("TYP EN"), no arquivo Landi
 - Técnica: animação ligada à rolagem (`animation-timeline: view()` com linha do tempo nomeada na seção). Só anima `opacity`, `clip-path`, `translate` e `scale` (o hover do botão, que usa `transform`, continua igual). A animação da seção usa `!important` para vencer estilos do RD. Dentro de `@supports`: navegadores sem suporte mostram tudo normalmente.
 - **Risco conhecido:** se algum elemento acima da seção no RD tiver `overflow` (hidden/auto), a linha do tempo "gruda" nele e a animação trava (elementos ficam semi-apagados). Testado em Chromium: sem wrapper com overflow funciona; com wrapper com overflow trava. **Testar no Pré-visualizar do RD.** Plano B: o componente HTML com JavaScript (`tools/fallback-js/05-form-entrada.html`), que anima ao chegar na tela por IntersectionObserver e já foi aprovado no RD.
 - O componente HTML antigo e o CSS novo não devem ficar juntos na página (se colou o componente, apague).
+
+## 18. Regra permanente: animações Scroll-Triggered
+
+- **Toda animação de entrada de landing page é Scroll-Triggered:** cada seção (e cada elemento de blocos altos) inicia a animação **somente quando entra no viewport**, independentemente de quanto tempo o visitante levou para chegar até ela. Nada anima no carregamento nem por timer (exceto a hero, 1º bloco, se estiver visível).
+- Implementação, proibições, testes e status estão em `CLAUDE.md` ("Animações de entrada: Scroll-Triggered"). Elementos nativos do RD usam animação ligada à rolagem em CSS (seção 17).
+- **Pendente de aplicar:** LP EN (`blocks-en/`) e gatilho por elemento nos blocos altos da LP (`03-para-quem-e`, `04-planeje-antes`), em PT e EN.
