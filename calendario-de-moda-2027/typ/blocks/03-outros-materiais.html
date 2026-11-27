@@ -87,14 +87,25 @@
   /* ---------- Animação de entrada (só com JS: sem JS tudo aparece normalmente) ---------- */
   @keyframes cm27-mat-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
   @keyframes cm27-mat-word { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes cm27-mat-reveal { from { opacity: 0; transform: translateY(34px) scale(.97); clip-path: inset(0 0 100% 0 round 10px); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 10px); } }
 
-  .cm27-mat.is-js .cm27-mc { opacity: 0; }
+  .cm27-mat.is-js .cm27-mc__img,
+  .cm27-mat.is-js .cm27-mc__title,
+  .cm27-mat.is-js .cm27-mc__desc,
+  .cm27-mat.is-js .cm27-mc .cm27-btn { opacity: 0; }
   .cm27-mat.is-js .cm27-w > span { transform: translateY(105%); }
-  .cm27-mat.is-in .cm27-mc { opacity: 1; }
+  .cm27-mat.is-in .cm27-mc__img,
+  .cm27-mat.is-in .cm27-mc__title,
+  .cm27-mat.is-in .cm27-mc__desc,
+  .cm27-mat.is-in .cm27-mc .cm27-btn { opacity: 1; }
   .cm27-mat.is-in .cm27-w > span { transform: none; }
-  /* fill "backwards": o estado final vem da regra normal, sem travar o hover */
+  /* fill "backwards": o estado final vem da regra normal, sem travar o hover.
+     Cada card entra em sequência: imagem (revela de cima para baixo), título, texto e botão */
   .cm27-mat.is-in .cm27-w > span { animation: cm27-mat-word .8s cubic-bezier(.2, .7, .2, 1) calc(120ms + var(--wi, 0) * 55ms) backwards; }
-  .cm27-mat.is-in .cm27-mc { animation: cm27-mat-rise .85s cubic-bezier(.2, .7, .2, 1) calc(350ms + var(--i, 0) * 160ms) backwards; }
+  .cm27-mat.is-in .cm27-mc__img   { animation: cm27-mat-reveal 1s cubic-bezier(.2, .7, .2, 1) calc(380ms + var(--i, 0) * 200ms) backwards; }
+  .cm27-mat.is-in .cm27-mc__title { animation: cm27-mat-rise .8s cubic-bezier(.2, .7, .2, 1) calc(620ms + var(--i, 0) * 200ms) backwards; }
+  .cm27-mat.is-in .cm27-mc__desc  { animation: cm27-mat-rise .8s cubic-bezier(.2, .7, .2, 1) calc(720ms + var(--i, 0) * 200ms) backwards; }
+  .cm27-mat.is-in .cm27-mc .cm27-btn { animation: cm27-mat-rise .8s cubic-bezier(.2, .7, .2, 1) calc(820ms + var(--i, 0) * 200ms) backwards; }
 
   /* ---------- Mobile / tablet (mesmo código) ---------- */
   @media (max-width: 899px) {
@@ -117,7 +128,7 @@
   /* Acessibilidade: reduzir movimento */
   @media (prefers-reduced-motion: reduce) {
     .cm27-mat *, .cm27-mat *::before, .cm27-mat *::after { animation: none !important; transition: none !important; }
-    .cm27-mat.is-js .cm27-mc { opacity: 1 !important; }
+    .cm27-mat.is-js .cm27-mc__img, .cm27-mat.is-js .cm27-mc__title, .cm27-mat.is-js .cm27-mc__desc, .cm27-mat.is-js .cm27-mc .cm27-btn { opacity: 1 !important; }
     .cm27-mat.is-js .cm27-w > span { transform: none !important; }
   }
 </style>
