@@ -246,9 +246,9 @@ Figma: PT nó 1064:2 ("TYP PT") · EN nó 1067:3638 ("TYP EN"), no arquivo Landi
 
 - **PDF:** o botão da hero usa `href="COLE-AQUI-O-LINK-DO-PDF"` com `download`. Trocar pelo link real (um para PT, um para EN). Se o PDF estiver em outro domínio, o navegador pode abrir em vez de baixar.
 - **Imagens PT dos cards (RD, conta 933366):** custo da incerteza `$6m4vhsxflg7` · anatomia `$t1jzg2m3k4` (base `.../cms/files/933366/1795797871/`).
-- **Imagens EN dos cards:** `typ-en/assets/card-cost-of-size-uncertainty.webp` e `card-anatomy-high-converting-product-page.webp`; subir no RD e trocar `COLE_URL_CARD_CUSTO_INCERTEZA_EN` / `COLE_URL_CARD_ANATOMIA_EN`.
+- **Imagens EN dos cards (RD, conta 933370):** custo da incerteza `$xkorslq200g` · anatomia `$0q3u52nxyfl8` (base `.../cms/files/933370/1795799073/`). Originais em `typ-en/assets/`.
 - **Leque EN na hero:** mesmas imagens do bloco 4 da LP EN.
-- **Links dos botões dos cards:** `conteudos.sizebay.com/e-book-o-custo-da-incerteza` e `.../anatomia-da-pagina-de-produto-de-sucesso` (nos dois idiomas; trocar se houver versão EN).
+- **Links dos botões dos cards:** PT `conteudos.sizebay.com/e-book-o-custo-da-incerteza` e `.../anatomia-da-pagina-de-produto-de-sucesso` · EN `contents.sizebay.com/e-book-the-cost-of-sizing-uncertainty` e `.../anatomy-of-a-high-converting-product-page`.
 - **Entrada em sequência nos cards:** imagem (revela), título, texto e botão; segundo card 0,2s depois.
 - Páginas de cópia: PT https://claude.ai/artifact/BBty5Umd6tckG6C6hUNUje · EN https://claude.ai/artifact/2DFCpkL1HU1x3h8fF6e4hg
 - Detalhe técnico: `.cm27-w` da obrigada tem folga em cima para não cortar acentos (Ê, Á).

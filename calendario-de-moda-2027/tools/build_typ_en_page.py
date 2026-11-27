@@ -35,7 +35,7 @@ def data_uri_file(path, w=700):
 ITEMS = [
  ('01-faixa.html', 'Faixa em loop (EN)', 'Bloco 1', 'html', 'Componente HTML', 'Faixa rosa "e-book ✦ Fashion Calendar" que corre sempre para a direita. É a mesma da landing page EN.'),
  ('02-hero-obrigada.html', 'Hero da obrigada (EN)', 'Bloco 2', 'html', 'Componente HTML', 'Logo EN, título, texto, botão que baixa o PDF e o leque de páginas EN. Imagens do leque já configuradas. Antes de colar, troque COLE-AQUI-O-LINK-DO-PDF pelo link do PDF em inglês (aparece uma vez, no botão).'),
- ('03-outros-materiais.html', "We think you'll like these (EN)", 'Bloco 3', 'html', 'Componente HTML', 'Dois cards de outros materiais, cada um com imagem, título, texto e botão. Antes de colar, troque COLE_URL_CARD_CUSTO_INCERTEZA_EN e COLE_URL_CARD_ANATOMIA_EN pelas URLs das imagens no RD (arquivos card-cost-of-size-uncertainty.webp e card-anatomy-high-converting-product-page.webp).'),
+ ('03-outros-materiais.html', "We think you'll like these (EN)", 'Bloco 3', 'html', 'Componente HTML', 'Dois cards de outros materiais, cada um com imagem, título, texto e botão. Imagens e links dos cards já configurados.'),
  ('04-rodape.html', 'Rodapé (EN)', 'Bloco 4', 'html', 'Componente HTML', 'Logo EN, botão Top, texto e redes sociais da Sizebay. É o mesmo da landing page EN.'),
 ]
 data, assets = [], {}
@@ -47,8 +47,6 @@ for fn, name, tag, kind, where, desc in ITEMS:
     data.append({'file': fn, 'name': name, 'tag': tag, 'kind': kind, 'where': where, 'desc': desc,
                  'kb': round(len(txt.encode()) / 1024, 1), 'lines': txt.count('\n') + 1, 'code': txt})
 
-assets['COLE_URL_CARD_CUSTO_INCERTEZA_EN'] = data_uri_file(T / 'assets/card-cost-of-size-uncertainty.webp')
-assets['COLE_URL_CARD_ANATOMIA_EN'] = data_uri_file(T / 'assets/card-anatomy-high-converting-product-page.webp')
 
 esc = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/').replace('<!--', '<\\!--')
 html = (S / 'page2.tpl').read_text(encoding='utf-8')
