@@ -146,6 +146,10 @@
     .cm27-plan.is-js .cm27-w > span { transform: none !important; }
     .cm27-plan.is-js .cm27-item + .cm27-item::before { transform: none !important; }
   }
+  /* Celular (≤ 767px): títulos no mesmo tamanho do título do formulário */
+  @media (max-width: 767px) {
+    .cm27-plan .cm27-plan__title { font-size: clamp(28px, 8.6vw, 48px) !important; }
+  }
 </style>
 
 <section class="cm27-plan" data-cm27-plan aria-labelledby="cm27-plan-title">

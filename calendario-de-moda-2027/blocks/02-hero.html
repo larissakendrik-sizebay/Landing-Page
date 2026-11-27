@@ -157,6 +157,10 @@
     .cm27-hero.is-js .cm27-rise, .cm27-hero.is-js .cm27-hero__media { opacity: 1 !important; }
     .cm27-hero.is-js .cm27-w > span { transform: none !important; }
   }
+  /* Celular (≤ 767px): títulos no mesmo tamanho do título do formulário */
+  @media (max-width: 767px) {
+    .cm27-hero .cm27-hero__title { font-size: clamp(28px, 8.6vw, 48px) !important; }
+  }
 </style>
 
 <section class="cm27-hero" data-cm27-hero aria-labelledby="cm27-hero-title">

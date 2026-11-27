@@ -128,13 +128,13 @@
   @media (max-width: 899px) {
     .cm27-hero { padding-block: 56px 48px; }
     .cm27-hero__inner { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
-    .cm27-hero__text { gap: 28px; align-items: center !important; text-align: center !important; }   /* logo, título, subtítulo e botão centralizados (!important: o RD não sobrescreve) */
-    .cm27-hero .cm27-hero__title, .cm27-hero .cm27-hero__lead { text-align: center !important; }
-    .cm27-hero .cm27-hero__logo { margin-left: auto !important; margin-right: auto !important; }
-    .cm27-hero .cm27-hero__cta { align-self: center; }
+    .cm27-hero__text { gap: 28px; align-items: flex-start !important; text-align: left !important; }   /* EN: logo, título, subtítulo à esquerda (!important: o RD não sobrescreve) */
+    .cm27-hero .cm27-hero__title, .cm27-hero .cm27-hero__lead { text-align: left !important; }
+    .cm27-hero .cm27-hero__logo { margin-left: 0 !important; margin-right: auto !important; }
+    .cm27-hero .cm27-hero__cta { align-self: stretch; }
     .cm27-hero__logo { width: 200px; }
     .cm27-hero__copy { gap: 20px; }
-    .cm27-hero .cm27-hero__title { font-size: clamp(24px, 7.2vw, 48px); }      /* tamanho padrão dos títulos (igual em todas as seções) */
+    .cm27-hero .cm27-hero__title { font-size: clamp(24px, 7.2vw, 48px); }      /* tamanho padrão (no celular, vale o bloco ≤767px no fim) */
     .cm27-hero .cm27-hero__lead { font-size: 16px; }
     .cm27-hero .cm27-br { display: none; }
     .cm27-hero__cta { width: 100%; padding: 16px 24px; font-size: 16px; }
@@ -151,6 +151,10 @@
     .cm27-hero *, .cm27-hero *::before, .cm27-hero *::after { animation: none !important; transition: none !important; }
     .cm27-hero.is-js .cm27-rise, .cm27-hero.is-js .cm27-hero__media { opacity: 1 !important; }
     .cm27-hero.is-js .cm27-w > span { transform: none !important; }
+  }
+  /* Celular (≤ 767px): títulos no mesmo tamanho do título do formulário */
+  @media (max-width: 767px) {
+    .cm27-hero .cm27-hero__title { font-size: clamp(28px, 8.6vw, 48px) !important; }
   }
 </style>
 

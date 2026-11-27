@@ -156,6 +156,13 @@
     .cm27-who.is-js .cm27-who__sub, .cm27-who.is-js .cm27-card { opacity: 1 !important; }
     .cm27-who.is-js .cm27-w > span { transform: none !important; }
   }
+  /* Celular (≤ 767px): títulos no mesmo tamanho do título do formulário */
+  @media (max-width: 767px) {
+    .cm27-who .cm27-who__title { font-size: clamp(28px, 8.6vw, 48px) !important; }
+    /* título e subtítulo à esquerda no celular */
+    .cm27-who .cm27-who__head { align-items: flex-start !important; text-align: left !important; }
+    .cm27-who .cm27-who__title, .cm27-who .cm27-who__sub { text-align: left !important; max-width: 100% !important; }
+  }
 </style>
 
 <section class="cm27-who" data-cm27-who aria-labelledby="cm27-who-title">
