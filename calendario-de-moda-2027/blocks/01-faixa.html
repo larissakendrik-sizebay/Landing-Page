@@ -1,0 +1,221 @@
+<!-- ============================================================
+  BLOCO 01 · Faixa em loop infinito (marquee)
+  Cole este arquivo inteiro em um componente "HTML" do RD Station.
+  Autocontido: HTML + CSS + JS, sem dependências externas
+  (só a fonte Instrument Serif via Google Fonts).
+  Tudo está escopado em .cm27-marquee para não conflitar com o RD.
+============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+
+<style>
+  .cm27-marquee {
+    /* Tokens do design */
+    --cm27-bg: #ff9acb;
+    --cm27-ink: #202329;
+    --cm27-star: #ffffff;
+    --cm27-speed: 70;            /* px por segundo (desktop) */
+
+    position: relative;
+    display: block;
+    /* Largura total da página, mesmo dentro de um container do RD (o JS refina o valor exato) */
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    overflow: hidden;
+    background: var(--cm27-bg);
+    color: var(--cm27-ink);
+    /* Tudo em "em" => a faixa escala inteira com o font-size (fluido, sem breakpoints) */
+    font-family: "Instrument Serif", "Times New Roman", serif;
+    font-size: clamp(17px, 1.3vw, 25px);          /* 25px a 1920px · proporcional abaixo · mín. 17px */
+    line-height: 1;
+    height: max(2em, 38px);      /* ~50px no desktop · 38px no mobile */
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .cm27-marquee *, .cm27-marquee *::before, .cm27-marquee *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .cm27-marquee__track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    align-items: center;
+    will-change: transform;
+    /* Fallback sem JS: animação CSS (o JS desliga isto e assume o controle) */
+    animation: cm27-scroll 60s linear infinite;
+  }
+  .cm27-marquee__group {
+    display: flex;
+    flex: none;
+    align-items: center;
+    list-style: none;
+  }
+  .cm27-marquee__item {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: .714em;                 /* 20px */
+    margin-right: .714em;        /* o gap final fica dentro do grupo => loop sem emenda */
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: -.01em;      /* -0.28px a 28px */
+  }
+  .cm27-marquee__star {
+    flex: none;
+    width: .945em;               /* 26.455px */
+    height: .945em;
+    fill: var(--cm27-star);
+    animation: cm27-spin 9s linear infinite;
+  }
+
+  @keyframes cm27-scroll { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }   /* sempre para a direita */
+  @keyframes cm27-spin   { to { transform: rotate(360deg); } }
+
+  /* Com JS ativo, o movimento é feito por requestAnimationFrame (ritmo constante; só pausa no hover) */
+  .cm27-marquee.is-js .cm27-marquee__track { animation: none; }
+
+  /* Mobile: um pouco mais lento */
+  @media (max-width: 767px) {
+    .cm27-marquee { --cm27-speed: 45; }
+  }
+
+  /* Acessibilidade: respeita "reduzir movimento" */
+  @media (prefers-reduced-motion: reduce) {
+    .cm27-marquee__track, .cm27-marquee__star { animation: none !important; }
+    .cm27-marquee__track { transform: none !important; }
+  }
+</style>
+
+<section class="cm27-marquee" aria-hidden="true" data-cm27-marquee>
+  <!-- Sprite da estrela (id único do bloco) -->
+  <svg width="0" height="0" style="position:absolute" focusable="false">
+    <symbol id="cm27-star" viewBox="0 0 26.4551 26.4551">
+      <path d="M13.2275 0L15.304 11.1511L26.4551 13.2275L15.304 15.304L13.2275 26.4551L11.1511 15.304L0 13.2275L11.1511 11.1511L13.2275 0Z"/>
+    </symbol>
+  </svg>
+
+  <div class="cm27-marquee__track">
+    <!-- Grupo base: 5 repetições de "e-book ✦ calendário de moda". O JS clona este grupo quanto for preciso. -->
+    <ul class="cm27-marquee__group">
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>e-book</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>calendário DE MODA</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>e-book</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>calendário DE MODA</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>e-book</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>calendário DE MODA</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>e-book</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>calendário DE MODA</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>e-book</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>calendário DE MODA</span></li>
+    </ul>
+    <!-- Cópia estática (fallback sem JS: a animação CSS anda -50%) -->
+    <ul class="cm27-marquee__group" aria-hidden="true">
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>e-book</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>calendário DE MODA</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>e-book</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>calendário DE MODA</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>e-book</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>calendário DE MODA</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>e-book</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>calendário DE MODA</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>e-book</span></li>
+      <li class="cm27-marquee__item"><svg class="cm27-marquee__star"><use href="#cm27-star"/></svg><span>calendário DE MODA</span></li>
+    </ul>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.querySelector('[data-cm27-marquee]');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+
+  // Full-bleed: ocupa a largura da janela mesmo se o RD envolver o bloco num container com recuo/largura máxima
+  function bleed() {
+    root.style.width = document.documentElement.clientWidth + 'px';
+    root.style.maxWidth = 'none';
+    root.style.marginLeft = '0px';
+    root.style.marginLeft = (-root.getBoundingClientRect().left) + 'px';
+  }
+  bleed();
+  window.addEventListener('resize', bleed);
+  window.addEventListener('load', bleed);
+  setTimeout(bleed, 300); setTimeout(bleed, 1500);   // editores/páginas que montam o layout depois
+
+  /* Sem folgas em cima/embaixo: o RD envolve o bloco em contêineres (seção > linha > coluna > componente) com padding/margem.
+     Zera o espaçamento vertical SÓ dos invólucros que existem apenas para esta faixa e para no primeiro
+     contêiner que tenha outros elementos (nunca mexe no resto da página). */
+  function flush() {
+    var el = root.parentElement, n = 0;
+    while (el && el !== document.body && el !== document.documentElement && n++ < 6) {
+      var kids = Array.prototype.filter.call(el.children, function (c) { return !/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(c.tagName); });
+      if (kids.length !== 1) break;
+      ['padding-top', 'padding-bottom', 'margin-top', 'margin-bottom', 'min-height'].forEach(function (p) { el.style.setProperty(p, '0', 'important'); });
+      el.style.setProperty('height', 'auto', 'important');
+      el = el.parentElement;
+    }
+  }
+  flush(); window.addEventListener('load', flush); setTimeout(flush, 300); setTimeout(flush, 1500);
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches) return;                       // sem movimento: fica estático
+
+  var track  = root.querySelector('.cm27-marquee__track');
+  var groups = track.querySelectorAll('.cm27-marquee__group');
+  var base   = groups[0];
+  groups[1].remove();                               // o JS controla as cópias a partir daqui
+  root.classList.add('is-js');
+
+  var groupW = 0, x = 0;
+  var hover = false, visible = true;
+  var mult = 1;                                     // multiplicador atual (só pausa/retoma no hover)
+  var lastT = performance.now();
+
+  // Garante que as cópias cobrem a tela + 1 grupo (funciona em telas ultrawide)
+  function fill() {
+    track.querySelectorAll('.cm27-marquee__group[data-clone]').forEach(function (g) { g.remove(); });
+    groupW = base.getBoundingClientRect().width;
+    if (!groupW) return;
+    var need = Math.ceil((root.clientWidth + groupW) / groupW);
+    for (var i = 0; i < need; i++) {
+      var c = base.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.setAttribute('data-clone', '');
+      track.appendChild(c);
+    }
+  }
+
+  function speed() {                                // px/s lido do CSS (muda no mobile)
+    return parseFloat(getComputedStyle(root).getPropertyValue('--cm27-speed')) || 70;
+  }
+
+  function frame(t) {
+    var dt = Math.min((t - lastT) / 1000, 0.05);    // limita saltos (aba em segundo plano)
+    lastT = t;
+    if (visible && groupW) {
+      var target = hover ? 0 : 1;
+      mult += (target - mult) * Math.min(dt * 6, 1); // suaviza pausa/retomada
+      x += speed() * mult * dt;                      // anda sempre para a direita
+      if (x >= 0) x -= groupW;
+      if (x < -groupW) x += groupW;
+      track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // Interações
+  root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+  root.addEventListener('pointerleave', function () { hover = false; });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(root);
+  }
+  if ('ResizeObserver' in window) { new ResizeObserver(fill).observe(root); } else { window.addEventListener('resize', fill); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fill);  // re-mede quando a fonte carregar
+
+  fill();
+  requestAnimationFrame(function (t) { lastT = t; requestAnimationFrame(frame); });
+})();
+</script>

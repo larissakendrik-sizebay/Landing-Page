@@ -1,0 +1,101 @@
+/* ============================================================
+   EN · CSS do bloco 5 (card + título + formulário nativo do RD)
+   ATENÇÃO: os 3 IDs abaixo são os da LP em PT. Na LP EN o RD gera IDs novos:
+   faça "localizar e substituir" no arquivo inteiro:
+     #rd-box-mwxs78b1  -> ID do card preto (EN)
+     #rd-text-mwxu2l3a -> ID do título (EN)
+     #rd-form-joq3m2m5 -> ID do formulário (EN)
+   (e o mesmo #rd-box-... nos botões da hero e do bloco 3)
+   ============================================================ */
+/* ============================================================
+   BLOCO 5 · CSS MÍNIMO (versão mais simples e segura)
+   Cole em: Edição Avançada → CSS.
+
+   Mexe SÓ em cor, borda, cantos e fonte.
+   NÃO altera: tamanho, largura, altura, margem, espaçamento, posição, layout,
+   animação, transição nem tem imagens/ícones.
+   Alvos: #rd-box-mwxs78b1 (card) · #rd-text-mwxu2l3a (título) · #rd-form-joq3m2m5 ou .rd-form (formulário)
+   As fontes Outfit, Anton e Instrument Sans já são carregadas pelos outros blocos da página.
+   ============================================================ */
+/* Card preto */
+#rd-box-mwxs78b1 {
+  background-color: #202329 !important;
+  border-radius: 10px !important;
+}
+/* Título */
+#rd-text-mwxu2l3a,
+#rd-text-mwxu2l3a * {
+  font-family: "Anton", "Impact", sans-serif !important;
+  font-weight: 400 !important;
+  text-transform: uppercase !important;
+  color: #fff !important;
+}
+/* Rótulos */
+#rd-form-joq3m2m5 label,
+.rd-form label {
+  color: #fff !important;
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-weight: 500 !important;
+}
+/* Campos */
+#rd-form-joq3m2m5 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="image"]):not([type="file"]),
+.rd-form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="image"]):not([type="file"]),
+#rd-form-joq3m2m5 select,
+.rd-form select,
+#rd-form-joq3m2m5 textarea,
+.rd-form textarea {
+  background-color: #f0f4f7 !important;
+  border: 1px solid #dde7ee !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  color: #202329 !important;
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  outline: none !important;
+}
+#rd-form-joq3m2m5 input::placeholder,
+.rd-form input::placeholder,
+#rd-form-joq3m2m5 textarea::placeholder,
+.rd-form textarea::placeholder {
+  color: #8a8a8a !important;
+  opacity: 1;
+}
+#rd-form-joq3m2m5 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="image"]):not([type="file"]):focus,
+.rd-form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="image"]):not([type="file"]):focus,
+#rd-form-joq3m2m5 select:focus,
+.rd-form select:focus,
+#rd-form-joq3m2m5 textarea:focus,
+.rd-form textarea:focus {
+  background-color: #fff !important;
+  border-color: #ff9acb !important;
+  box-shadow: 0 0 0 3px rgba(255, 154, 203, .35) !important;
+}
+/* Botão (cor, cantos e fonte; o tamanho continua o do RD) */
+#rd-form-joq3m2m5 button,
+.rd-form button,
+#rd-form-joq3m2m5 input[type="submit"],
+.rd-form input[type="submit"] {
+  background-color: #ff9acb !important;
+  border-radius: 50px !important;
+  box-shadow: none !important;
+  color: #202329 !important;
+  font-family: "Instrument Sans", "Outfit", sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.6px !important;
+  text-transform: uppercase !important;
+  cursor: pointer;
+}
+#rd-form-joq3m2m5 button:hover,
+.rd-form button:hover,
+#rd-form-joq3m2m5 input[type="submit"]:hover,
+.rd-form input[type="submit"]:hover {
+  background-color: #ffb0d7 !important;
+}
+/* Erros */
+#rd-form-joq3m2m5 input[aria-invalid="true"],
+.rd-form input[aria-invalid="true"],
+#rd-form-joq3m2m5 select[aria-invalid="true"],
+.rd-form select[aria-invalid="true"],
+#rd-form-joq3m2m5 textarea[aria-invalid="true"],
+.rd-form textarea[aria-invalid="true"] {
+  border-color: #ff6b81 !important;
+}

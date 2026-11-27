@@ -1,0 +1,226 @@
+# Landing Page · Material Rico · Calendário de Moda 2027 · PT
+
+Documentação completa da versão **PT** (concluída). Serve de base para refazer tudo em **EN**.
+Sizebay · RD Station · LP implementada **bloco por bloco** (HTML + CSS) a partir do Figma.
+
+## 1. Links de referência
+
+| O quê | Link |
+|---|---|
+| Figma da LP (PT, página finalizada) | https://www.figma.com/design/eITkDttfz0x9CtWd66Yu2n/Landing-Page?node-id=1018-932 |
+| Figma da LP (**tradução EN**, ponto de partida da versão EN) | https://www.figma.com/design/eITkDttfz0x9CtWd66Yu2n/Landing-Page?node-id=1046-1407 |
+| Ebook / KV (PT) | https://www.figma.com/design/TbdVrBrTkC3x44FPJWIIvU/Materiais-ricos?node-id=2275-56 |
+| Copy (PT) | https://docs.google.com/document/d/1bBvWYeYOTAWDVFWRpDuw9sudhuoaokFpm_k3Itf4-6E |
+| LP no RD (PT) | "[MATERIAL RICO] Calendário de Moda 2027", id 9508238, identificador `material-rico-calendario-de-moda-2027` (estava NÃO publicada quando consultei) |
+
+## 2. Estrutura da página (ordem)
+
+| # | Bloco | Arquivo | Onde colar no RD | O que é |
+|---|---|---|---|---|
+| 1 | Faixa em loop | `blocks/01-faixa.html` | Componente HTML | Faixa rosa "e-book ✦ calendário DE MODA" que anda **sempre para a direita**, ritmo constante (não reage ao scroll), pausa no hover |
+| 2 | Hero | `blocks/02-hero.html` | Componente HTML | Logo, título (3 linhas no desktop), subtítulo, botão "Baixar grátis" (leva ao formulário), mockup do ebook, fundo escuro com textura |
+| 3 | Para quem é | `blocks/03-para-quem-e.html` | Componente HTML | Título + subtítulo, 4 cards pretos, botão "Baixar meu calendário" (leva ao formulário) |
+| 4 | Aproveite melhor cada oportunidade | `blocks/04-planeje-antes.html` | Componente HTML | Leque de 4 páginas do ebook + lista numerada de 4 itens |
+| 5 | CTA final + formulário | `blocks/05-css-rd.css` | **Edição Avançada → CSS** | Foto de fundo e estrutura montadas **no editor do RD**; só o CSS é nosso (card, título, formulário nativo) |
+| 6 | Rodapé | `blocks/06-rodape.html` | Componente HTML | Logo Sizebay, logo do calendário, botão Topo, texto institucional, 4 redes |
+
+Outros arquivos: `blocks/05-css-rd-minimo.css` (versão mínima de segurança do CSS do bloco 5: só cor/borda/fonte, zero layout), `CLAUDE.md` (regras de trabalho), `assets/star.svg` (não usado).
+
+### Elementos nativos do RD (bloco 5)
+
+| Elemento | ID | Observação |
+|---|---|---|
+| Card preto (caixa que envolve título + formulário) | `#rd-box-mwxs78b1` | Alvo do botão da hero e do bloco 3 |
+| Título nativo | `#rd-text-mwxu2l3a` | Texto: "Baixe gratuitamente o Calendário de Moda 2027" |
+| Formulário nativo (2 colunas, montado no RD) | `#rd-form-joq3m2m5` / classe `.rd-form` | Campos: Nome, Email, Empresa, Cargo + pergunta anti-spam do RD ("1 + 6 = ?"). Texto do botão definido no RD: "Quero meu calendário" |
+
+> Na versão EN o RD vai gerar **IDs novos** (outra LP, outro formulário): refazer o CSS trocando os 3 IDs.
+
+## 3. Tokens de design
+
+| Token | Valor |
+|---|---|
+| Escuro | `#202329` |
+| Rosa | `#FF9ACB` (hover `#FFB0D7`) |
+| Campos | fundo `#F0F4F7`, borda `#DDE7EE`, raio 12px |
+| Texto secundário | `rgba(255,255,255,.8)` sobre escuro; `#434A50` sobre claro |
+| Títulos | Anton, caixa alta, 48px, line-height 1.2, letter-spacing -1.0112px |
+| Corpo | Outfit (300/400/500/600) |
+| Botões / etiquetas | Instrument Sans Bold, 18px, caixa alta, letter-spacing 1.6px |
+| Container | 1080px centralizado (canvas 1920px) |
+
+**Tamanho de título padrão (todas as seções):** desktop 48px; abaixo disso `clamp(24px, 7.2vw, 48px)` (≈28px em 390px). Exceção: o bloco 4 encolhe entre ~900 e 1040px porque a coluna do texto fica estreita. O título do formulário (nativo) usa `clamp(28px, 8.6vw, 48px)`.
+
+**Botões de CTA** (hero, bloco 3, formulário): pílula rosa, texto `#202329`, seta ↗; no hover clareia, sobe 2px com sombra e a seta sai pela diagonal enquanto outra entra (no formulário, por CSS, a seta só se desloca).
+
+## 4. Imagens hospedadas no RD (PT)
+
+| Uso | URL |
+|---|---|
+| Hero · fundo (WebP 3840×1600) — **sem texto, reaproveitável** | `https://d335luupugsy2.cloudfront.net/cms/files/933366/1795703368/$4tpaoklllts` |
+| Hero · mockup da revista (WebP transparente 1258×1336) — **tem capa em PT** | `https://d335luupugsy2.cloudfront.net/cms/files/933366/1795703368/$qbui5flu52` |
+| Bloco 4 · capa (748×1000, sombra embutida) — **PT** | `https://d335luupugsy2.cloudfront.net/cms/files/933366/1795703368/$xhj7f32ekrm` |
+| Bloco 4 · página rosa (usada 2×) — **PT** | `https://d335luupugsy2.cloudfront.net/cms/files/933366/1795703368/$tw0kh085e28` |
+| Bloco 4 · página Janeiro — **PT** | `https://d335luupugsy2.cloudfront.net/cms/files/933366/1795703368/$trplsdqx9h` |
+| Bloco 5 · foto de fundo da seção (livro aberto) | configurada direto na seção do RD |
+
+Imagens com sombra embutida: o cartão fica dentro de margem transparente; no CSS zerar `box-shadow`/`border-radius` e restringir o hover à área visível (`.cm27-pg__hit`).
+
+## 5. Links do rodapé (PT)
+
+| Rede | URL |
+|---|---|
+| Site / logo Sizebay | https://sizebay.com/pt/ |
+| Instagram | https://www.instagram.com/sizebay/ |
+| LinkedIn | https://br.linkedin.com/company/sizebay |
+| YouTube | https://www.youtube.com/@Sizebay/videos |
+
+Todos `target="_blank" rel="noopener noreferrer"` com `aria-label`.
+
+## 6. Inventário de textos (PT → traduzir para EN)
+
+Conferir cada item contra o Figma EN. Textos dentro de SVG (logos) **não** são editáveis aqui: precisam de SVG novo.
+
+### Bloco 1 · Faixa
+- `e-book`
+- `calendário DE MODA`
+
+### Bloco 2 · Hero
+- Título (3 linhas desktop, `<br>` nas quebras): `As datas que movimentam | o universo da moda, | reunidos em um só lugar`
+- Subtítulo: `Planeje compras, coleções e campanhas com mais estratégia. Tenha acesso a um **calendário completo** com as principais semanas de moda, feiras de negócios, lançamentos de coleções e datas comerciais de **2027.**`
+- Botão: `Baixar grátis`
+- `aria-label` do logo: `Calendário de Moda 2027`
+- `alt` do mockup: `Mockup do e-book Calendário de Moda 2027 aberto sobre a revista`
+- Logo "calendário DE MODA" + selo 2027: **SVG** (precisa da versão EN)
+
+### Bloco 3 · Para quem é
+- Título: `Para quem é o Calendário de Moda 2027?`
+- Subtítulo: `Um guia essencial para quem trabalha com moda e quer se antecipar aos movimentos do mercado.`
+- Card 01: `Gestores de | e-commerce` — `Planeje campanhas, lançamentos e ações comerciais com antecedência.`
+- Card 02: `Compradores e profissionais de produto` — `Acompanhe semanas de moda, feiras e oportunidades para planejar coleções e compras.`
+- Card 03: `Times de marketing` — `Organize o calendário de campanhas e aproveite as principais datas do varejo de moda.`
+- Card 04: `Varejistas e marcas de moda` — `Tenha uma visão estratégica do ano para tomar decisões mais bem planejadas.`
+- Botão: `Baixar meu calendário`
+
+### Bloco 4 · Aproveite melhor cada oportunidade
+- Título (`<br>` na quebra): `Aproveite melhor | cada oportunidade`
+- Subtítulo: `Com as principais datas do setor organizadas em um só lugar, fica mais fácil:`
+- Itens: `Antecipar tendências e movimentos do mercado.` · `Organizar compras, estoque e lançamentos.` · `Planejar campanhas com mais antecedência.` · `Identificar oportunidades comerciais ao longo do ano.`
+- `alt` das 4 páginas: `Página do e-book Calendário de Moda 2027` · `Página de janeiro com semanas de moda e feiras` · `Página de conclusão do e-book` · `Capa do e-book Calendário de Moda 2027`
+- As 4 imagens contêm texto do ebook em PT: **precisam ser regeradas a partir do ebook EN**
+
+### Bloco 5 · Formulário (textos configurados no RD)
+- Título: `Baixe gratuitamente o Calendário de Moda 2027`
+- Rótulos: `Nome*` · `Email*` · `Empresa*` · `Cargo*` · pergunta anti-spam do RD
+- Botão: `Quero meu calendário` (CSS coloca em maiúsculas e adiciona a seta)
+
+### Bloco 6 · Rodapé
+- Botão: `Topo` (`aria-label`: `Voltar ao topo`)
+- Texto: `Há mais de uma década, desenvolvemos tecnologia e inteligência para transformar a experiência de compra no e-commerce de moda.`
+- `aria-label`s: `Sizebay (abre em nova aba)` · `Calendário de Moda 2027` · `Site da Sizebay (abre em nova aba)` · `Instagram da Sizebay (abre em nova aba)` · `LinkedIn da Sizebay (abre em nova aba)` · `YouTube da Sizebay (abre em nova aba)`
+- Logo Sizebay e logo do calendário: **SVG** (o do calendário precisa da versão EN)
+
+## 7. Regras de trabalho (decisões do usuário e padrões)
+
+**Entrega**
+- Todo HTML sai **com animações e interações** e **mobile no mesmo código**.
+- **Todo CSS num único arquivo** `.css` (Edição Avançada), sempre enviado como arquivo.
+- O usuário copia os arquivos da lista **"Saídas"** do chat: cada arquivo ali é uma **cópia congelada**. Toda vez que um arquivo mudar, **reenviar** e avisar qual é o novo (isso já causou "não mudou nada").
+
+**Visual (decidido pelo usuário)**
+- Hero no **tamanho do design (800px)**: uma versão que encolhia pela altura da tela foi **rejeitada**; não refazer.
+- Título da hero em **3 linhas** no desktop; coluna de texto de 485px; subtítulo na mesma largura do título.
+- Faixa: **só para a direita**, ritmo independente do scroll, fonte 25px/altura ~50px (desktop), 17px/38px (celular).
+- **Celular:** logo, título e subtítulo **centralizados** nas seções, margem lateral de **32px**; **exceções à esquerda**: conteúdo dos cards pretos do bloco 3 e título/subtítulo/lista do bloco 4.
+- Rodapé no celular: logo Sizebay **pequena (96px)**, logo do calendário **grande (até 290px)**, tudo centralizado.
+- Botão do bloco 3 e da hero levam ao card do formulário (`#rd-box-mwxs78b1`).
+
+**Formulário nativo do RD (não recriar, só estilizar)**
+- O CSS só mexe em **aparência** (cor, borda, cantos, fonte). **Nunca** definir largura/altura/margem/layout do formulário montado no RD (já desfez as 2 colunas e "quebrou a página").
+- Regras de **botão** (única exceção de tamanho): altura automática (mín. 52px), padding vertical 14px, `align-items/justify-content: center`, fonte 18px (16px no celular), seta com `1.2em`. **Não** forçar `display:flex/block !important` em `button`.
+- Todos os seletores começam pelo ID/classe do alvo (nada global). Plano, sem `:is()`, `:has()`, `@supports`.
+
+## 8. Lições técnicas (evitar repetir)
+
+1. **Prefixar tudo por bloco** (classes, `@keyframes`, variáveis): os blocos convivem na mesma página. Já houve colisão: `.cm27-br {display:none}` do bloco 3 escondia as quebras do título da hero; animações com o mesmo nome se sobrescreviam. Exceção segura: `.cm27-w`.
+2. **Full-bleed**: o RD envolve cada bloco em seção > linha > coluna > componente. Blocos de largura total usam `width:100vw` + JS que mede `getBoundingClientRect().left` e aplica `margin-left` negativo. O JS só altera o próprio bloco.
+3. **Folgas em volta da faixa**: zerar padding/margem vertical **só dos invólucros com um único filho** e parar no primeiro contêiner com outros elementos (`flush()`).
+4. **Nunca escondido por JS**: conteúdo visível por padrão; JS só adiciona a animação; garantia por timeout (4,5–6s) se o `IntersectionObserver` falhar; `animation-fill-mode: backwards` (nunca `both`/`forwards`, que travam `transform`).
+5. **Sem `container-type` / `animation-timeline: view()`** em blocos do RD: colapsam a largura ou deixam o conteúdo invisível dentro de contêineres com `overflow:hidden`.
+6. **Texto com `white-space: nowrap` ou `min-width` grande** faz o RD **empilhar colunas**. Em coluna estreita, usar fonte menor com JS de ajuste em vez de `nowrap`.
+7. **Margens negativas no fim de um texto** (para imitar o `text-box-trim` do Figma) cortam a última linha em wrappers com `overflow:hidden`: dar folga.
+8. Regras do RD costumam vencer: alinhamento e propriedades críticas do mobile com **`!important`** (e, quando crítico, também **estilo inline**).
+9. **Links internos** apontam para ids que existem no RD (`#rd-box-mwxs78b1`): funcionam até sem JS; o JS só acrescenta rolagem suave e foco no 1º campo.
+10. **Imagens do RD com sombra embutida** (cartão dentro de margem transparente): ajustar tamanho/posição, zerar sombra no CSS, hover só na área visível.
+11. **Fontes**: Anton, Outfit, Instrument Sans e Instrument Serif via Google Fonts; cada bloco carrega as suas. No CSS do bloco 5, `@import` no topo (se o RD ignorar, as fontes vêm dos outros blocos).
+12. **Sem acesso ao HTML real do RD**: estilizar com seletores `.bricks-form__*` **e** genéricos (`label`, `input`, `select`, `button`) e testar contra um formulário simulado com estilos "hostis".
+13. Para nomes de arquivo ou ids novos: sempre auditar que **nenhum seletor é global** e que o navegador aceita todas as regras (contagem de regras aceitas = regras do arquivo).
+
+## 9. Como testar antes de entregar
+
+- Chromium (Playwright), larguras 1920, 1536, 1366, 1024, 900, 768, 390, 360 e 320.
+- Página com **todos os blocos juntos**, rolando do início ao fim (dispara animações).
+- Verificar: sem erros no console, sem scroll horizontal, títulos com o nº de linhas esperado, alinhamento (centro/esquerda), hover, `prefers-reduced-motion`, sem JS, contêiner recuado simulando o RD, CSS global "hostil" (forçando `text-align`, `letter-spacing`, `button{width:280px}` etc.).
+- Formulário: medir cada campo/rótulo/botão **com e sem** o CSS (diferença deve ser 0 nos campos).
+- Entrega: arquivo final no chat (SendUserFile) + aviso de qual é o novo.
+
+## 10. Roteiro para refazer em EN
+
+1. Ler o Figma EN (link da seção 1) com `get_design_context`/`get_screenshot`, bloco a bloco, e **comparar com o PT**: diferenças de copy, de quebras de linha, de largura (inglês costuma ser mais curto/longo que PT).
+2. Copiar os 5 HTMLs + o CSS para a versão EN (ex.: `blocks-en/01-faixa.html` …), trocando **só** os textos da seção 6 (e `lang`, `alt`, `aria-label`).
+3. **Ajustar as quebras de linha** do título da hero (3 linhas) e do bloco 4 (2 linhas) à nova copy: medir a largura de cada linha em Anton 48px (a coluna do texto da hero tem 485px; a do bloco 4 tem 408px).
+4. **Assets que têm texto em PT e precisam de versão EN**: logo "calendário DE MODA" (SVG da hero e do rodapé), mockup da hero, as 4 páginas do leque (regerar do ebook EN), selo "2027" (igual). O fundo da hero e a foto da seção do formulário podem ser reaproveitados.
+5. Subir as imagens EN no RD e trocar as URLs (seção 4); manter as proporções e o enquadramento das imagens com sombra embutida (cartão 605×858 dentro de 748×1000).
+6. **Links do rodapé**: trocar `https://sizebay.com/pt/` pela versão EN do site; confirmar os perfis (LinkedIn `br.linkedin.com` e outros) com o time.
+7. **Formulário EN**: criar o formulário/LP no RD, anotar os **3 IDs novos** (card, título, formulário) e regerar o CSS trocando os IDs; botão do RD com o texto EN em maiúsculas via CSS.
+8. Botões de CTA: manter `href="#<id do card>"` com o ID novo do card EN.
+9. Rodar a checklist da seção 9 e **reenviar todos os arquivos** (cada um com legenda de versão).
+10. Atualizar este documento com o que for diferente no EN.
+
+## 11. Arquivos do projeto
+
+```
+lp-calendario/
+├── CLAUDE.md                                   regras permanentes de trabalho
+├── landing-page-material-rico_calendario-de-moda-2027_PT.md   este documento
+├── assets/star.svg                             (não usado)
+└── blocks/
+    ├── 01-faixa.html
+    ├── 02-hero.html
+    ├── 03-para-quem-e.html
+    ├── 04-planeje-antes.html
+    ├── 05-css-rd.css                           CSS do bloco 5 (card + título + formulário)
+    ├── 05-css-rd-minimo.css                    versão mínima de segurança
+    └── 06-rodape.html
+```
+
+## 12. Versão EN (feita) · `blocks-en/` e `assets-en/`
+
+Copy tirada do Figma EN (nó 1046:1407). Mesmos 6 blocos, mesma estrutura e comportamento da PT. Pastas do repositório: `blocks/` = PT, `blocks-en/` = EN, `assets-en/` = imagens e SVGs EN.
+
+| Arquivo EN | Observação |
+|---|---|
+| `blocks-en/01-faixa.html` | "e-book ✦ Fashion Calendar" |
+| `blocks-en/02-hero.html` | Título em 2 linhas ("The dates that move / fashion, all in one place"), botão "I want my calendar", logo EN em SVG, mockup EN |
+| `blocks-en/03-para-quem-e.html` | "Who is the Fashion Calendar 2027 for?" + 4 cards + "Download my calendar" |
+| `blocks-en/04-planeje-antes.html` | "Make the most of every opportunity" + leque com páginas EN |
+| `blocks-en/05-css-rd.css` (+ `-minimo`) | Mesmo CSS da PT; **trocar os 3 IDs** pelos da LP EN (instruções no topo do arquivo) |
+| `blocks-en/06-rodape.html` | Logo EN; Instagram `sizebay.global`; site `sizebay.com/en/`; LinkedIn e YouTube iguais à PT |
+
+**Imagens EN já no RD (conta 933370):**
+
+| Uso | URL |
+|---|---|
+| Hero · mockup | `https://d335luupugsy2.cloudfront.net/cms/files/933370/1795785235/$yuwyxb64vnm` |
+| Bloco 4 · capa | `https://d335luupugsy2.cloudfront.net/cms/files/933370/1795785235/$18qtphfqj7i` |
+| Bloco 4 · página rosa (usada 2×) | `https://d335luupugsy2.cloudfront.net/cms/files/933370/1795785235/$w4t3baucqsp` |
+| Bloco 4 · página branca (January) | `https://d335luupugsy2.cloudfront.net/cms/files/933370/1795785235/$xdltv7m4i09` |
+| Hero · fundo | o mesmo da PT (`933366/1795703368/$4tpaoklllts`, sem texto) |
+
+Os originais estão em `assets-en/` (`hero-mockup-en.webp`, `leque-capa-en.webp`, `leque-rosa-en.webp`, `leque-january-en.webp`; logo vetorizada `logo-calendar-en.svg` e selo `tag-2027-en.svg`).
+
+**Pendente na LP EN:** trocar `#rd-box-mwxs78b1`, `#rd-text-mwxu2l3a` e `#rd-form-joq3m2m5` pelos IDs novos do RD (hero, bloco 3 e CSS do bloco 5), e configurar os rótulos do formulário em inglês no próprio RD (Name, Corporate email, Company, Role; botão "Download my calendar").
+
+**Diferenças em relação ao Figma EN:** os cards do bloco 3 começam em minúscula no Figma e em maiúscula no HTML; o botão do rodapé diz "TOPO" no Figma e "Top" no HTML.
+
+**Como foi feito:** a logo EN foi vetorizada a partir de um print do Figma (não é o vetor original); as páginas do leque vêm do e-book EN (páginas 1, 3, 4 e 32), encaixadas no molde das imagens PT (605×858 dentro de 748×1000, com sombra embutida).

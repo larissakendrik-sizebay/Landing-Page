@@ -1,0 +1,272 @@
+<!-- ============================================================
+  BLOCK 03 · Who is the Fashion Calendar 2027 for?
+  Cole este arquivo inteiro em um componente "HTML" do RD Station.
+  Autocontido (HTML + CSS + JS). Tudo escopado em .cm27-who.
+============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@700&family=Outfit:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+  .cm27-who {
+    --cm27-ink: #202329;
+    --cm27-pink: #ff9acb;
+
+    position: relative;
+    display: block;
+    /* Largura total da página, mesmo dentro de um container do RD (o JS refina o valor exato) */
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    overflow: hidden;
+    padding-block: 120px;
+    background: #fff;
+    color: var(--cm27-ink);
+    font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .cm27-who *, .cm27-who *::before, .cm27-who *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .cm27-who__inner {
+    width: min(1080px, 100% - 48px);
+    margin-inline: auto;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 64px;
+  }
+
+  /* ---------- Cabeçalho ---------- */
+  .cm27-who__head { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+  .cm27-who__title {
+    font-family: "Anton", "Impact", sans-serif; font-weight: 400;
+    font-size: 48px; line-height: 1.2; letter-spacing: -1.0112px; text-transform: uppercase;
+    margin-block: -8px;                               /* equivale ao "text-box-trim" do Figma */
+  }
+  .cm27-who__sub { max-width: 520px; font-weight: 300; font-size: 18px; line-height: 1.5; margin-block: -7px; }
+
+  /* Palavras do título (máscara para o efeito de subida) */
+  .cm27-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; margin-bottom: -.06em; }
+  .cm27-w > span { display: inline-block; }
+
+  /* ---------- Cards ---------- */
+  .cm27-who__cards { list-style: none; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+
+  .cm27-card {
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: 20px;
+    padding: 32px; border-radius: 10px;
+    background: var(--cm27-ink); color: #fff;
+    transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s ease;
+  }
+  .cm27-card::before {                                /* linha rosa fina que "desenha" no topo, no hover */
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: var(--cm27-pink);
+    transform: scaleX(0); transform-origin: left center;
+    transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+  }
+  .cm27-card__num { font-family: "Anton", "Impact", sans-serif; font-size: 40px; line-height: 1; color: var(--cm27-pink); }
+  .cm27-card__title { font-family: "Anton", "Impact", sans-serif; font-weight: 400; font-size: 28px; line-height: 1.15; letter-spacing: -.3px; color: #fff; margin-block: -4px; }
+  .cm27-card__desc { font-weight: 400; font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, .8); margin-block: -6px; }
+  .cm27-nowrap { white-space: nowrap; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cm27-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(32, 35, 41, .16); }
+    .cm27-card:hover::before { transform: scaleX(1); }
+  }
+  /* Toque (celular): leve "afundar" enquanto o dedo está em cima */
+  @media (hover: none) {
+    .cm27-card:active { transform: scale(.99); }
+    .cm27-card:active::before { transform: scaleX(1); transition-duration: .3s; }
+  }
+
+  /* ---------- Botão (igual ao da hero) ---------- */
+  .cm27-who__action { width: 100%; display: flex; justify-content: center; margin-top: -16px; }
+  .cm27-who .cm27-who__cta {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 16px;
+    width: fit-content; min-height: 56px; padding: 16px 72px;
+    border: 1.5px solid var(--cm27-pink); border-radius: 50px;
+    background: var(--cm27-pink); color: var(--cm27-ink);
+    font-family: "Instrument Sans", "Outfit", sans-serif; font-weight: 700; font-size: 18px; line-height: normal;
+    letter-spacing: 1.6px; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease, background-color .3s ease, border-color .3s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Seta: no hover a atual sai pela diagonal e uma nova entra pelo canto oposto */
+  .cm27-who__cta-arrow { position: relative; display: block; width: 26px; height: 26px; flex: none; overflow: hidden; }
+  .cm27-who__cta-arrow svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: transform .38s cubic-bezier(.2, .8, .2, 1); }
+  .cm27-who__cta-arrow svg + svg { transform: translate(-130%, 130%); }
+  @media (hover: hover) and (pointer: fine) {
+    .cm27-who .cm27-who__cta:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(32, 35, 41, .22); background: #ffb0d7; border-color: #ffb0d7; }
+    .cm27-who .cm27-who__cta:hover .cm27-who__cta-arrow svg:first-child { transform: translate(130%, -130%); }
+    .cm27-who .cm27-who__cta:hover .cm27-who__cta-arrow svg + svg { transform: none; }
+  }
+  .cm27-who .cm27-who__cta:active { transform: scale(.98); }
+  .cm27-who .cm27-who__cta:focus-visible { outline: 3px solid var(--cm27-ink); outline-offset: 4px; }
+
+  /* Conteúdo dos cards pretos sempre alinhado à esquerda (número, título e texto), em qualquer tela */
+  .cm27-who .cm27-card { align-items: flex-start !important; text-align: left !important; }
+  .cm27-who .cm27-card__num, .cm27-who .cm27-card__title, .cm27-who .cm27-card__desc { text-align: left !important; }
+
+  /* ---------- Animação de entrada (só com JS: sem JS tudo aparece normalmente) ---------- */
+  @keyframes cm27-who-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  @keyframes cm27-who-word { from { transform: translateY(105%); } to { transform: none; } }
+
+  .cm27-who.is-js .cm27-who__sub,
+  .cm27-who.is-js .cm27-card { opacity: 0; }
+  .cm27-who.is-js .cm27-w > span { transform: translateY(105%); }
+
+  .cm27-who.is-in .cm27-who__sub,
+  .cm27-who.is-in .cm27-card { opacity: 1; }
+  .cm27-who.is-in .cm27-w > span { transform: none; }
+
+  .cm27-who.is-in .cm27-w > span { animation: cm27-who-word .8s cubic-bezier(.2, .7, .2, 1) calc(var(--wi, 0) * 55ms) backwards; }
+  .cm27-who.is-in .cm27-who__sub { animation: cm27-who-rise .8s cubic-bezier(.2, .7, .2, 1) 420ms backwards; }
+  .cm27-who.is-in .cm27-who__cta { animation: cm27-who-rise .85s cubic-bezier(.2, .7, .2, 1) 950ms backwards; }
+  .cm27-who.is-in .cm27-card { animation: cm27-who-rise .85s cubic-bezier(.2, .7, .2, 1) calc(520ms + var(--i, 0) * 110ms) backwards; }
+
+  /* ---------- Tablet: 2 × 2 ---------- */
+  @media (max-width: 999px) {
+    .cm27-who__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cm27-who__title { font-size: clamp(24px, 7.2vw, 48px); }          /* tamanho padrão dos títulos (igual em todas as seções) */
+    .cm27-who .cm27-br { display: none; }
+  }
+
+  /* ---------- Mobile: 1 coluna ---------- */
+  @media (max-width: 599px) {
+    .cm27-who { padding-block: 72px; }
+    .cm27-who__inner { gap: 40px; }
+
+    .cm27-who__sub { font-size: 16px; }
+    .cm27-who__cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .cm27-who__action { margin-top: -8px; }
+    .cm27-who .cm27-who__cta { width: 100%; padding: 16px 24px; font-size: 16px; }
+    .cm27-card { padding: 28px 24px; gap: 16px; }
+    .cm27-card__title { font-size: 26px; }
+    .cm27-card__desc { font-size: 16px; }
+  }
+
+  /* Celular: margem lateral maior (32px de cada lado) */
+  @media (max-width: 767px) {
+    .cm27-who__inner { width: min(1080px, 100% - 64px); }
+  }
+
+  /* Acessibilidade: reduzir movimento */
+  @media (prefers-reduced-motion: reduce) {
+    .cm27-who *, .cm27-who *::before, .cm27-who *::after { animation: none !important; transition: none !important; }
+    .cm27-who.is-js .cm27-who__sub, .cm27-who.is-js .cm27-card { opacity: 1 !important; }
+    .cm27-who.is-js .cm27-w > span { transform: none !important; }
+  }
+</style>
+
+<section class="cm27-who" data-cm27-who aria-labelledby="cm27-who-title">
+  <script>document.currentScript.parentElement.classList.add('is-js');</script>
+  <div class="cm27-who__inner">
+
+    <header class="cm27-who__head">
+      <h2 class="cm27-who__title" id="cm27-who-title" data-cm27-words>Who is the Fashion Calendar 2027 for?</h2>
+      <p class="cm27-who__sub">An essential guide for anyone working in fashion who wants to stay ahead of market movements.</p>
+    </header>
+
+    <ul class="cm27-who__cards">
+      <li class="cm27-card" style="--i:0; text-align:left !important">
+        <span class="cm27-card__num" aria-hidden="true">01</span>
+        <h3 class="cm27-card__title">E-commerce<br class="cm27-br"> managers</h3>
+        <p class="cm27-card__desc">Plan campaigns, launches and commercial actions in advance.</p>
+      </li>
+      <li class="cm27-card" style="--i:1; text-align:left !important">
+        <span class="cm27-card__num" aria-hidden="true">02</span>
+        <h3 class="cm27-card__title">Buyers and product professionals</h3>
+        <p class="cm27-card__desc">Keep track of fashion weeks, trade fairs and opportunities to plan collections and purchases.</p>
+      </li>
+      <li class="cm27-card" style="--i:2; text-align:left !important">
+        <span class="cm27-card__num" aria-hidden="true">03</span>
+        <h3 class="cm27-card__title">Marketing teams</h3>
+        <p class="cm27-card__desc">Organize your campaign calendar and make the most of the key dates in fashion retail.</p>
+      </li>
+      <li class="cm27-card" style="--i:3; text-align:left !important">
+        <span class="cm27-card__num" aria-hidden="true">04</span>
+        <h3 class="cm27-card__title">Fashion brands and retailers</h3>
+        <p class="cm27-card__desc">Get a strategic view of the year to make better-planned decisions.</p>
+      </li>
+    </ul>
+
+    <div class="cm27-who__action">
+      <a class="cm27-who__cta" href="#rd-box-mwxs78b1" data-cm27-who-cta>
+        <span>Download my calendar</span>
+        <span class="cm27-who__cta-arrow" aria-hidden="true"><svg class="cm27-who__arrow" aria-hidden="true" focusable="false" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M7.58333 18.4167L18.4167 7.58333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M7.58333 7.58333H18.4167V18.4167" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</svg><svg class="cm27-who__arrow" aria-hidden="true" focusable="false" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M7.58333 18.4167L18.4167 7.58333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M7.58333 7.58333H18.4167V18.4167" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</svg></span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.querySelector('[data-cm27-who]');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+
+  /* Full-bleed: ocupa a largura da janela mesmo dentro de container com recuo (RD) */
+  function bleed() {
+    root.style.width = document.documentElement.clientWidth + 'px';
+    root.style.maxWidth = 'none';
+    root.style.marginLeft = '0px';
+    root.style.marginLeft = (-root.getBoundingClientRect().left) + 'px';
+  }
+  bleed();
+  window.addEventListener('resize', bleed);
+  window.addEventListener('load', bleed);
+  setTimeout(bleed, 300); setTimeout(bleed, 1500);
+
+  /* Título: cada palavra vira uma "máscara" para subir em sequência */
+  var title = root.querySelector('[data-cm27-words]');
+  if (title && !title.dataset.split) {
+    title.dataset.split = '1';
+    var words = title.textContent.trim().split(/\s+/);
+    title.textContent = '';
+    words.forEach(function (w, i) {
+      var m = document.createElement('span'); m.className = 'cm27-w'; m.style.setProperty('--wi', i);
+      var s = document.createElement('span'); s.textContent = w; m.appendChild(s);
+      title.appendChild(m);
+      if (i < words.length - 1) title.appendChild(document.createTextNode(' '));
+    });
+  }
+
+  /* Botão: leva ao formulário. O link já aponta para o card (#rd-box-mwxs78b1), então funciona até sem JS;
+     com JS a rolagem é suave e o foco vai para o 1º campo. */
+  var cta = root.querySelector('[data-cm27-who-cta]');
+  if (cta) cta.addEventListener('click', function (e) {
+    var t = document.querySelector(cta.getAttribute('href')) || document.getElementById('cm27-form') || document.getElementById('rd-form-joq3m2m5');
+    if (!t) return;
+    e.preventDefault();
+    var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    t.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: t.offsetHeight > window.innerHeight * 0.9 ? 'start' : 'center' });
+    var f = t.querySelector('input, select, textarea');
+    if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (_) {} }, rm ? 0 : 800);
+  });
+
+  /* Dispara a entrada quando o bloco aparece na tela (uma vez só) */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show() { root.classList.add('is-in'); }
+  if (reduce || !('IntersectionObserver' in window)) { show(); return; }
+  var io = new IntersectionObserver(function (en) {
+    if (en[0].isIntersecting) { show(); io.disconnect(); }
+  }, { threshold: 0.2 });
+  io.observe(root);
+  setTimeout(function () {                           // segurança: se o bloco já estiver visível e o observer atrasar
+    var r = root.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.8 && r.bottom > 0) show();
+  }, 1200);
+  setTimeout(show, 6000);                            // garantia: nunca fica escondido se o observador falhar
+})();
+</script>

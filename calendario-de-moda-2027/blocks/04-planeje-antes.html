@@ -1,0 +1,265 @@
+<!-- ============================================================
+  BLOCO 04 · Aproveite melhor cada oportunidade (leque de páginas + lista)
+  Cole este arquivo inteiro em um componente "HTML" do RD Station.
+  Autocontido (HTML + CSS + JS). Tudo escopado em .cm27-plan.
+
+  IMAGENS (já hospedadas no RD): capa, página rosa (2 vezes) e janeiro.
+  Já trazem sombra embutida e margem transparente (748×1000).
+============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+  .cm27-plan {
+    --cm27-ink: #202329;
+    --cm27-pink: #ff9acb;
+
+    position: relative;
+    display: block;
+    /* Largura total da página, mesmo dentro de um container do RD (o JS refina o valor exato) */
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    overflow: hidden;
+    padding-block: 120px;
+    background: var(--cm27-ink);
+    color: #fff;
+    font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .cm27-plan *, .cm27-plan *::before, .cm27-plan *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .cm27-plan__inner {
+    width: min(1036px, 100% - 48px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 548fr) minmax(0, 408fr);     /* 548 + 80 + 408 = 1036 no desktop */
+    column-gap: clamp(32px, 7.7vw, 80px);
+    align-items: center;
+  }
+
+  /* ---------- Leque de páginas ---------- */
+  .cm27-plan__fan { position: relative; width: 100%; aspect-ratio: 548 / 600; animation: cm27-plan-float 8s ease-in-out 2s infinite; }
+
+  /* As imagens do RD já trazem sombra embutida e margem transparente (cartão de 605×858 dentro de 748×1000) */
+  .cm27-pg {
+    position: absolute; left: var(--l); top: var(--t); width: 68.43%; z-index: var(--z);
+    pointer-events: none;                              /* só a área visível da página (.cm27-pg__hit) recebe o mouse */
+    transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0);   /* parallax (JS) */
+  }
+  .cm27-pg.is-top { z-index: 10; }
+  .cm27-pg__card {
+    position: relative; display: block; width: 100%; aspect-ratio: 748 / 1000;
+    transform: rotate(var(--r)); transform-origin: 49.93% 47.1%;   /* gira em torno do centro do cartão */
+    transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+    pointer-events: none;
+  }
+  .cm27-pg__card.is-hover { transform: translateY(-3.5%) rotate(calc(var(--r) * .55)); }
+  .cm27-pg__card img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+  .cm27-pg__hit { position: absolute; inset: 4.2% 9.63% 10% 9.49%; pointer-events: auto; }   /* cobre só o cartão visível */
+
+  /* ---------- Texto ---------- */
+  .cm27-plan__text { display: flex; flex-direction: column; gap: 42px; width: 100%; }
+  .cm27-plan__head { display: flex; flex-direction: column; gap: 20px; }
+  .cm27-plan .cm27-plan__title {
+    font-family: "Anton", "Impact", sans-serif; font-weight: 400;
+    font-size: clamp(34px, calc(5vw - 4px), 48px);     /* 48px a partir de ~1040px; encolhe junto com a coluna */
+    line-height: 1.2; letter-spacing: -1.0112px; text-transform: uppercase; color: #fff;
+    margin-block: -8px;                                /* equivale ao "text-box-trim" do Figma */
+  }
+  .cm27-plan__sub { font-weight: 300; font-size: 18px; line-height: 1.5; margin-block: -7px; }
+
+  /* Alinhamento à esquerda em qualquer tamanho de tela (!important: o RD não sobrescreve) */
+  .cm27-plan .cm27-plan__head, .cm27-plan .cm27-plan__title, .cm27-plan .cm27-plan__sub, .cm27-plan .cm27-item__text { text-align: left !important; }
+
+  /* Desktop: título em 2 linhas fixas, como no design */
+  @media (min-width: 900px) { .cm27-plan .cm27-plan__title { white-space: nowrap; } }
+
+  /* Palavras do título (máscara para o efeito de subida) */
+  .cm27-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; margin-bottom: -.06em; }
+  .cm27-w > span { display: inline-block; }
+
+  .cm27-plan__list { list-style: none; display: flex; flex-direction: column; }
+  .cm27-item { position: relative; display: flex; align-items: center; }
+  .cm27-item + .cm27-item { margin-top: 18px; padding-top: 18px; }
+  .cm27-item + .cm27-item::before {                    /* divisor (branco 20%) */
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: rgba(255, 255, 255, .2); transform-origin: left center;
+  }
+  .cm27-item__num { flex: none; width: 72px; font-family: "Anton", "Impact", sans-serif; font-size: 44px; line-height: 1; color: var(--cm27-pink); margin-block: -3px; }
+  .cm27-item__text { flex: 1 1 0; min-width: 0; font-weight: 400; font-size: 24px; line-height: 1.35; color: #fff; margin-block: -8px; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+  /* No design só o 1º item tem a folga da entrelinha cortada; os demais têm altura cheia */
+  .cm27-item + .cm27-item .cm27-item__num,
+  .cm27-item + .cm27-item .cm27-item__text { margin-block: 0; }
+  @media (hover: hover) and (pointer: fine) {
+    .cm27-item:hover .cm27-item__text { transform: translateX(6px); }
+  }
+
+  /* ---------- Animações (só com JS: sem JS tudo aparece normalmente) ---------- */
+  @keyframes cm27-plan-float  { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes cm27-plan-fan-in { from { opacity: 0; transform: translate(var(--ex), var(--ey)) rotate(0deg) scale(.88); } to { opacity: 1; transform: rotate(var(--r)); } }
+  @keyframes cm27-plan-rise   { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  @keyframes cm27-plan-word   { from { transform: translateY(105%); } to { transform: none; } }
+
+  .cm27-plan.is-js .cm27-pg__card,
+  .cm27-plan.is-js .cm27-plan__sub,
+  .cm27-plan.is-js .cm27-item { opacity: 0; }
+  .cm27-plan.is-js .cm27-w > span { transform: translateY(105%); }
+  .cm27-plan.is-js .cm27-item + .cm27-item::before { transform: scaleX(0); }
+
+  .cm27-plan.is-in .cm27-pg__card,
+  .cm27-plan.is-in .cm27-plan__sub,
+  .cm27-plan.is-in .cm27-item { opacity: 1; }
+  .cm27-plan.is-in .cm27-w > span { transform: none; }
+  .cm27-plan.is-in .cm27-item + .cm27-item::before { transform: scaleX(1); }
+
+  .cm27-plan.is-in .cm27-pg__card { animation: cm27-plan-fan-in 1.05s cubic-bezier(.2, .7, .2, 1) calc(var(--k) * 140ms) backwards; }
+  .cm27-plan.is-in .cm27-w > span { animation: cm27-plan-word .8s cubic-bezier(.2, .7, .2, 1) calc(150ms + var(--wi, 0) * 60ms) backwards; }
+  .cm27-plan.is-in .cm27-plan__sub { animation: cm27-plan-rise .8s cubic-bezier(.2, .7, .2, 1) 450ms backwards; }
+  .cm27-plan.is-in .cm27-item { animation: cm27-plan-rise .8s cubic-bezier(.2, .7, .2, 1) calc(600ms + var(--i, 0) * 130ms) backwards; }
+  .cm27-plan.is-in .cm27-item + .cm27-item::before { transition: transform .9s cubic-bezier(.2, .7, .2, 1) calc(650ms + var(--i, 0) * 130ms); }
+
+  /* ---------- Mobile / tablet (mesmo código): leque em cima, texto embaixo ---------- */
+  @media (max-width: 899px) {
+    .cm27-plan { padding-block: 72px; }
+    .cm27-plan__inner { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+    .cm27-plan__fan { width: min(100%, 440px); margin-inline: auto; }
+    .cm27-plan .cm27-plan__title { font-size: clamp(24px, 7.2vw, 48px); }      /* tamanho padrão dos títulos (igual em todas as seções) */
+    .cm27-plan .cm27-br { display: none; }
+    .cm27-plan__sub { font-size: 16px; }
+    .cm27-plan__text { gap: 32px; }
+    .cm27-item__num { width: 56px; font-size: 36px; }
+    .cm27-item__text { font-size: 20px; }
+  }
+
+  /* Celular: margem lateral maior (32px de cada lado) */
+  @media (max-width: 767px) {
+    .cm27-plan__inner { width: min(1036px, 100% - 64px); }
+  }
+
+  /* Acessibilidade: reduzir movimento */
+  @media (prefers-reduced-motion: reduce) {
+    .cm27-plan *, .cm27-plan *::before, .cm27-plan *::after { animation: none !important; transition: none !important; }
+    .cm27-plan.is-js .cm27-pg__card, .cm27-plan.is-js .cm27-plan__sub, .cm27-plan.is-js .cm27-item { opacity: 1 !important; }
+    .cm27-plan.is-js .cm27-w > span { transform: none !important; }
+    .cm27-plan.is-js .cm27-item + .cm27-item::before { transform: none !important; }
+  }
+</style>
+
+<section class="cm27-plan" data-cm27-plan aria-labelledby="cm27-plan-title">
+  <script>document.currentScript.parentElement.classList.add('is-js');</script>
+  <div class="cm27-plan__inner">
+
+    <!-- Leque de páginas do e-book (de trás para frente) -->
+    <div class="cm27-plan__fan" data-cm27-fan>
+      <div class="cm27-pg" data-depth=".4" style="--l:-0.70%; --t:-0.05%; --r:-9deg; --z:1; --k:0; --ex:42%; --ey:6%">
+        <div class="cm27-pg__card"><img src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1795703368/$tw0kh085e28" alt="Página do e-book Calendário de Moda 2027" width="748" height="1000" loading="lazy" decoding="async"><span class="cm27-pg__hit"></span></div>
+      </div>
+      <div class="cm27-pg" data-depth=".6" style="--l:33.53%; --t:1.28%; --r:5deg; --z:2; --k:1; --ex:-42%; --ey:8%">
+        <div class="cm27-pg__card"><img src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1795703368/$trplsdqx9h" alt="Página de janeiro com semanas de moda e feiras" width="748" height="1000" loading="lazy" decoding="async"><span class="cm27-pg__hit"></span></div>
+      </div>
+      <div class="cm27-pg" data-depth=".8" style="--l:28.43%; --t:19.24%; --r:16deg; --z:3; --k:2; --ex:-30%; --ey:-10%">
+        <div class="cm27-pg__card"><img src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1795703368/$tw0kh085e28" alt="Página de conclusão do e-book" width="748" height="1000" loading="lazy" decoding="async"><span class="cm27-pg__hit"></span></div>
+      </div>
+      <div class="cm27-pg" data-depth="1" style="--l:10.95%; --t:17.24%; --r:-3deg; --z:4; --k:3; --ex:0%; --ey:14%">
+        <div class="cm27-pg__card"><img src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1795703368/$xhj7f32ekrm" alt="Capa do e-book Calendário de Moda 2027" width="748" height="1000" loading="lazy" decoding="async"><span class="cm27-pg__hit"></span></div>
+      </div>
+    </div>
+
+    <div class="cm27-plan__text">
+      <header class="cm27-plan__head" style="text-align:left !important">
+        <h2 class="cm27-plan__title" id="cm27-plan-title" data-cm27-words style="text-align:left !important">Aproveite melhor<br class="cm27-br"> cada oportunidade</h2>
+        <p class="cm27-plan__sub" style="text-align:left !important">Com as principais datas do setor organizadas em um só lugar, fica mais fácil:</p>
+      </header>
+
+      <ol class="cm27-plan__list">
+        <li class="cm27-item" style="--i:0"><span class="cm27-item__num" aria-hidden="true">01</span><p class="cm27-item__text">Antecipar tendências e movimentos do mercado.</p></li>
+        <li class="cm27-item" style="--i:1"><span class="cm27-item__num" aria-hidden="true">02</span><p class="cm27-item__text">Organizar compras, estoque e lançamentos.</p></li>
+        <li class="cm27-item" style="--i:2"><span class="cm27-item__num" aria-hidden="true">03</span><p class="cm27-item__text">Planejar campanhas com mais antecedência.</p></li>
+        <li class="cm27-item" style="--i:3"><span class="cm27-item__num" aria-hidden="true">04</span><p class="cm27-item__text">Identificar oportunidades comerciais ao longo do ano.</p></li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.querySelector('[data-cm27-plan]');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+
+  /* Full-bleed: ocupa a largura da janela mesmo dentro de container com recuo (RD) */
+  function bleed() {
+    root.style.width = document.documentElement.clientWidth + 'px';
+    root.style.maxWidth = 'none';
+    root.style.marginLeft = '0px';
+    root.style.marginLeft = (-root.getBoundingClientRect().left) + 'px';
+  }
+  bleed();
+  window.addEventListener('resize', bleed);
+  window.addEventListener('load', bleed);
+  setTimeout(bleed, 300); setTimeout(bleed, 1500);
+
+  /* Título: cada palavra vira uma "máscara" para subir em sequência (mantém as quebras <br>) */
+  var title = root.querySelector('[data-cm27-words]');
+  if (title && !title.dataset.split) {
+    title.dataset.split = '1';
+    var nodes = Array.prototype.slice.call(title.childNodes), wi = 0;
+    title.textContent = '';
+    nodes.forEach(function (n) {
+      if (n.nodeType === 1 && n.tagName === 'BR') { title.appendChild(n); return; }
+      (n.textContent || '').split(/\s+/).filter(Boolean).forEach(function (w) {
+        var m = document.createElement('span'); m.className = 'cm27-w'; m.style.setProperty('--wi', wi++);
+        var sp = document.createElement('span'); sp.textContent = w; m.appendChild(sp);
+        title.appendChild(m); title.appendChild(document.createTextNode(' '));
+      });
+    });
+  }
+
+  /* Entrada quando o bloco aparece na tela (uma vez só) */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show() { root.classList.add('is-in'); }
+  if (reduce || !('IntersectionObserver' in window)) { show(); }
+  else {
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { show(); io.disconnect(); } }, { threshold: 0.25 });
+    io.observe(root);
+    setTimeout(function () { var r = root.getBoundingClientRect(); if (r.top < window.innerHeight * 0.75 && r.bottom > 0) show(); }, 1200);
+  }
+  if (reduce) return;
+
+  /* Interações só com mouse: página sob o cursor vem para a frente + parallax em camadas */
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  var pages = Array.prototype.slice.call(root.querySelectorAll('.cm27-pg'));
+  pages.forEach(function (pg) {
+    var card = pg.querySelector('.cm27-pg__card'), hit = pg.querySelector('.cm27-pg__hit'), t;
+    hit.addEventListener('pointerenter', function () { clearTimeout(t); pages.forEach(function (o) { if (o !== pg) o.classList.remove('is-top'); }); pg.classList.add('is-top'); card.classList.add('is-hover'); });
+    hit.addEventListener('pointerleave', function () { card.classList.remove('is-hover'); t = setTimeout(function () { pg.classList.remove('is-top'); }, 380); });
+  });
+
+  var cur = pages.map(function () { return { x: 0, y: 0 }; }), tgt = pages.map(function () { return { x: 0, y: 0 }; });
+  var visible = true, running = false;
+  function loop() {
+    var moving = false;
+    pages.forEach(function (pg, i) {
+      var dx = tgt[i].x - cur[i].x, dy = tgt[i].y - cur[i].y;
+      if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) { cur[i].x += dx * 0.08; cur[i].y += dy * 0.08; moving = true; }
+      pg.style.setProperty('--dx', cur[i].x.toFixed(2) + 'px');
+      pg.style.setProperty('--dy', cur[i].y.toFixed(2) + 'px');
+    });
+    if (moving && visible) requestAnimationFrame(loop); else running = false;
+  }
+  function kick() { if (!running && visible) { running = true; requestAnimationFrame(loop); } }
+  root.addEventListener('pointermove', function (e) {
+    var r = root.getBoundingClientRect();
+    var nx = ((e.clientX - r.left) / r.width) * 2 - 1, ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+    pages.forEach(function (pg, i) { var d = parseFloat(pg.dataset.depth) || 0; tgt[i].x = -nx * d * 16; tgt[i].y = -ny * d * 10; });
+    kick();
+  });
+  root.addEventListener('pointerleave', function () { tgt.forEach(function (t) { t.x = 0; t.y = 0; }); kick(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) kick(); }).observe(root);
+})();
+</script>

@@ -1,0 +1,263 @@
+/* ============================================================
+   BLOCO 05 · CSS COMPLETO para a Edição Avançada do RD Station
+   (tudo junto: card + título + formulário nativo)
+
+   Cole este arquivo inteiro, de uma vez, em: Edição Avançada → CSS.
+
+   Alvos:
+   - Card preto ........ #rd-box-mwxs78b1
+   - Título ............ #rd-text-mwxu2l3a
+   - Formulário ........ #rd-form-joq3m2m5  OU  .rd-form
+
+   REGRA DESTE ARQUIVO: só APARÊNCIA (cores, bordas, cantos, fontes, efeitos).
+   Ele NÃO altera tamanho, largura, altura, margem, espaçamento nem layout:
+   as 2 colunas e as medidas que você montou no RD ficam exatamente como estão.
+
+   Nenhum seletor atinge elementos fora desses 3 alvos.
+   CSS puro e "plano" (sem :is(), :has(), @supports nem aninhamento).
+   ============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@700&family=Outfit:wght@400;500&display=swap");
+
+/* ---------- Card preto (só fundo e cantos) ---------- */
+#rd-box-mwxs78b1 {
+  background-color: #202329 !important;
+  border-radius: 10px !important;
+}
+
+/* ---------- Título nativo (mesmo padrão dos títulos do site: Anton, caixa alta, branco) ---------- */
+#rd-text-mwxu2l3a,
+#rd-text-mwxu2l3a * {
+  font-family: "Anton", "Impact", sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(28px, 8.6vw, 48px) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -1.0112px !important;
+  text-transform: uppercase !important;
+  color: #fff !important;
+}
+
+/* ---------- Formulário: rótulos ---------- */
+#rd-form-joq3m2m5 label,
+.rd-form label,
+#rd-form-joq3m2m5 .bricks-form__label,
+.rd-form .bricks-form__label {
+  color: #fff !important;
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-weight: 500 !important;
+}
+
+/* ---------- Formulário: campos (cores, borda, cantos; sem mudar tamanho) ---------- */
+#rd-form-joq3m2m5 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="image"]):not([type="file"]),
+.rd-form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="image"]):not([type="file"]),
+#rd-form-joq3m2m5 select,
+.rd-form select,
+#rd-form-joq3m2m5 textarea,
+.rd-form textarea,
+#rd-form-joq3m2m5 .bricks-form__input,
+.rd-form .bricks-form__input {
+  background-color: #f0f4f7 !important;
+  border: 1px solid #dde7ee !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  color: #202329 !important;
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-weight: 400 !important;
+  outline: none !important;
+  padding-left: 18px !important;
+  padding-right: 18px !important;
+  transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+#rd-form-joq3m2m5 input::placeholder,
+.rd-form input::placeholder,
+#rd-form-joq3m2m5 textarea::placeholder,
+.rd-form textarea::placeholder {
+  color: #8a8a8a !important;
+  opacity: 1;
+}
+#rd-form-joq3m2m5 select,
+.rd-form select {
+  padding-right: 44px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%238a8a8a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 18px center !important;
+  background-size: 16px 16px !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#rd-form-joq3m2m5 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="image"]):not([type="file"]):hover,
+.rd-form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="image"]):not([type="file"]):hover,
+#rd-form-joq3m2m5 select:hover,
+.rd-form select:hover,
+#rd-form-joq3m2m5 textarea:hover,
+.rd-form textarea:hover,
+#rd-form-joq3m2m5 .bricks-form__input:hover,
+.rd-form .bricks-form__input:hover {
+  border-color: #ff9acb !important;
+}
+#rd-form-joq3m2m5 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="image"]):not([type="file"]):focus,
+.rd-form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="image"]):not([type="file"]):focus,
+#rd-form-joq3m2m5 select:focus,
+.rd-form select:focus,
+#rd-form-joq3m2m5 textarea:focus,
+.rd-form textarea:focus,
+#rd-form-joq3m2m5 .bricks-form__input:focus,
+.rd-form .bricks-form__input:focus {
+  background-color: #fff !important;
+  border-color: #ff9acb !important;
+  box-shadow: 0 0 0 4px rgba(255, 154, 203, .30) !important;
+}
+
+/* ---------- Formulário: erro de validação ---------- */
+#rd-form-joq3m2m5 input[aria-invalid="true"],
+.rd-form input[aria-invalid="true"],
+#rd-form-joq3m2m5 select[aria-invalid="true"],
+.rd-form select[aria-invalid="true"],
+#rd-form-joq3m2m5 textarea[aria-invalid="true"],
+.rd-form textarea[aria-invalid="true"],
+#rd-form-joq3m2m5 .bricks-form__field--error input,
+.rd-form .bricks-form__field--error input,
+#rd-form-joq3m2m5 .bricks-form__field--error select,
+.rd-form .bricks-form__field--error select,
+#rd-form-joq3m2m5 .has-error input,
+.rd-form .has-error input,
+#rd-form-joq3m2m5 .has-error select,
+.rd-form .has-error select,
+#rd-form-joq3m2m5 .error input,
+.rd-form .error input,
+#rd-form-joq3m2m5 .error select,
+.rd-form .error select {
+  border-color: #ff6b81 !important;
+  box-shadow: 0 0 0 4px rgba(255, 107, 129, .25) !important;
+}
+#rd-form-joq3m2m5 .bricks-form__error,
+.rd-form .bricks-form__error,
+#rd-form-joq3m2m5 .bricks-form__field--error .bricks-form__message,
+.rd-form .bricks-form__field--error .bricks-form__message,
+#rd-form-joq3m2m5 [role="alert"],
+.rd-form [role="alert"],
+#rd-form-joq3m2m5 .error-message,
+.rd-form .error-message,
+#rd-form-joq3m2m5 .help-block,
+.rd-form .help-block {
+  color: #ffb3bf !important;
+}
+
+/* ---------- Formulário: caixas de seleção e links (se houver) ---------- */
+#rd-form-joq3m2m5 input[type="checkbox"],
+.rd-form input[type="checkbox"],
+#rd-form-joq3m2m5 input[type="radio"],
+.rd-form input[type="radio"] {
+  accent-color: #ff9acb;
+}
+#rd-form-joq3m2m5 a,
+.rd-form a {
+  color: #ff9acb !important;
+}
+
+/* ---------- Formulário: botão (pílula rosa, texto e seta alinhados, sem cortar; altura se ajusta ao texto) ---------- */
+#rd-form-joq3m2m5 button,
+.rd-form button,
+#rd-form-joq3m2m5 input[type="submit"],
+.rd-form input[type="submit"],
+#rd-form-joq3m2m5 a.bricks--component-button,
+.rd-form a.bricks--component-button {
+  background-color: #ff9acb !important;
+  border-radius: 50px !important;
+  box-shadow: none !important;
+  color: #202329 !important;
+  font-family: "Instrument Sans", "Outfit", sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 1.6px !important;
+  text-transform: uppercase !important;
+  text-align: center !important;
+  height: auto !important;
+  min-height: 52px !important;
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease, background-color .3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Celular: texto do botão um pouco menor para caber em 1 linha */
+@media (max-width: 767px) {
+  #rd-form-joq3m2m5 button,
+  .rd-form button,
+  #rd-form-joq3m2m5 input[type="submit"],
+  .rd-form input[type="submit"],
+  #rd-form-joq3m2m5 a.bricks--component-button,
+  .rd-form a.bricks--component-button {
+    font-size: 16px !important;
+    letter-spacing: 1.3px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+}
+/* Seta do design: acompanha o tamanho do texto e fica ao lado dele (só em <button>) */
+#rd-form-joq3m2m5 button:not([type="button"]):not([type="reset"])::after,
+.rd-form button:not([type="button"]):not([type="reset"])::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  margin-left: .6em;
+  vertical-align: -.22em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26' fill='none'%3E%3Cpath d='M7.58333 18.4167L18.4167 7.58333' stroke='%23202329' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M7.58333 7.58333H18.4167V18.4167' stroke='%23202329' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  #rd-form-joq3m2m5 button:hover,
+  .rd-form button:hover,
+  #rd-form-joq3m2m5 input[type="submit"]:hover,
+  .rd-form input[type="submit"]:hover,
+  #rd-form-joq3m2m5 a.bricks--component-button:hover,
+  .rd-form a.bricks--component-button:hover {
+    background-color: #ffb0d7 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, .28) !important;
+  }
+  #rd-form-joq3m2m5 button:hover::after,
+  .rd-form button:hover::after {
+    transform: translate(3px, -3px);
+  }
+}
+#rd-form-joq3m2m5 button:active,
+.rd-form button:active,
+#rd-form-joq3m2m5 input[type="submit"]:active,
+.rd-form input[type="submit"]:active {
+  transform: scale(.98);
+}
+#rd-form-joq3m2m5 button:focus-visible,
+.rd-form button:focus-visible,
+#rd-form-joq3m2m5 input[type="submit"]:focus-visible,
+.rd-form input[type="submit"]:focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 4px !important;
+}
+
+/* ---------- Entrada: o formulário sobe suavemente ao carregar (sempre termina visível) ---------- */
+@keyframes cm27-form-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+#rd-form-joq3m2m5,
+.rd-form {
+  animation: cm27-form-in .9s cubic-bezier(.2, .7, .2, 1) .35s backwards;
+}
+
+/* ---------- Acessibilidade: reduzir movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #rd-form-joq3m2m5,
+  .rd-form,
+  #rd-form-joq3m2m5 *,
+  .rd-form * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
