@@ -204,7 +204,7 @@ Copy tirada do Figma EN (nó 1046:1407). Mesmos 6 blocos, mesma estrutura e comp
 | `blocks-en/02-hero.html` | Título em 2 linhas ("The dates that move / fashion, all in one place"), botão "I want my calendar", logo EN em SVG, mockup EN |
 | `blocks-en/03-para-quem-e.html` | "Who is the Fashion Calendar 2027 for?" + 4 cards + "Download my calendar" |
 | `blocks-en/04-planeje-antes.html` | "Make the most of every opportunity" + leque com páginas EN |
-| `blocks-en/05-css-rd.css` (+ `-minimo`) | Mesmo CSS da PT; **trocar os 3 IDs** pelos da LP EN (instruções no topo do arquivo) |
+| `blocks-en/05-css-rd.css` (+ `-minimo`) | Mesmo CSS da PT, com os mesmos IDs (a LP EN é importada da PT) |
 | `blocks-en/06-rodape.html` | Logo EN; Instagram `sizebay.global`; site `sizebay.com/en/`; LinkedIn e YouTube iguais à PT |
 
 **Imagens EN já no RD (conta 933370):**
@@ -219,7 +219,7 @@ Copy tirada do Figma EN (nó 1046:1407). Mesmos 6 blocos, mesma estrutura e comp
 
 Os originais estão em `assets-en/` (`hero-mockup-en.webp`, `leque-capa-en.webp`, `leque-rosa-en.webp`, `leque-january-en.webp`; logo vetorizada `logo-calendar-en.svg` e selo `tag-2027-en.svg`).
 
-**Pendente na LP EN:** trocar `#rd-box-mwxs78b1`, `#rd-text-mwxu2l3a` e `#rd-form-joq3m2m5` pelos IDs novos do RD (hero, bloco 3 e CSS do bloco 5), e configurar os rótulos do formulário em inglês no próprio RD (Name, Corporate email, Company, Role; botão "Download my calendar").
+**IDs do formulário:** a LP EN é importada a partir da PT, então os IDs ficam os mesmos (`#rd-box-mwxs78b1`, `#rd-text-mwxu2l3a`, `#rd-form-joq3m2m5`). Nenhuma troca é necessária nos blocos 2, 3 e 5. Só os rótulos do formulário precisam ser configurados em inglês no próprio RD (Name, Corporate email, Company, Role; botão "Download my calendar").
 
 **Diferenças em relação ao Figma EN:** os cards do bloco 3 começam em minúscula no Figma e em maiúscula no HTML; o botão do rodapé diz "TOPO" no Figma e "Top" no HTML.
 

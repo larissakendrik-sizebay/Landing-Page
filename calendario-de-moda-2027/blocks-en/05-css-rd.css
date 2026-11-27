@@ -1,12 +1,4 @@
-/* ============================================================
-   EN · CSS do bloco 5 (card + título + formulário nativo do RD)
-   ATENÇÃO: os 3 IDs abaixo são os da LP em PT. Na LP EN o RD gera IDs novos:
-   faça "localizar e substituir" no arquivo inteiro:
-     #rd-box-mwxs78b1  -> ID do card preto (EN)
-     #rd-text-mwxu2l3a -> ID do título (EN)
-     #rd-form-joq3m2m5 -> ID do formulário (EN)
-   (e o mesmo #rd-box-... nos botões da hero e do bloco 3)
-   ============================================================ */
+/* EN · CSS do bloco 5. Mesmos IDs da PT (a LP EN é importada da PT): nenhuma troca necessária. */
 /* ============================================================
    BLOCO 05 · CSS COMPLETO para a Edição Avançada do RD Station
    (tudo junto: card + título + formulário nativo)
