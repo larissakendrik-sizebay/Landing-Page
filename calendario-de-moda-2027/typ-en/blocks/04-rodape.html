@@ -175,8 +175,21 @@
   if (!root || root.dataset.ready) return;
   root.dataset.ready = '1';
 
-  /* Garantia: o rodapé NUNCA fica escondido. Se algo falhar, ele é revelado em 4,5s. (programado ANTES de esconder) */
-  setTimeout(function () { root.classList.add('cm27-in'); }, 4500);
+  /* Entrada só quando o bloco for rolado até a tela (sem timers: nada anima antes de o visitante chegar aqui).
+     IntersectionObserver + verificação na rolagem como reserva. */
+  function whenVisible(el, cb) {
+    var done = false, io = null;
+    function inView() { var r = el.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight; return r.top < h * 0.88 && r.bottom > h * 0.05; }
+    function go() { if (done) return; done = true; if (io) io.disconnect(); window.removeEventListener('scroll', check); window.removeEventListener('resize', check); cb(); }
+    function check() { if (inView()) go(); }
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) go(); }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+      io.observe(el);
+    }
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    check();
+  }
 
   /* Full-bleed: ocupa a largura da janela mesmo dentro de container com recuo (RD). Só mexe neste elemento. */
   function bleed() {
@@ -198,12 +211,9 @@
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
 
-  /* Entrada ao aparecer na tela */
-  if (reduce || !('IntersectionObserver' in window)) return;
+  /* Entrada só quando o rodapé for rolado até a tela */
+  if (reduce) return;
   root.classList.add('cm27-pre');
-  var io = new IntersectionObserver(function (en) {
-    if (en[0].isIntersecting) { root.classList.add('cm27-in'); io.disconnect(); }
-  }, { threshold: 0.15 });
-  io.observe(root);
+  whenVisible(root, function () { root.classList.add('cm27-in'); });
 })();
 </script>

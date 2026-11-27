@@ -139,4 +139,4 @@ Uma página Artifact por página/idioma, um bloco por seção, cada um com: nome
 ## Animações de entrada: só ao rolar até o bloco (regra)
 
 - Nunca disparar a entrada por timer ou no carregamento da página, exceto a hero (primeiro bloco, e só se estiver visível). Usar `whenVisible(root, show)` (IntersectionObserver com `rootMargin: '0px 0px -12% 0px'` + verificação no `scroll`/`resize` como reserva). **Sem `setTimeout(show, …)` de "garantia"**: isso fazia o bloco animar fora da tela se o visitante demorasse a rolar.
-- Aplicado em PT e TYP PT; **EN e TYP EN ainda precisam do mesmo ajuste** (aplicar quando o usuário pedir).
+- Aplicado em PT, TYP PT e TYP EN; **a LP EN (`blocks-en/`) ainda precisa do mesmo ajuste** (aplicar quando o usuário pedir).

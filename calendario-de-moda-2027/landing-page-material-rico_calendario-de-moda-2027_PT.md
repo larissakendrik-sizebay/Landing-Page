@@ -265,7 +265,7 @@ Figma: PT nó 1064:2 ("TYP PT") · EN nó 1067:3638 ("TYP EN"), no arquivo Landi
 - **Regra:** a animação de entrada de cada bloco só começa quando o visitante rola até ele. Nada anima antes disso, mesmo que a página fique parada por muito tempo.
 - **Como:** função `whenVisible(el, cb)` dentro do script de cada bloco (IntersectionObserver com margem de 12% embaixo + verificação na rolagem como reserva, **sem timers**). Antes, os blocos 3, 4 e o rodapé tinham "garantias" com timer de 4,5 a 6s que disparavam a entrada fora da tela.
 - **Hero:** anima ao carregar se estiver visível; se o visitante chegar rolado, anima quando voltar a ela.
-- **Aplicado em:** `blocks/` (hero, para quem é, aproveite melhor, rodapé) e `typ/blocks/` (hero, outros materiais, rodapé). **Pendente:** `blocks-en/` e `typ-en/` (mesmo ajuste).
+- **Aplicado em:** `blocks/` (hero, para quem é, aproveite melhor, rodapé), `typ/blocks/` e `typ-en/blocks/` (hero, outros materiais, rodapé). **Pendente:** `blocks-en/` (LP EN, mesmo ajuste). A obrigada EN (`typ-en/`) já foi atualizada.
 - **Teste:** página parada 8s sem rolar (só a hero animada), depois rolar até cada bloco (cada um anima ao chegar), em 1440 e 390px.
 
 ## 17. Entrada do formulário e da seção ao rolar (dentro do `05-css-rd.css`)
