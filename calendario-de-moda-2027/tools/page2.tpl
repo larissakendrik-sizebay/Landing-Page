@@ -167,7 +167,7 @@ FILES.forEach((f, i) => {
     }
     function layout() {
       if (!frame) return;
-      const H = { '01-faixa.html': [64, 64], '02-hero.html': [800, 900], '03-para-quem-e.html': [860, 1500], '04-planeje-antes.html': [840, 1250], '06-rodape.html': [392, 640] };
+      const H = { '01-faixa.html': [64, 64], '02-hero.html': [800, 900], '03-para-quem-e.html': [860, 1500], '04-planeje-antes.html': [840, 1250], '06-rodape.html': [392, 640], '04-rodape.html': [392, 640], '02-hero-obrigada.html': [800, 900], '03-outros-materiais.html': [900, 1500] };
       const hh = H[f.file] || [720, 760];
       const avail = box.clientWidth, w = mode === 'm' ? 390 : 1280, hgt = mode === 'm' ? hh[1] : hh[0];
       const s = Math.min(1, avail / w);
