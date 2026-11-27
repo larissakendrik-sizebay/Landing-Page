@@ -266,6 +266,7 @@ Figma: PT nó 1064:2 ("TYP PT") · EN nó 1067:3638 ("TYP EN"), no arquivo Landi
 - **Como:** função `whenVisible(el, cb)` dentro do script de cada bloco (IntersectionObserver com margem de 12% embaixo + verificação na rolagem como reserva, **sem timers**). Antes, os blocos 3, 4 e o rodapé tinham "garantias" com timer de 4,5 a 6s que disparavam a entrada fora da tela.
 - **Hero:** anima ao carregar se estiver visível; se o visitante chegar rolado, anima quando voltar a ela.
 - **Aplicado em:** `blocks/` (hero, para quem é, aproveite melhor, rodapé), `typ/blocks/` e `typ-en/blocks/` (hero, outros materiais, rodapé). **Pendente:** `blocks-en/` (LP EN, mesmo ajuste). A obrigada EN (`typ-en/`) já foi atualizada.
+- **Cada elemento anima quando ELE chega na tela (obrigada, bloco "outros materiais", PT e EN):** o título e cada card têm o próprio `whenVisible`. No celular, onde os cards ficam empilhados (bloco com ~1500px), o 2º card só anima quando o visitante rola até ele; antes todo o bloco animava junto assim que o topo aparecia. No celular os cards não esperam a fila (`--i: 0`). **Pendente:** o mesmo para os blocos altos da LP (`03-para-quem-e`, `04-planeje-antes`), se pedido.
 - **Teste:** página parada 8s sem rolar (só a hero animada), depois rolar até cada bloco (cada um anima ao chegar), em 1440 e 390px.
 
 ## 17. Entrada do formulário e da seção ao rolar (dentro do `05-css-rd.css`)

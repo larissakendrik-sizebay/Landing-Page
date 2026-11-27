@@ -95,18 +95,19 @@
   .cm27-mat.is-js .cm27-mc__desc,
   .cm27-mat.is-js .cm27-mc .cm27-btn { opacity: 0; }
   .cm27-mat.is-js .cm27-w > span { transform: translateY(105%); }
-  .cm27-mat.is-in .cm27-mc__img,
-  .cm27-mat.is-in .cm27-mc__title,
-  .cm27-mat.is-in .cm27-mc__desc,
-  .cm27-mat.is-in .cm27-mc .cm27-btn { opacity: 1; }
-  .cm27-mat.is-in .cm27-w > span { transform: none; }
+  /* Cada elemento entra quando ELE chega na tela (o JS marca .is-in no título e em cada card, separadamente) */
+  .cm27-mat .cm27-mc.is-in .cm27-mc__img,
+  .cm27-mat .cm27-mc.is-in .cm27-mc__title,
+  .cm27-mat .cm27-mc.is-in .cm27-mc__desc,
+  .cm27-mat .cm27-mc.is-in .cm27-btn { opacity: 1; }
+  .cm27-mat .cm27-mat__title.is-in .cm27-w > span { transform: none; }
   /* fill "backwards": o estado final vem da regra normal, sem travar o hover.
      Cada card entra em sequência: imagem (revela de cima para baixo), título, texto e botão */
-  .cm27-mat.is-in .cm27-w > span { animation: cm27-mat-word .8s cubic-bezier(.2, .7, .2, 1) calc(120ms + var(--wi, 0) * 55ms) backwards; }
-  .cm27-mat.is-in .cm27-mc__img   { animation: cm27-mat-reveal 1s cubic-bezier(.2, .7, .2, 1) calc(380ms + var(--i, 0) * 200ms) backwards; }
-  .cm27-mat.is-in .cm27-mc__title { animation: cm27-mat-rise .8s cubic-bezier(.2, .7, .2, 1) calc(620ms + var(--i, 0) * 200ms) backwards; }
-  .cm27-mat.is-in .cm27-mc__desc  { animation: cm27-mat-rise .8s cubic-bezier(.2, .7, .2, 1) calc(720ms + var(--i, 0) * 200ms) backwards; }
-  .cm27-mat.is-in .cm27-mc .cm27-btn { animation: cm27-mat-rise .8s cubic-bezier(.2, .7, .2, 1) calc(820ms + var(--i, 0) * 200ms) backwards; }
+  .cm27-mat .cm27-mat__title.is-in .cm27-w > span { animation: cm27-mat-word .8s cubic-bezier(.2, .7, .2, 1) calc(120ms + var(--wi, 0) * 55ms) backwards; }
+  .cm27-mat .cm27-mc.is-in .cm27-mc__img   { animation: cm27-mat-reveal 1s cubic-bezier(.2, .7, .2, 1) calc(380ms + var(--i, 0) * 200ms) backwards; }
+  .cm27-mat .cm27-mc.is-in .cm27-mc__title { animation: cm27-mat-rise .8s cubic-bezier(.2, .7, .2, 1) calc(620ms + var(--i, 0) * 200ms) backwards; }
+  .cm27-mat .cm27-mc.is-in .cm27-mc__desc  { animation: cm27-mat-rise .8s cubic-bezier(.2, .7, .2, 1) calc(720ms + var(--i, 0) * 200ms) backwards; }
+  .cm27-mat .cm27-mc.is-in .cm27-btn { animation: cm27-mat-rise .8s cubic-bezier(.2, .7, .2, 1) calc(820ms + var(--i, 0) * 200ms) backwards; }
 
   /* ---------- Mobile / tablet (mesmo código) ---------- */
   @media (max-width: 899px) {
@@ -121,6 +122,7 @@
   @media (max-width: 767px) {
     .cm27-mat__inner { width: min(1080px, 100% - 64px); }      /* margem lateral de 32px */
     .cm27-mat__grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .cm27-mat .cm27-mc { --i: 0 !important; }                  /* uma coluna: cada card anima quando chega na tela, sem esperar o anterior */
     .cm27-mat .cm27-mat__title { font-size: clamp(28px, 8.6vw, 48px) !important; text-align: left !important; }
     .cm27-mat .cm27-mc, .cm27-mat .cm27-mc__title, .cm27-mat .cm27-mc__desc { text-align: left !important; }
     .cm27-mat .cm27-br { display: none; }
@@ -223,7 +225,12 @@
 
   /* Entrada só quando o bloco for rolado até a tela */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function show() { root.classList.add('is-in'); }
-  if (reduce) show(); else whenVisible(root, show);
+  var cards = Array.prototype.slice.call(root.querySelectorAll('.cm27-mc'));
+  function mark(el) { return function () { el.classList.add('is-in'); }; }
+  if (reduce) { if (title) title.classList.add('is-in'); cards.forEach(function (c) { c.classList.add('is-in'); }); }
+  else {
+    if (title) whenVisible(title, mark(title));                  // o título anima quando ele aparece
+    cards.forEach(function (c) { whenVisible(c, mark(c)); });    // cada card anima quando ELE aparece (no celular, o 2º só ao rolar até ele)
+  }
 })();
 </script>
