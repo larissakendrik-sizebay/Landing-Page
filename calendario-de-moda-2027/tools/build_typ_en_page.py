@@ -34,7 +34,7 @@ def data_uri_file(path, w=700):
 
 ITEMS = [
  ('01-faixa.html', 'Faixa em loop (EN)', 'Bloco 1', 'html', 'Componente HTML', 'Faixa rosa "e-book ✦ Fashion Calendar" que corre sempre para a direita. É a mesma da landing page EN.'),
- ('02-hero-obrigada.html', 'Hero da obrigada (EN)', 'Bloco 2', 'html', 'Componente HTML', 'Logo EN, título, texto, botão que baixa o PDF e o leque de páginas EN. Imagens do leque já configuradas. Link do PDF em inglês já configurado. O download começa sozinho ao abrir a página (uma vez por visita) e o botão baixa de novo.'),
+ ('02-hero-obrigada.html', 'Hero da obrigada (EN)', 'Bloco 2', 'html', 'Componente HTML', 'Logo EN, título, texto, botão que baixa o PDF e o leque de páginas EN. Imagens do leque já configuradas. Link do PDF em inglês já configurado. O PDF baixa quando a pessoa clica em "Baixar agora" (não baixa sozinho ao abrir a página).'),
  ('03-outros-materiais.html', "We think you'll like these (EN)", 'Bloco 3', 'html', 'Componente HTML', 'Dois cards de outros materiais, cada um com imagem, título, texto e botão. Imagens e links dos cards já configurados.'),
  ('04-rodape.html', 'Rodapé (EN)', 'Bloco 4', 'html', 'Componente HTML', 'Logo EN, botão Top, texto e redes sociais da Sizebay. É o mesmo da landing page EN.'),
 ]

@@ -34,7 +34,7 @@ def data_uri_file(path, w=700):
 
 ITEMS = [
  ('01-faixa.html', 'Faixa em loop', 'Bloco 1', 'html', 'Componente HTML', 'Faixa rosa que corre sempre para a direita. É a mesma da landing page.'),
- ('02-hero-obrigada.html', 'Hero da obrigada', 'Bloco 2', 'html', 'Componente HTML', 'Logo, título, texto, botão que baixa o PDF e o leque de páginas do e-book. Link do PDF já configurado. O download começa sozinho ao abrir a página (uma vez por visita) e o botão baixa de novo.'),
+ ('02-hero-obrigada.html', 'Hero da obrigada', 'Bloco 2', 'html', 'Componente HTML', 'Logo, título, texto, botão que baixa o PDF e o leque de páginas do e-book. Link do PDF já configurado. O PDF baixa quando a pessoa clica em "Baixar agora" (não baixa sozinho ao abrir a página).'),
  ('03-outros-materiais.html', 'Achamos que você também vai gostar', 'Bloco 3', 'html', 'Componente HTML', 'Dois cards de outros materiais, cada um com imagem, título, texto e botão. Imagens dos cards já configuradas.'),
  ('04-rodape.html', 'Rodapé', 'Bloco 4', 'html', 'Componente HTML', 'Logos, botão Topo, texto e redes sociais da Sizebay. É o mesmo da landing page.'),
 ]

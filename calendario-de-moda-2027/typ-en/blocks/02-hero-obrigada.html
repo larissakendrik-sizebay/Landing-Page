@@ -254,12 +254,10 @@
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Download direto do PDF (automático ao abrir a página + botão "Baixar agora" como reserva).
+  /* Download do PDF ao clicar no botão "Baixar agora" (não baixa sozinho ao abrir a página).
      O atributo "download" só força o download quando o PDF está no MESMO domínio da página; num domínio diferente
      (ex.: CDN do RD) baixamos o arquivo com fetch e salvamos como download. Se o servidor do PDF não permitir (CORS),
-     o botão cai no comportamento normal (abre em nova aba). O download automático acontece uma vez por visita
-     (recarregar a página não baixa de novo); para desligar, troque AUTO_DOWNLOAD para false. */
-  var AUTO_DOWNLOAD = true;
+     cai no comportamento normal (abre em nova aba). */
   var cta = root.querySelector('[data-cm27-cta]');
   function pdfUrl() { var u = cta && cta.getAttribute('href'); return (!u || /COLE-AQUI/.test(u)) ? null : u; }
   function saveBlob(b, name) {
@@ -279,14 +277,6 @@
     return true;
   }
   if (cta) cta.addEventListener('click', function (e) { if (pdfUrl()) { e.preventDefault(); download(false); } });
-  if (AUTO_DOWNLOAD && pdfUrl()) {
-    var done = false; try { done = sessionStorage.getItem('cm27-pdf-auto') === '1'; } catch (_) {}
-    if (!done) {
-      try { sessionStorage.setItem('cm27-pdf-auto', '1'); } catch (_) {}
-      setTimeout(function () { download(true); }, 900);       // pequena pausa para a página aparecer antes do download começar
-    }
-  }
-
   /* Título: cada palavra vira uma "máscara" para subir em sequência */
   var title = root.querySelector('[data-cm27-words]');
   if (title && !title.dataset.split) {
