@@ -282,3 +282,10 @@ Figma: PT nó 1064:2 ("TYP PT") · EN nó 1067:3638 ("TYP EN"), no arquivo Landi
 - Implementação, proibições, testes e status estão em `CLAUDE.md` ("Animações de entrada: Scroll-Triggered"). Elementos nativos do RD usam animação ligada à rolagem em CSS (seção 17).
 - **Pendente de aplicar:** gatilho por elemento nos blocos altos da LP (`03-para-quem-e`, `04-planeje-antes`), em PT e EN. (A entrada só ao rolar por bloco já vale em todas as páginas e idiomas.)
 - **Correção do rodapé (animava antes de o visitante chegar):** `whenVisible` agora só "arma" depois do `load` + 500ms (o layout do RD muda de altura enquanto imagens, fontes e o formulário carregam, e o rodapé podia ser tratado como visível cedo demais). Aplicado em todos os blocos com entrada (LP PT/EN e obrigada PT/EN); a hero não espera o `load`. Teste novo: layout que só cresce depois de 300ms; o rodapé não anima até rolar.
+
+## 19. Botão "Baixar agora" que baixa o PDF (hero da obrigada)
+
+- O botão é um `<a href="LINK-DO-PDF" download="nome.pdf" target="_blank" rel="noopener" data-cm27-cta>`. Basta trocar `COLE-AQUI-O-LINK-DO-PDF` pela URL do PDF (aparece 1 vez).
+- **Atenção:** o atributo `download` só força o download quando o PDF está no **mesmo domínio** da página. Se o PDF estiver em outro domínio (ex.: CDN do RD), o navegador abriria o PDF em nova aba. Por isso o script do bloco faz: mesmo domínio → download nativo; outro domínio → baixa o arquivo com `fetch` e salva como download (nome definido em `download="..."`); se o servidor do PDF não liberar CORS, cai no comportamento normal (abre/baixa em nova aba).
+- Testado em Chromium com 3 cenários: mesmo domínio, outro domínio com CORS e outro domínio sem CORS.
+- Nomes: PT `calendario-de-moda-2027.pdf`, EN `fashion-retail-calendar-2027.pdf`.
