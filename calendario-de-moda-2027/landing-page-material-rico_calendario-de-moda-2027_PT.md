@@ -283,9 +283,10 @@ Figma: PT nó 1064:2 ("TYP PT") · EN nó 1067:3638 ("TYP EN"), no arquivo Landi
 - **Pendente de aplicar:** gatilho por elemento nos blocos altos da LP (`03-para-quem-e`, `04-planeje-antes`), em PT e EN. (A entrada só ao rolar por bloco já vale em todas as páginas e idiomas.)
 - **Correção do rodapé (animava antes de o visitante chegar):** `whenVisible` agora só "arma" depois do `load` + 500ms (o layout do RD muda de altura enquanto imagens, fontes e o formulário carregam, e o rodapé podia ser tratado como visível cedo demais). Aplicado em todos os blocos com entrada (LP PT/EN e obrigada PT/EN); a hero não espera o `load`. Teste novo: layout que só cresce depois de 300ms; o rodapé não anima até rolar.
 
-## 19. Botão "Baixar agora" que baixa o PDF (hero da obrigada)
+## 19. Download do PDF na hero da obrigada (automático + botão)
 
-- O botão é um `<a href="LINK-DO-PDF" download="nome.pdf" target="_blank" rel="noopener" data-cm27-cta>`. Basta trocar `COLE-AQUI-O-LINK-DO-PDF` pela URL do PDF (aparece 1 vez).
-- **Atenção:** o atributo `download` só força o download quando o PDF está no **mesmo domínio** da página. Se o PDF estiver em outro domínio (ex.: CDN do RD), o navegador abriria o PDF em nova aba. Por isso o script do bloco faz: mesmo domínio → download nativo; outro domínio → baixa o arquivo com `fetch` e salva como download (nome definido em `download="..."`); se o servidor do PDF não liberar CORS, cai no comportamento normal (abre/baixa em nova aba).
-- Testado em Chromium com 3 cenários: mesmo domínio, outro domínio com CORS e outro domínio sem CORS.
-- Nomes: PT `calendario-de-moda-2027.pdf`, EN `fashion-retail-calendar-2027.pdf`.
+- **Links dos PDFs (RD, conta 933366):** PT `https://d335luupugsy2.cloudfront.net/cms%2Ffiles%2F933366%2F1796039247E-BOOK_Calendrio_de_Moda_2027.pdf` · EN `https://d335luupugsy2.cloudfront.net/cms%2Ffiles%2F933366%2F1796039316E-BOOK_2027_Fashion_Retail_Calendar.pdf`. Já estão no `href` do botão de `typ/blocks/02-hero-obrigada.html` e `typ-en/blocks/02-hero-obrigada.html`.
+- **Download automático:** ao abrir a página o PDF é baixado sozinho (após 0,9s), **uma vez por visita** (guarda em `sessionStorage`; recarregar não baixa de novo). O botão "Baixar agora" baixa de novo quando clicado. Para desligar o automático: `var AUTO_DOWNLOAD = false;` no script da hero.
+- **Como funciona:** o `download` do HTML só força download no mesmo domínio; como o PDF está no CDN do RD (outro domínio), o script baixa o arquivo com `fetch` e o salva como download (nome de `download="..."`: PT `calendario-de-moda-2027.pdf`, EN `fashion-retail-calendar-2027.pdf`). O CDN libera CORS (`access-control-allow-origin: *`) para `conteudos.sizebay.com`/`contents.sizebay.com`. Se o `fetch` falhar, o clique no botão abre o PDF em nova aba; o automático simplesmente não faz nada.
+- **Limites dos navegadores:** o automático pode ser bloqueado em alguns (ex.: Safari no iPhone exige um toque); o botão sempre funciona.
+- **Testado** em Chromium contra os PDFs reais (simulando o domínio `conteudos.sizebay.com`): abre e baixa sozinho, recarregar não baixa de novo, clique baixa de novo; PT e EN.

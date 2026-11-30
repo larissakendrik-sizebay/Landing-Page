@@ -34,7 +34,7 @@ def data_uri_file(path, w=700):
 
 ITEMS = [
  ('01-faixa.html', 'Faixa em loop', 'Bloco 1', 'html', 'Componente HTML', 'Faixa rosa que corre sempre para a direita. É a mesma da landing page.'),
- ('02-hero-obrigada.html', 'Hero da obrigada', 'Bloco 2', 'html', 'Componente HTML', 'Logo, título, texto, botão que baixa o PDF e o leque de páginas do e-book. Antes de colar, troque COLE-AQUI-O-LINK-DO-PDF pelo link do PDF (aparece uma vez, no botão).'),
+ ('02-hero-obrigada.html', 'Hero da obrigada', 'Bloco 2', 'html', 'Componente HTML', 'Logo, título, texto, botão que baixa o PDF e o leque de páginas do e-book. Link do PDF já configurado. O download começa sozinho ao abrir a página (uma vez por visita) e o botão baixa de novo.'),
  ('03-outros-materiais.html', 'Achamos que você também vai gostar', 'Bloco 3', 'html', 'Componente HTML', 'Dois cards de outros materiais, cada um com imagem, título, texto e botão. Imagens dos cards já configuradas.'),
  ('04-rodape.html', 'Rodapé', 'Bloco 4', 'html', 'Componente HTML', 'Logos, botão Topo, texto e redes sociais da Sizebay. É o mesmo da landing page.'),
 ]
@@ -42,6 +42,8 @@ data, assets = [], {}
 for fn, name, tag, kind, where, desc in ITEMS:
     txt = (T / 'blocks' / fn).read_text(encoding='utf-8')
     for u in re.findall(r'https://d335luupugsy2\.cloudfront\.net/[^"\')\s]+', txt):
+        if '.pdf' in u.lower():
+            continue                                  # PDFs não são imagens de pré-visualização
         if u not in assets:
             assets[u] = data_uri_remote(u)
     data.append({'file': fn, 'name': name, 'tag': tag, 'kind': kind, 'where': where, 'desc': desc,

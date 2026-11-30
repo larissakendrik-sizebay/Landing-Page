@@ -2,7 +2,7 @@
   THANK-YOU PAGE (EN) · BLOCO 02 · Hero (título, texto, botão de download do PDF e leque de páginas)
   Cole este arquivo inteiro em um componente "HTML" do RD Station.
   Autocontido (HTML + CSS + JS). Tudo escopado em .cm27-hero.
-  >>> Antes de colar: troque COLE-AQUI-O-LINK-DO-PDF pelo link do PDF em inglês (aparece 1 vez, no botão).
+  Link do PDF já configurado no botão.
 ============================================================ -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -186,7 +186,7 @@
         <p class="cm27-hero__lead cm27-rise" style="--i:3">We also sent the material to the email you registered. If you can't find it, check your promotions and spam folders.</p>
       </div>
 
-      <a class="cm27-hero__cta cm27-rise" style="--i:4" href="COLE-AQUI-O-LINK-DO-PDF" download="fashion-retail-calendar-2027.pdf" target="_blank" rel="noopener" data-cm27-cta>
+      <a class="cm27-hero__cta cm27-rise" style="--i:4" href="https://d335luupugsy2.cloudfront.net/cms%2Ffiles%2F933366%2F1796039316E-BOOK_2027_Fashion_Retail_Calendar.pdf" download="fashion-retail-calendar-2027.pdf" target="_blank" rel="noopener" data-cm27-cta>
         <span>Download now</span>
         <span class="cm27-hero__cta-arrow" aria-hidden="true"><svg class="cm27-hero__arrow" aria-hidden="true" focusable="false" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 4v12M7.5 11.5L13 17l5.5-5.5M5 21h16" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
       </a>
@@ -254,24 +254,38 @@
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Download direto do PDF. O atributo "download" só funciona quando o PDF está no MESMO domínio da página;
-     num domínio diferente (ex.: CDN do RD) o navegador abriria o PDF em outra aba. Por isso, nesse caso baixamos o arquivo
-     e salvamos como download. Se o servidor do PDF não permitir (CORS), cai no comportamento normal (abre em nova aba). */
+  /* Download direto do PDF (automático ao abrir a página + botão "Baixar agora" como reserva).
+     O atributo "download" só força o download quando o PDF está no MESMO domínio da página; num domínio diferente
+     (ex.: CDN do RD) baixamos o arquivo com fetch e salvamos como download. Se o servidor do PDF não permitir (CORS),
+     o botão cai no comportamento normal (abre em nova aba). O download automático acontece uma vez por visita
+     (recarregar a página não baixa de novo); para desligar, troque AUTO_DOWNLOAD para false. */
+  var AUTO_DOWNLOAD = true;
   var cta = root.querySelector('[data-cm27-cta]');
-  if (cta) cta.addEventListener('click', function (e) {
-    var url = cta.getAttribute('href');
-    if (!url || /COLE-AQUI/.test(url) || !window.fetch || !window.URL || !URL.createObjectURL) return;
-    var same = false; try { same = new URL(url, location.href).origin === location.origin; } catch (_) {}
-    if (same) return;                                           // mesmo domínio: o "download" nativo já funciona
-    e.preventDefault();
+  function pdfUrl() { var u = cta && cta.getAttribute('href'); return (!u || /COLE-AQUI/.test(u)) ? null : u; }
+  function saveBlob(b, name) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function download(auto) {
+    var url = pdfUrl(); if (!url) return false;
     var name = cta.getAttribute('download') || 'calendario.pdf';
-    fetch(url, { mode: 'cors' }).then(function (r) { if (!r.ok) throw new Error('http'); return r.blob(); }).then(function (b) {
-      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-    }).catch(function () {
-      var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
-    });
-  });
+    var same = false; try { same = new URL(url, location.href).origin === location.origin; } catch (_) {}
+    if (same || !window.fetch || !window.URL || !URL.createObjectURL) {
+      var a = document.createElement('a'); a.href = url; a.download = name; if (!auto) { a.target = '_blank'; a.rel = 'noopener'; }
+      document.body.appendChild(a); a.click(); a.remove(); return true;
+    }
+    fetch(url, { mode: 'cors' }).then(function (r) { if (!r.ok) throw new Error('http'); return r.blob(); }).then(function (b) { saveBlob(b, name); })
+      .catch(function () { if (!auto) { var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); } });
+    return true;
+  }
+  if (cta) cta.addEventListener('click', function (e) { if (pdfUrl()) { e.preventDefault(); download(false); } });
+  if (AUTO_DOWNLOAD && pdfUrl()) {
+    var done = false; try { done = sessionStorage.getItem('cm27-pdf-auto') === '1'; } catch (_) {}
+    if (!done) {
+      try { sessionStorage.setItem('cm27-pdf-auto', '1'); } catch (_) {}
+      setTimeout(function () { download(true); }, 900);       // pequena pausa para a página aparecer antes do download começar
+    }
+  }
 
   /* Título: cada palavra vira uma "máscara" para subir em sequência */
   var title = root.querySelector('[data-cm27-words]');
