@@ -122,6 +122,12 @@ Padrão do bloco `rd-duvidas-uol.html`:
 - Blocos com botão hoje: Benefícios (`rd-beneficios-uol.html`) e Final (`rd-final-uol.html`).
 - O botão é um `<a href="#rd-box-mnhrcpmi">` (funciona como âncora mesmo sem JavaScript).
 
+### Formulário nativo do RD
+- Estilizado só por CSS (`rd-formulario.html`), escopado à caixa **`#rd-box-mnhrcpmi`** (`.rd-box`) e ao formulário **`#rd-form-mnhr520e`** (`.rd-form`). Colado em um bloco HTML, no fim da página.
+- Visual do Figma: painel Azul 700 (r32, padding 44), rótulos brancos Medium 14, campos brancos de 38px (r8), checkbox branco com borda Azul 500, textos de privacidade 12px, links Ciano 100 e botão Rosa 300 pill com seta. Cores em variáveis `--f-*` no topo.
+- Foco com anel Azul 300; erro em Rosa 200; campos simples em 2 colunas (1 coluna no mobile, campos de 44px e fonte 16px para o iPhone não dar zoom).
+- Usa `!important` onde o RD aplica estilo inline, e seletores com ID para vencer o estilo global dos botões `rd-button-*`.
+
 ### Botões do RD
 - Estilizados por seletor geral nos IDs `rd-button-*` (inclusive os criados depois), mais a classe `sbz-btn` para botões fora do RD.
 - Botão de formulário ocupa a largura toda.

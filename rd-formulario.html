@@ -1,0 +1,261 @@
+<!-- ===== Estilo do formulário nativo do RD (Sizebay) – colar em UM bloco HTML do RD Station, no fim da página ===== -->
+<!-- Só CSS. Alvo: caixa #rd-box-mnhrcpmi (.rd-box) e formulário #rd-form-mnhr520e (.rd-form). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ---------- variáveis (mude aqui) ---------- */
+  #rd-box-mnhrcpmi{
+    --f-bg:#21699b;            /* Azul 700 – fundo do painel */
+    --f-field:#ffffff;         /* fundo dos campos */
+    --f-text:#07385a;          /* Azul 900 – texto digitado */
+    --f-ph:#7a8d9e;            /* placeholder */
+    --f-line:#84c4f1;          /* Azul 300 – foco */
+    --f-check:#4299d7;         /* Azul 500 – checkbox */
+    --f-link:#d0f0f5;          /* Ciano 100 – links */
+    --f-error:#ecc4d7;         /* Rosa 200 – erro */
+    --f-btn:#dfaac3;           /* Rosa 300 – botão */
+    --f-btn-text:#ffffff;      /* texto do botão (para mais contraste use #07385a) */
+    --f-ease:cubic-bezier(.2,.7,.2,1);
+  }
+
+  /* ---------- painel ---------- */
+  #rd-box-mnhrcpmi{
+    box-sizing:border-box !important;
+    background:var(--f-bg) !important;
+    border:0 !important;
+    border-radius:32px !important;
+    padding:44px !important;
+    box-shadow:0 24px 60px rgba(4,42,68,.28) !important;
+    font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif !important;
+    color:#fff !important;
+  }
+  #rd-box-mnhrcpmi *{box-sizing:border-box}
+  #rd-form-mnhr520e,
+  #rd-form-mnhr520e *{font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif !important}
+  #rd-form-mnhr520e{
+    background:transparent !important;
+    border:0 !important;
+    padding:0 !important;
+    margin:0 !important;
+    color:#fff !important;
+    /* 2 colunas: Nome | Email, Telefone | Empresa... (o que não é campo simples ocupa a linha toda) */
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px 14px;
+    align-items:start;
+  }
+  #rd-form-mnhr520e > *{grid-column:1 / -1;min-width:0;margin:0 !important}
+  #rd-form-mnhr520e > *:has(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]):not([type=button]),select,textarea):not(:has(input[type=checkbox])){grid-column:auto}
+  #rd-form-mnhr520e > *:has(textarea){grid-column:1 / -1}
+
+  /* ---------- rótulos ---------- */
+  #rd-form-mnhr520e label{
+    display:block;
+    margin:0 0 6px !important;
+    font-size:14px !important;
+    font-weight:500 !important;
+    line-height:1.4 !important;
+    letter-spacing:0 !important;
+    color:#fff !important;
+  }
+
+  /* ---------- campos de texto, e-mail, telefone, select ---------- */
+  #rd-form-mnhr520e input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]):not([type=button]),
+  #rd-form-mnhr520e select,
+  #rd-form-mnhr520e textarea{
+    -webkit-appearance:none;appearance:none;
+    display:block;
+    width:100% !important;
+    height:38px;
+    min-height:38px;
+    margin:0 !important;
+    padding:0 14px !important;
+    background-color:var(--f-field) !important;
+    color:var(--f-text) !important;
+    font-size:14px !important;
+    font-weight:400 !important;
+    line-height:38px;
+    border:1.5px solid transparent !important;
+    border-radius:8px !important;
+    box-shadow:none !important;
+    outline:0;
+    transition:border-color .2s ease,box-shadow .2s ease;
+  }
+  #rd-form-mnhr520e textarea{height:auto;min-height:96px;padding:10px 14px !important;line-height:1.4}
+  #rd-form-mnhr520e input::placeholder,
+  #rd-form-mnhr520e textarea::placeholder{color:var(--f-ph) !important;opacity:1}
+  #rd-form-mnhr520e input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]):not([type=button]):hover,
+  #rd-form-mnhr520e select:hover,
+  #rd-form-mnhr520e textarea:hover{box-shadow:0 0 0 3px rgba(255,255,255,.18) !important}
+  #rd-form-mnhr520e input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]):not([type=button]):focus,
+  #rd-form-mnhr520e select:focus,
+  #rd-form-mnhr520e textarea:focus{
+    border-color:var(--f-line) !important;
+    box-shadow:0 0 0 4px rgba(132,196,241,.38) !important;
+  }
+  /* select com seta própria */
+  #rd-form-mnhr520e select{
+    padding-right:38px !important;
+    cursor:pointer;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%2307385a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") !important;
+    background-repeat:no-repeat !important;
+    background-position:right 14px center !important;
+    background-size:12px 8px !important;
+  }
+  /* telefone com bandeira (intl-tel-input) */
+  #rd-form-mnhr520e .iti{display:block;width:100%}
+  #rd-form-mnhr520e .iti input{padding-left:56px !important}
+  #rd-form-mnhr520e .iti__selected-flag{border-radius:8px 0 0 8px;background:transparent !important}
+  #rd-form-mnhr520e .iti__country-list{color:var(--f-text);border-radius:12px;border:0;box-shadow:0 16px 40px rgba(4,42,68,.3)}
+  /* erro */
+  #rd-form-mnhr520e [aria-invalid="true"],
+  #rd-form-mnhr520e .error input,
+  #rd-form-mnhr520e .has-error input,
+  #rd-form-mnhr520e input.error{
+    border-color:var(--f-error) !important;
+    box-shadow:0 0 0 4px rgba(236,196,215,.35) !important;
+  }
+  #rd-form-mnhr520e [class*="error"]:not(input):not(select):not(textarea),
+  #rd-form-mnhr520e [role="alert"]{
+    margin-top:6px;
+    font-size:12px !important;
+    line-height:1.4 !important;
+    color:var(--f-error) !important;
+  }
+
+  /* ---------- checkboxes ---------- */
+  #rd-form-mnhr520e input[type=checkbox],
+  #rd-form-mnhr520e input[type=radio]{
+    -webkit-appearance:none;appearance:none;
+    flex:0 0 16px;
+    width:16px !important;height:16px !important;min-width:16px;
+    margin:0 !important;
+    background:#fff;
+    border:1.5px solid var(--f-check);
+    border-radius:4px;
+    cursor:pointer;
+    vertical-align:middle;
+    transition:background-color .2s ease,box-shadow .2s ease,transform .2s ease;
+  }
+  #rd-form-mnhr520e input[type=radio]{border-radius:50%}
+  #rd-form-mnhr520e input[type=checkbox]:hover,
+  #rd-form-mnhr520e input[type=radio]:hover{box-shadow:0 0 0 3px rgba(255,255,255,.22)}
+  #rd-form-mnhr520e input[type=checkbox]:checked{
+    background:var(--f-check) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.5 8.4l3 3 6-6.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/100% no-repeat;
+    transform:scale(1.04);
+  }
+  #rd-form-mnhr520e input[type=radio]:checked{background:radial-gradient(circle,var(--f-check) 0 4px,#fff 5px)}
+  #rd-form-mnhr520e input[type=checkbox]:focus-visible,
+  #rd-form-mnhr520e input[type=radio]:focus-visible{outline:3px solid var(--f-line);outline-offset:2px}
+  /* rótulo ao lado do checkbox */
+  #rd-form-mnhr520e label:has(input[type=checkbox]),
+  #rd-form-mnhr520e label:has(input[type=radio]),
+  #rd-form-mnhr520e input[type=checkbox] + label,
+  #rd-form-mnhr520e input[type=radio] + label{
+    display:inline-flex;align-items:center;gap:8px;
+    margin:0 !important;
+    font-weight:400 !important;
+    cursor:pointer;
+  }
+
+  /* ---------- textos de privacidade e links ---------- */
+  #rd-form-mnhr520e p,
+  #rd-form-mnhr520e small{
+    margin:0;
+    font-size:12px !important;
+    font-weight:400 !important;
+    line-height:1.5 !important;
+    color:#fff !important;
+  }
+  #rd-form-mnhr520e a{color:var(--f-link) !important;text-decoration:none;transition:opacity .2s ease}
+  #rd-form-mnhr520e a:hover{text-decoration:underline;opacity:.85}
+
+  /* ---------- botão "Quero testar grátis" ---------- */
+  #rd-form-mnhr520e button[type=submit],
+  #rd-form-mnhr520e input[type=submit],
+  #rd-form-mnhr520e [id^="rd-button-"],
+  #rd-form-mnhr520e [id^="rd-button-"] a,
+  #rd-form-mnhr520e [id^="rd-button-"] button{
+    position:relative !important;
+    display:flex !important;
+    align-items:center;justify-content:center;gap:12px;
+    width:100% !important;
+    min-height:72px;
+    margin:14px 0 0 !important;
+    padding:22px 48px !important;
+    background:var(--f-btn) !important;
+    background-image:none !important;
+    color:var(--f-btn-text) !important;
+    font-size:20px !important;
+    font-weight:700 !important;
+    letter-spacing:.1em !important;
+    line-height:1.3 !important;
+    text-transform:uppercase !important;
+    text-decoration:none !important;
+    white-space:normal;
+    border:0 !important;
+    border-radius:999px !important;
+    box-shadow:none !important;
+    cursor:pointer;
+    overflow:hidden;
+    animation:none !important;
+    transition:transform .25s var(--f-ease),filter .25s ease,box-shadow .25s ease !important;
+  }
+  /* o RD pode envolver o botão em uma caixa: sem fundo próprio */
+  #rd-form-mnhr520e [id^="rd-button-"]:not(a):not(button){
+    background:transparent !important;box-shadow:none !important;padding:0 !important;min-height:0;margin:14px 0 0 !important;
+  }
+  #rd-form-mnhr520e [id^="rd-button-"]:not(a):not(button) a,
+  #rd-form-mnhr520e [id^="rd-button-"]:not(a):not(button) button{margin:0 !important}
+  #rd-form-mnhr520e button[type=submit]::before,
+  #rd-form-mnhr520e [id^="rd-button-"] a::before,
+  #rd-form-mnhr520e [id^="rd-button-"] button::before{display:none !important}
+  #rd-form-mnhr520e button[type=submit]::after,
+  #rd-form-mnhr520e [id^="rd-button-"] a::after,
+  #rd-form-mnhr520e [id^="rd-button-"] button::after{
+    content:"\2192" !important;
+    position:static !important;
+    display:inline-block !important;
+    margin:0 !important;
+    font-size:1.1em;
+    transition:transform .25s ease !important;
+  }
+  #rd-form-mnhr520e button[type=submit]:hover,
+  #rd-form-mnhr520e input[type=submit]:hover,
+  #rd-form-mnhr520e [id^="rd-button-"] a:hover,
+  #rd-form-mnhr520e [id^="rd-button-"] button:hover{
+    transform:translateY(-3px) !important;
+    filter:brightness(1.05);
+    box-shadow:0 14px 30px rgba(2,22,36,.35) !important;
+  }
+  #rd-form-mnhr520e button[type=submit]:hover::after,
+  #rd-form-mnhr520e [id^="rd-button-"] a:hover::after,
+  #rd-form-mnhr520e [id^="rd-button-"] button:hover::after{transform:translateX(5px)}
+  #rd-form-mnhr520e button[type=submit]:active,
+  #rd-form-mnhr520e [id^="rd-button-"] a:active,
+  #rd-form-mnhr520e [id^="rd-button-"] button:active{transform:translateY(0) scale(.98) !important}
+  #rd-form-mnhr520e button[type=submit]:focus-visible,
+  #rd-form-mnhr520e [id^="rd-button-"] a:focus-visible,
+  #rd-form-mnhr520e [id^="rd-button-"] button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+  #rd-form-mnhr520e button[disabled],
+  #rd-form-mnhr520e button[aria-busy="true"]{opacity:.65;cursor:progress;transform:none !important}
+
+  /* ---------- mobile ---------- */
+  @media (max-width:768px){
+    #rd-box-mnhrcpmi{padding:28px 22px !important;border-radius:24px !important}
+    #rd-form-mnhr520e{grid-template-columns:minmax(0,1fr);gap:16px}
+    #rd-form-mnhr520e > *{grid-column:1 / -1 !important}
+    #rd-form-mnhr520e input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]):not([type=button]),
+    #rd-form-mnhr520e select{height:44px;min-height:44px;line-height:44px;font-size:16px !important}   /* 16px evita o zoom automático do iPhone */
+    #rd-form-mnhr520e button[type=submit],
+    #rd-form-mnhr520e input[type=submit],
+    #rd-form-mnhr520e [id^="rd-button-"] a,
+    #rd-form-mnhr520e [id^="rd-button-"] button{min-height:60px;padding:16px 28px !important;font-size:16px !important;letter-spacing:.08em !important}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    #rd-form-mnhr520e *,#rd-form-mnhr520e *::after{transition:none !important;animation:none !important}
+  }
+</style>
