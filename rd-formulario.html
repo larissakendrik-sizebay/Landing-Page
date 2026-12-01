@@ -6,7 +6,9 @@
 
 <style>
   /* ---------- variáveis (mude aqui) ---------- */
-  #rd-box-mnhrcpmi{
+  :root,
+  #rd-box-mnhrcpmi,
+  #rd-form-mnhr520e{
     --f-bg:#21699b;            /* Azul 700 – fundo do painel */
     --f-field:#ffffff;         /* fundo dos campos */
     --f-text:#07385a;          /* Azul 900 – texto digitado */
@@ -21,9 +23,13 @@
   }
 
   /* ---------- painel ---------- */
-  #rd-box-mnhrcpmi{
+  #rd-box-mnhrcpmi,
+  body #rd-box-mnhrcpmi.rd-box,
+  html body .rd-box#rd-box-mnhrcpmi{
     box-sizing:border-box !important;
-    background:var(--f-bg) !important;
+    background-color:var(--f-bg,#21699b) !important;
+    background-image:none !important;
+    overflow:hidden !important;
     border:0 !important;
     border-radius:32px !important;
     padding:44px !important;
@@ -72,8 +78,8 @@
     min-height:38px;
     margin:0 !important;
     padding:0 14px !important;
-    background-color:var(--f-field) !important;
-    color:var(--f-text) !important;
+    background-color:var(--f-field,#ffffff) !important;
+    color:var(--f-text,#07385a) !important;
     font-size:14px !important;
     font-weight:400 !important;
     line-height:38px;
@@ -85,14 +91,14 @@
   }
   #rd-form-mnhr520e textarea{height:auto;min-height:96px;padding:10px 14px !important;line-height:1.4}
   #rd-form-mnhr520e input::placeholder,
-  #rd-form-mnhr520e textarea::placeholder{color:var(--f-ph) !important;opacity:1}
+  #rd-form-mnhr520e textarea::placeholder{color:var(--f-ph,#7a8d9e) !important;opacity:1}
   #rd-form-mnhr520e input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]):not([type=button]):hover,
   #rd-form-mnhr520e select:hover,
   #rd-form-mnhr520e textarea:hover{box-shadow:0 0 0 3px rgba(255,255,255,.18) !important}
   #rd-form-mnhr520e input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]):not([type=button]):focus,
   #rd-form-mnhr520e select:focus,
   #rd-form-mnhr520e textarea:focus{
-    border-color:var(--f-line) !important;
+    border-color:var(--f-line,#84c4f1) !important;
     box-shadow:0 0 0 4px rgba(132,196,241,.38) !important;
   }
   /* select com seta própria */
@@ -108,13 +114,13 @@
   #rd-form-mnhr520e .iti{display:block;width:100%}
   #rd-form-mnhr520e .iti input{padding-left:56px !important}
   #rd-form-mnhr520e .iti__selected-flag{border-radius:8px 0 0 8px;background:transparent !important}
-  #rd-form-mnhr520e .iti__country-list{color:var(--f-text);border-radius:12px;border:0;box-shadow:0 16px 40px rgba(4,42,68,.3)}
+  #rd-form-mnhr520e .iti__country-list{color:var(--f-text,#07385a);border-radius:12px;border:0;box-shadow:0 16px 40px rgba(4,42,68,.3)}
   /* erro */
   #rd-form-mnhr520e [aria-invalid="true"],
   #rd-form-mnhr520e .error input,
   #rd-form-mnhr520e .has-error input,
   #rd-form-mnhr520e input.error{
-    border-color:var(--f-error) !important;
+    border-color:var(--f-error,#ecc4d7) !important;
     box-shadow:0 0 0 4px rgba(236,196,215,.35) !important;
   }
   #rd-form-mnhr520e [class*="error"]:not(input):not(select):not(textarea),
@@ -122,7 +128,7 @@
     margin-top:6px;
     font-size:12px !important;
     line-height:1.4 !important;
-    color:var(--f-error) !important;
+    color:var(--f-error,#ecc4d7) !important;
   }
 
   /* ---------- checkboxes ---------- */
@@ -133,7 +139,7 @@
     width:16px !important;height:16px !important;min-width:16px;
     margin:0 !important;
     background:#fff;
-    border:1.5px solid var(--f-check);
+    border:1.5px solid var(--f-check,#4299d7);
     border-radius:4px;
     cursor:pointer;
     vertical-align:middle;
@@ -143,12 +149,12 @@
   #rd-form-mnhr520e input[type=checkbox]:hover,
   #rd-form-mnhr520e input[type=radio]:hover{box-shadow:0 0 0 3px rgba(255,255,255,.22)}
   #rd-form-mnhr520e input[type=checkbox]:checked{
-    background:var(--f-check) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.5 8.4l3 3 6-6.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/100% no-repeat;
+    background:var(--f-check,#4299d7) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.5 8.4l3 3 6-6.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/100% no-repeat;
     transform:scale(1.04);
   }
-  #rd-form-mnhr520e input[type=radio]:checked{background:radial-gradient(circle,var(--f-check) 0 4px,#fff 5px)}
+  #rd-form-mnhr520e input[type=radio]:checked{background:radial-gradient(circle,var(--f-check,#4299d7) 0 4px,#fff 5px)}
   #rd-form-mnhr520e input[type=checkbox]:focus-visible,
-  #rd-form-mnhr520e input[type=radio]:focus-visible{outline:3px solid var(--f-line);outline-offset:2px}
+  #rd-form-mnhr520e input[type=radio]:focus-visible{outline:3px solid var(--f-line,#84c4f1);outline-offset:2px}
   /* todos os nichos (e demais opções) sempre visíveis: sem altura fixa, sem rolagem interna e sem corte */
   #rd-form-mnhr520e :has(input[type=checkbox]),
   #rd-form-mnhr520e :has(input[type=radio]),
@@ -181,7 +187,7 @@
     line-height:1.5 !important;
     color:#fff !important;
   }
-  #rd-form-mnhr520e a{color:var(--f-link) !important;text-decoration:none;transition:opacity .2s ease}
+  #rd-form-mnhr520e a{color:var(--f-link,#d0f0f5) !important;text-decoration:none;transition:opacity .2s ease}
   #rd-form-mnhr520e a:hover{text-decoration:underline;opacity:.85}
 
   /* ---------- botão "Quero testar grátis" ---------- */
@@ -197,9 +203,9 @@
     min-height:72px;
     margin:14px 0 0 !important;
     padding:22px 48px !important;
-    background:var(--f-btn) !important;
+    background:var(--f-btn,#dfaac3) !important;
     background-image:none !important;
-    color:var(--f-btn-text) !important;
+    color:var(--f-btn-text,#ffffff) !important;
     font-size:20px !important;
     font-weight:700 !important;
     letter-spacing:.1em !important;
@@ -213,7 +219,7 @@
     cursor:pointer;
     overflow:hidden;
     animation:none !important;
-    transition:transform .25s var(--f-ease),filter .25s ease,box-shadow .25s ease !important;
+    transition:transform .25s var(--f-ease,cubic-bezier(.2,.7,.2,1)),filter .25s ease,box-shadow .25s ease !important;
   }
   /* o RD pode envolver o botão em uma caixa: sem fundo próprio */
   #rd-form-mnhr520e [id^="rd-button-"]:not(a):not(button){
@@ -256,7 +262,9 @@
 
   /* ---------- mobile ---------- */
   @media (max-width:768px){
-    #rd-box-mnhrcpmi{padding:28px 22px !important;border-radius:24px !important}
+    #rd-box-mnhrcpmi,
+    body #rd-box-mnhrcpmi.rd-box,
+    html body .rd-box#rd-box-mnhrcpmi{padding:28px 22px !important;border-radius:24px !important}
     #rd-form-mnhr520e{grid-template-columns:minmax(0,1fr);gap:16px}
     #rd-form-mnhr520e > *{grid-column:1 / -1 !important}
     #rd-form-mnhr520e input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]):not([type=button]),
