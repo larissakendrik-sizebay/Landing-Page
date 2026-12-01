@@ -11,7 +11,6 @@
     --sbz-ice:#d2ecff;         /* Azul 100 */
     --sbz-rose:#ecc4d7;        /* Rosa 200 */
     --sbz-text:#434a50;
-    container-type:inline-size;   /* reage à largura do próprio bloco, não só da tela */
     display:flow-root;            /* margens ficam dentro do bloco (o RD corta margens externas) */
     width:100%;
     max-width:537px;
@@ -110,13 +109,6 @@
   .sbz-hero-txt.is-done .sbz-rv{transition-delay:0s;transition-duration:.3s}
 
   /* ---------- mobile ---------- */
-  @container (max-width:520px){
-    .sbz-hero-txt__logos{max-width:300px;margin-bottom:36px}
-    .sbz-hero-txt__body{gap:18px}
-    .sbz-hero-txt__pill{font-size:14px;padding:7px 16px}
-    .sbz-hero-txt__title{font-size:32px}
-    .sbz-hero-txt__text{font-size:17px;line-height:26px}
-  }
   @media (max-width:768px){
     .sbz-hero-txt__logos{max-width:300px;margin-bottom:36px}
     .sbz-hero-txt__body{gap:18px}
