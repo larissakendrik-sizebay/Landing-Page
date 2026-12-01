@@ -79,6 +79,9 @@ Painel 44 · cards/itens 32 · badge numérico 18 · pill e botões 100.
 - Se o script for bloqueado ou o navegador não tiver `IntersectionObserver`, tudo permanece visível.
 - Números de destaque sobem contando de 0 até o valor (~1,1s) quando o bloco aparece.
 - Classes: `sbz-pre` (estado inicial), `sbz-rv` (transição de entrada), `sbz-fx` (card com hover), `sbz-nofx` (exclui um elemento).
+- Em seções altas, **cada parte tem o próprio gatilho** (pill/título, cada segmento, cada card), para a animação acontecer quando a parte aparece e não quando a seção começa. Elementos que aparecem juntos entram escalonados (~110ms).
+- Cards: sobem, a foto assenta (zoom 1.12 → 1) e o texto de vidro aparece por último; depois da entrada o hover responde sem atraso (`is-done`).
+- Todo bloco com animação leva `sbz-nofx` na raiz, para a animação global do `rd-interacoes.html` não duplicar o efeito.
 
 ### Blocos de seção inteira (tela inteira)
 - Só a **hero** é um bloco parcial (texto ao lado do formulário nativo do RD). **Todas as outras seções são blocos HTML completos**, de ponta a ponta da tela, com fundo, arredondamentos e conteúdo.
@@ -93,6 +96,13 @@ Painel 44 · cards/itens 32 · badge numérico 18 · pill e botões 100.
 - Imagens com PNG transparente: `drop-shadow` em vez de `box-shadow`.
 - Depois da entrada, a transição troca para a de hover (sem atraso).
 
+### Imagens
+- As imagens **sempre ficam hospedadas no RD** (CDN `d335luupugsy2.cloudfront.net/cms/files/...`). A Larissa sobe as imagens no RD e envia as URLs; usar **na ordem enviada** (card 1, 2, 3...) e conferir a ordem na entrega.
+- Fotos e artes saem do Figma em **2x**, comprimidas em JPG (qualidade ~82); ficam em `assets/<bloco>/` só como arquivo-fonte. O HTML do bloco aponta para a URL do RD, nunca para o GitHub.
+- Na página de visualização (Artifact) as imagens vão embutidas (data URI), porque ela só carrega imagens embutidas; o código mostrado e copiado continua com as URLs do RD.
+- Ícones e logos pequenos vão em **SVG inline** (`currentColor` quando o ícone muda de cor).
+- Toda `<img>` tem `alt` descritivo, `loading="lazy"` (abaixo da primeira dobra) e `decoding="async"`.
+
 ### Botões do RD
 - Estilizados por seletor geral nos IDs `rd-button-*` (inclusive os criados depois), mais a classe `sbz-btn` para botões fora do RD.
 - Botão de formulário ocupa a largura toda.
@@ -100,6 +110,14 @@ Painel 44 · cards/itens 32 · badge numérico 18 · pill e botões 100.
 ### Formulário
 - Estilizado pelo ID do box do RD (`#rd-box-...`): labels, inputs, foco, erro e checkbox.
 - Foco com anel azul; erro em rosa.
+
+### Lições do editor do RD (obrigatório seguir)
+- **Nunca usar `container-type` na raiz do bloco:** ele zera a largura "natural" e, quando o RD encolhe a caixa ao conteúdo, o bloco vira uma faixa fina. Responsividade só com `@media (max-width:768px)`.
+- Raiz do bloco de seção: `width:100%` + `min-width:min(100vw,640px)` + `flex:1 1 100%`. Qualquer conteúdo que se move (marquee) fica com `contain:inline-size` para não alargar o bloco.
+- Tela inteira só com o script `fit` (margens negativas), nunca `100vw`/`position`.
+- No editor do RD o script pode não rodar: o bloco precisa ficar correto (largura mínima, conteúdo visível) mesmo sem JavaScript.
+- Bloco **parcial ao lado do formulário (hero)** no mobile precisa de margens próprias no bloco: topo 40px, base 32px, lados 28px (variáveis `--sbz-pt`, `--sbz-pb`, `--sbz-px`), porque o RD corta margens externas.
+- Blocos de seção inteira levam o espaçamento vertical **dentro** do bloco (desktop 110px, mobile 64px) e margem lateral de 40px (mobile 28px).
 
 ## 4. Mobile (obrigatório em todo bloco)
 
