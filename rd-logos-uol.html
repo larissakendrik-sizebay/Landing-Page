@@ -12,6 +12,8 @@
     --sbz-pad:40px;
     container-type:inline-size;
     display:block;
+    width:100%;                /* sem isso o bloco encolhe a zero dentro de linhas flex do RD */
+    flex:1 1 100%;
     background:var(--sbz-behind);
     box-sizing:border-box;
     max-width:none;
@@ -210,7 +212,7 @@
     function fit(){
       if(el.getAttribute('data-sbz-fit')==='off')return;
       el.style.marginLeft='0';
-      el.style.width='auto';
+      el.style.width='100%';
       var r=el.getBoundingClientRect();
       var best=null,p=el.parentElement;
       while(p&&p!==document.body&&p!==document.documentElement){
