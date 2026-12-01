@@ -80,6 +80,13 @@ Painel 44 · cards/itens 32 · badge numérico 18 · pill e botões 100.
 - Números de destaque sobem contando de 0 até o valor (~1,1s) quando o bloco aparece.
 - Classes: `sbz-pre` (estado inicial), `sbz-rv` (transição de entrada), `sbz-fx` (card com hover), `sbz-nofx` (exclui um elemento).
 
+### Blocos de seção inteira (tela inteira)
+- Só a **hero** é um bloco parcial (texto ao lado do formulário nativo do RD). **Todas as outras seções são blocos HTML completos**, de ponta a ponta da tela, com fundo, arredondamentos e conteúdo.
+- O bloco precisa de `width:100%` no CSS (sem isso ele encolhe a zero dentro de linhas flex do RD, como no editor).
+- Para ocupar a tela inteira o bloco usa um script de ajuste (`fit`): mede onde o bloco está e estica com **margens negativas** até as bordas da janela (`clientWidth`), refazendo em `resize`, `load` e quando o container muda. Não usa `100vw` nem `position`, para não criar barra de rolagem horizontal.
+- Teste obrigatório do ajuste: bloco dentro de (a) linha flex centralizada, (b) coluna com margem/padding, (c) container com `max-width` + flex, em desktop e mobile, conferindo `left = 0`, largura = janela e nenhuma barra horizontal.
+- Opt-out: `data-sbz-fit="off"` na `<section>` (usado nas páginas de prévia).
+
 ### Hovers
 - Cards: sobem 6px com sombra (`0 18px 40px rgba(4,42,68,.18)`).
 - Botões: leve subida, brilho que cruza o botão e seta que anda; efeito de pulso suave em repouso.

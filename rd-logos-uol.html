@@ -201,8 +201,8 @@
 </section>
 
 <script>
-  /* 1) Largura total: a faixa ocupa a largura da página mesmo dentro de colunas do RD com margem ou padding
-        (para desligar, coloque data-sbz-fit="off" na <section>).
+  /* 1) Tela inteira: a faixa ocupa a largura da janela de ponta a ponta, mesmo dentro de colunas do RD
+        com margem ou padding (para desligar, coloque data-sbz-fit="off" na <section>).
      2) Entrada só quando a faixa aparece na tela: a folha sobe e as logos aparecem da esquerda para a direita.
         Sem JavaScript (ou com "reduzir movimento") tudo aparece estático. */
   (function(){
@@ -211,22 +211,24 @@
 
     function fit(){
       if(el.getAttribute('data-sbz-fit')==='off')return;
-      el.style.marginLeft='0';
+      /* tela inteira: estica o bloco com margens negativas até as bordas da janela (sem barra de rolagem
+         horizontal), qualquer que seja a coluna/linha do RD em que ele esteja */
       el.style.width='100%';
+      el.style.marginLeft='0px';
+      el.style.marginRight='0px';
       var r=el.getBoundingClientRect();
-      var best=null,p=el.parentElement;
-      while(p&&p!==document.body&&p!==document.documentElement){
-        var pr=p.getBoundingClientRect();
-        if(!best||pr.width>best.width+0.5)best={left:pr.left,width:pr.width};
-        p=p.parentElement;
-      }
-      if(!best||best.width<=r.width+0.5)best={left:0,width:document.documentElement.clientWidth};
-      el.style.marginLeft=(best.left-r.left)+'px';
-      el.style.width=best.width+'px';
+      var vw=document.documentElement.clientWidth;
+      var L=r.left, R=vw-r.right;
+      if(r.width<=0||(Math.abs(L)<0.5&&Math.abs(R)<0.5))return;
+      el.style.width=(r.width+L+R)+'px';
+      el.style.marginLeft=(-L)+'px';
+      el.style.marginRight=(-R)+'px';
     }
     fit();
     window.addEventListener('resize',fit);
     window.addEventListener('load',fit);
+    setTimeout(fit,600);
+    if(window.ResizeObserver&&el.parentElement)new ResizeObserver(fit).observe(el.parentElement);
 
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(reduce||!('IntersectionObserver' in window))return;
