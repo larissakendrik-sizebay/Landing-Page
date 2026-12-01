@@ -105,7 +105,7 @@
   .sbz-steps__img.is-before{transform:translateY(-28px) scale(.97)}
   .sbz-steps__img.is-active{opacity:1;transform:none}
   .sbz-steps__dots{display:none}
-  .sbz-steps__mfig{display:none}
+  .sbz-steps__mfig{display:none}                       /* só aparece no celular */
 
   /* ---------- modo fixo na tela (ligado pelo script) ---------- */
   .sbz-steps.is-pin .sbz-steps__pin{position:sticky;top:var(--sbz-pin-top,0px)}
@@ -128,6 +128,36 @@
     .sbz-steps__pill{font-size:14px;padding:7px 16px}
     .sbz-steps__title{font-size:32px}
     .sbz-steps__sub{flex:none;font-size:17px;line-height:26px}
+    .sbz-steps__panel,.sbz-steps.is-ready .sbz-steps__panel{
+      grid-template-columns:minmax(0,1fr);height:auto;gap:16px;padding:16px;border-radius:28px;
+    }
+    .sbz-steps__stage{order:1;aspect-ratio:663/701;border-radius:22px}
+    .sbz-steps__dots{order:2;display:flex;gap:8px}
+    .sbz-steps__list{order:3;display:grid;gap:0;justify-content:stretch}
+    .sbz-steps__hl{display:none}
+    .sbz-steps__li{grid-area:1/1}
+    .sbz-steps__item{
+      padding:4px 4px 8px;border-radius:0;background:transparent;
+      opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s;
+    }
+    .sbz-steps__item.is-active,.sbz-steps.is-ready .sbz-steps__item.is-active{
+      background:transparent;opacity:1;visibility:visible;transition:opacity .45s ease .1s,visibility 0s;
+    }
+    .sbz-steps__item:not(.is-active):hover{background:transparent}
+    .sbz-steps__num{display:none}
+    .sbz-steps__ttl{font-size:22px;line-height:1.25;color:var(--sbz-navy) !important}
+    .sbz-steps__dsc{font-size:16px;line-height:1.45;color:var(--sbz-text) !important}
+    .sbz-steps__dots li{flex:1 1 0;min-width:0}
+    .sbz-steps__dot{
+      width:100%;min-width:0;height:40px;display:flex;align-items:center;justify-content:center;
+      border-radius:12px;background:#fff;font-size:15px;font-weight:500;color:var(--sbz-blue);
+      transition:background-color .3s ease,color .3s ease;
+    }
+    .sbz-steps__dot.is-active{background:var(--sbz-navy);color:#fff}
+  }
+
+  /* ---------- celular (até 640px): cards empilhados, cada um com a sua imagem, sem painel fixo ---------- */
+  @media (max-width:640px){
     .sbz-steps__panel,.sbz-steps.is-ready .sbz-steps__panel{
       grid-template-columns:minmax(0,1fr);height:auto;gap:0;padding:0;background:transparent;border-radius:0;
     }
@@ -239,7 +269,6 @@
         Cada rolada avança um item (ao parar de rolar, a página assenta no próximo item). Depois do último
         item a página volta a rolar normalmente. Clicar em um item leva direto a ele.
      3) Entrada só quando cada parte aparece na tela.
-     No mobile não há painel fixo: são 5 cards empilhados, cada um com a sua imagem.
      Sem JavaScript (ou com "reduzir movimento") não há painel fixo: aparece o item 01 e dá para clicar nos outros. */
   (function(){
     var root=document.getElementById('sbz-steps');
@@ -272,6 +301,7 @@
     var N=items.length,active=0,k=1,stepPx=300,pinTop=0,pinH=0,fallback=false;
     var pinned=false,idle=null,snapping=false,lastY=window.pageYOffset,dir=1;
     var mq=window.matchMedia?window.matchMedia('(max-width:900px)'):{matches:false};
+    var mqp=window.matchMedia?window.matchMedia('(max-width:640px)'):{matches:false};   /* celular: cards empilhados */
 
     /* ---------- item ativo ---------- */
     function placeHl(){
@@ -335,7 +365,7 @@
       pinH=pin.offsetHeight;
       stepPx=Math.round(vh*.42);
       pinTop=Math.max(12,Math.round((vh-pinH)/2));
-      if(stacked||reduce||pinH>vh-16||vh<420){placeHl();return;}   /* sem painel fixo (mobile): cards empilhados; desktop com movimento reduzido: lista normal, clique troca */
+      if(mqp.matches||reduce||pinH>vh-16||vh<420){placeHl();return;}   /* sem painel fixo (celular: cards empilhados): lista normal, clique troca */
       fallback=ancestorsClip();
       root.style.setProperty('--sbz-pin-top',pinTop+'px');
       track.style.height=(pinH+(N-1)*stepPx)+'px';
@@ -406,7 +436,7 @@
 
     /* ---------- entrada ao aparecer na tela ---------- */
     if(reduce||!('IntersectionObserver' in window))return;
-    if(mq.matches){                      /* mobile: cada card entra sozinho, o painel não anima */
+    if(mqp.matches){                     /* celular: cada card entra sozinho, o painel não anima */
       var pn=root.querySelector('.sbz-steps__panel');if(pn)pn.removeAttribute('data-rv');
       [].forEach.call(root.querySelectorAll('[data-rvm]'),function(n){n.setAttribute('data-rv','');});
     }
