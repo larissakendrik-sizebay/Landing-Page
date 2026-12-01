@@ -5,6 +5,21 @@ Este arquivo é vivo: novas diretrizes entram aqui.
 
 ---
 
+## 0. Blocos da LP UOL (ordem na página)
+
+| # | Arquivo | O que é |
+|---|---|---|
+| 1 | `rd-hero-texto.html` | Hero: texto ao lado do formulário nativo (parcial) |
+| 2 | `rd-logos-uol.html` | Faixa de logos de clientes |
+| 3 | `rd-plataforma-uol.html` | Plataforma: pill, título, segmentos e 3 cards com foto |
+| 4 | `rd-duvidas-uol.html` | Dúvidas: painel fixo que troca texto e imagem com a rolagem |
+| 5 | `rd-beneficios-uol.html` | Benefícios: 4 números que contam + botão |
+| 6 | `rd-integracao-uol.html` | Integração: foto com tamanhos/medidas interativos + 3 passos |
+| 7 | `rd-final-uol.html` | Final: foto de fundo, texto e botão |
+| 8 | `rd-rodape-uol.html` | Rodapé |
+| – | `rd-formulario.html` | CSS do formulário nativo (`#rd-box-mnhrcpmi` / `#rd-form-mnhr520e`) |
+| – | `rd-interacoes.html` | Estilo global dos botões `rd-button-*` e entrada dos componentes nativos do RD |
+
 ## 1. Processo
 
 1. Design no Figma (arquivo **Landing-Page**), seguindo o design system abaixo.
