@@ -391,6 +391,7 @@
         else if(r.top+th-pinH<pinTop){pin.style.position='absolute';pin.style.top=(th-pinH)+'px';pin.style.left='0px';pin.style.right='0px';pin.style.width='';}
         else{pin.style.position='fixed';pin.style.top=pinTop+'px';pin.style.left=r.left+'px';pin.style.right='auto';pin.style.width=r.width+'px';}
       }
+      if(snapping)return;                      /* durante o deslize (clique ou assentar) o item já está certo: não deixa a rolagem trocar de volta */
       var p=Math.max(0,Math.min(N-1,progress()));
       var idx=Math.abs(p-active)>.55?Math.round(p):active;
       if(idx!==active)setActive(idx);
@@ -402,25 +403,29 @@
       var t=dir>0?Math.ceil(p-.03):Math.floor(p+.03);
       t=Math.max(0,Math.min(N-1,t));
       if(Math.abs(t-p)<.02)return;
-      snapping=true;
+      beginSnap();
       window.scrollBy({top:(t-p)*stepPx,behavior:'smooth'});
-      setTimeout(function(){snapping=false;},800);
     }
+    var snapT=null;
+    function endSnap(){snapping=false;clearTimeout(snapT);update();}
+    function beginSnap(){snapping=true;clearTimeout(snapT);snapT=setTimeout(endSnap,1400);}   /* segurança: termina sozinho se o scroll nunca disparar */
     function onScroll(){
       var y=window.pageYOffset;
       if(y!==lastY){dir=y>lastY?1:-1;lastY=y;}
       update();
-      if(!pinned||reduce||snapping)return;
+      if(snapping){clearTimeout(snapT);snapT=setTimeout(endSnap,160);return;}   /* o deslize terminou quando a rolagem para por 160ms */
+      if(!pinned||reduce)return;
       clearTimeout(idle);
       idle=setTimeout(settle,140);
     }
     function goTo(i){
       if(!pinned){setActive(i);return;}
       var r=track.getBoundingClientRect();
-      snapping=true;
-      window.scrollBy({top:r.top-(pinTop-i*stepPx),behavior:reduce?'auto':'smooth'});
+      var delta=r.top-(pinTop-i*stepPx);
       setActive(i);
-      setTimeout(function(){snapping=false;},900);
+      if(Math.abs(delta)<2)return;
+      beginSnap();
+      window.scrollBy({top:delta,behavior:reduce?'auto':'smooth'});
     }
     items.concat(dots).forEach(function(el){
       el.addEventListener('click',function(){goTo(parseInt(el.getAttribute('data-i'),10));});
