@@ -135,7 +135,7 @@
     .sbz-steps__list{display:flex;flex-direction:column;gap:16px;justify-content:flex-start}
     .sbz-steps__li{background:var(--sbz-panel);border-radius:28px;overflow:hidden}
     .sbz-steps__item,.sbz-steps__item.is-active,.sbz-steps.is-ready .sbz-steps__item.is-active{
-      display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;row-gap:16px;align-items:start;
+      display:grid;grid-template-columns:minmax(0,1fr);row-gap:16px;align-items:start;
       padding:16px 16px 20px;border-radius:0;background:transparent;
       opacity:1;visibility:visible;transition:none;
     }
@@ -146,11 +146,13 @@
       background:linear-gradient(to top left,#4299d7 0%,#a8d8fa 23%,#e6f4ff 100%);
     }
     .sbz-steps__mimg{
-      position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;object-fit:contain;
-      padding:var(--sbz-img-pad,clamp(14px,4.5%,40px));
+      position:absolute;left:0;top:0;width:100%;height:calc(100% + 3%);max-width:none;display:block;object-fit:contain;   /* +3%: a borda inferior do PNG fica para fora do quadro e é cortada */
+      object-position:50% 100%;                       /* a base do mockup encosta na base do quadro: sem "linha solta" de recorte */
+      padding:var(--sbz-img-pad,clamp(14px,4.5%,40px)) var(--sbz-img-pad,clamp(14px,4.5%,40px)) 0;
     }
+    .sbz-steps__mimg[data-fit=cover]{object-fit:cover;padding:0 !important;height:100%}
     .sbz-steps__num,.sbz-steps__item.is-active .sbz-steps__num{
-      display:flex;flex:none;width:48px;height:48px;border-radius:14px;font-size:17px;color:var(--sbz-blue);background:var(--sbz-ice);
+      display:none !important;   /* mobile: só o título, sem o número */
     }
     .sbz-steps__txt{gap:6px}
     .sbz-steps__ttl,.sbz-steps__item.is-active .sbz-steps__ttl{font-size:21px;line-height:1.25;color:var(--sbz-navy) !important}
@@ -201,7 +203,7 @@
           <span class="sbz-steps__txt"><span class="sbz-steps__ttl">Excesso de opções sem direcionamento</span><span class="sbz-steps__dsc">O Fashion Hint guia seu cliente com recomendações inteligentes e personalizadas, tornando a compra mais simples.</span></span>
         </button></li>
         <li class="sbz-steps__li" data-rvm><button type="button" class="sbz-steps__item" data-i="4">
-          <span class="sbz-steps__mfig" aria-hidden="true"><img class="sbz-steps__mimg" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$80qu0szuz0t" alt="" loading="lazy" decoding="async"></span>
+          <span class="sbz-steps__mfig" aria-hidden="true"><img class="sbz-steps__mimg" data-fit="cover" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$80qu0szuz0t" alt="" loading="lazy" decoding="async"></span>
           <span class="sbz-steps__num" aria-hidden="true">05</span>
           <span class="sbz-steps__txt"><span class="sbz-steps__ttl">Resultando em abandono de carrinho e devoluções</span><span class="sbz-steps__dsc">Hoje, até <strong>30%</strong> dos consumidores desistem por dúvida de tamanho</span></span>
         </button></li>
