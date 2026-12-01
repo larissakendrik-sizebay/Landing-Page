@@ -9,8 +9,7 @@ Este arquivo é vivo: novas diretrizes entram aqui.
 
 | # | Arquivo | O que é |
 |---|---|---|
-| 1 | `rd-hero-texto.html` | Hero: texto (logos, pill, título, texto e botão) ao lado da imagem da hero (parcial) |
-| 1a | `rd-hero-foto-uol.html` | Hero: foto das quatro mulheres (PNG transparente do RD), ao lado do texto da hero (parcial) |
+| 1 | `rd-hero-uol.html` | Hero completa de tela inteira: texto, foto das quatro mulheres (PNG transparente do RD) e botão que leva ao formulário (que agora fica abaixo da hero) |
 | 1b | `rd-formulario-texto.html` | Texto ao lado do formulário nativo, logo abaixo da hero (parcial: logos, título e texto) |
 | 2 | `rd-logos-uol.html` | Faixa de logos de clientes |
 | 3 | `rd-plataforma-uol.html` | Plataforma: pill, título, segmentos e 3 cards com foto |
