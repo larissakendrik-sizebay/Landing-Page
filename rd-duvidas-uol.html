@@ -1,0 +1,434 @@
+<!-- ===== Dúvidas (Sizebay) – seção inteira, colar em um bloco HTML do RD Station ===== -->
+<!-- Título + painel fixo na tela: a cada rolada o texto avança para o próximo item e a imagem troca junto. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  .sbz-steps{
+    --sbz-navy:#07385a;      /* Azul 900 */
+    --sbz-blue:#2f82bc;      /* Azul 600 */
+    --sbz-ice:#d2ecff;       /* Azul 100 */
+    --sbz-rose:#ecc4d7;      /* Rosa 200 */
+    --sbz-panel:#f0f4f7;     /* Branco 100 */
+    --sbz-text:#434a50;
+    --sbz-k:1;               /* escala do painel (o script reduz em telas baixas) */
+    --sbz-ease:cubic-bezier(.2,.7,.2,1);
+    display:block;
+    width:100%;
+    min-width:min(100vw,640px);   /* nunca vira uma faixa fina quando o RD encolhe a caixa ao conteúdo */
+    flex:1 1 100%;
+    box-sizing:border-box;
+    background:#fff;
+    color:var(--sbz-navy);
+    font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    overflow-x:clip;              /* clip (e não hidden) para não quebrar o position:sticky */
+  }
+  .sbz-steps *{box-sizing:border-box}
+  :where(.sbz-steps) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+  :where(.sbz-steps) ol,:where(.sbz-steps) ul{margin:0;padding:0;list-style:none}
+  .sbz-steps__in{width:100%;max-width:1450px;margin:0 auto;padding:110px 40px}   /* 1370 de conteúdo + 40 de margem de cada lado */
+
+  /* ---------- cabeçalho ---------- */
+  .sbz-steps__head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:56px}
+  .sbz-steps__tbox{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+  .sbz-steps__pill{
+    display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 18px;
+    background:#fff;border:1.5px solid var(--sbz-ice);border-radius:999px;
+    font-size:15px;font-weight:500;line-height:1.3;color:var(--sbz-blue);
+    transition:border-color .3s ease,box-shadow .3s ease,opacity .7s ease,transform .8s var(--sbz-ease);
+  }
+  .sbz-steps__pill:hover{border-color:var(--sbz-rose);box-shadow:0 6px 18px rgba(4,42,68,.12)}
+  .sbz-steps__dot0{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--sbz-rose)}
+  .sbz-steps__pill:hover .sbz-steps__dot0{animation:sbz-steps-ping 1s ease-out infinite}
+  @keyframes sbz-steps-ping{0%{box-shadow:0 0 0 0 rgba(236,196,215,.9)}100%{box-shadow:0 0 0 9px rgba(236,196,215,0)}}
+  .sbz-steps__title{margin:0;max-width:760px;font-size:46px;font-weight:500;line-height:1.2;letter-spacing:0;color:var(--sbz-navy);text-wrap:balance}
+  .sbz-steps__sub{margin:0;flex:0 1 500px;font-size:20px;font-weight:400;line-height:30px;color:var(--sbz-text)}
+
+  /* ---------- painel ---------- */
+  .sbz-steps__track{position:relative}
+  .sbz-steps__panel{
+    position:relative;
+    display:grid;
+    grid-template-columns:minmax(0,607fr) minmax(0,663fr);
+    gap:calc(34px * var(--sbz-k));
+    padding:calc(33px * var(--sbz-k));
+    background:var(--sbz-panel);
+    border-radius:44px;
+  }
+  .sbz-steps.is-ready .sbz-steps__panel{height:calc(767px * var(--sbz-k))}
+  .sbz-steps__list{position:relative;display:flex;flex-direction:column;justify-content:center;gap:calc(8px * var(--sbz-k));min-height:0}
+  .sbz-steps__hl{
+    position:absolute;left:0;right:0;top:0;height:0;border-radius:32px;background:var(--sbz-navy);
+    opacity:0;pointer-events:none;
+    transition:transform .6s var(--sbz-ease),height .6s var(--sbz-ease),opacity .3s ease;
+  }
+  .sbz-steps.is-ready .sbz-steps__hl{opacity:1}
+  .sbz-steps__li{position:relative;z-index:1}
+  .sbz-steps__item{
+    display:flex;align-items:center;gap:calc(22px * var(--sbz-k));width:100%;
+    padding:calc(24px * var(--sbz-k)) calc(28px * var(--sbz-k)) calc(24px * var(--sbz-k)) calc(24px * var(--sbz-k));
+    border-radius:32px;
+    transition:background-color .3s ease;
+  }
+  .sbz-steps__item:not(.is-active):hover{background:rgba(255,255,255,.75)}
+  .sbz-steps__item.is-active{background:var(--sbz-navy)}                     /* sem JavaScript */
+  .sbz-steps.is-ready .sbz-steps__item.is-active{background:transparent}      /* com JavaScript quem pinta é o .hl que desliza */
+  .sbz-steps__num{
+    flex:0 0 calc(60px * var(--sbz-k));width:calc(60px * var(--sbz-k));height:calc(60px * var(--sbz-k));
+    display:flex;align-items:center;justify-content:center;
+    border-radius:calc(18px * var(--sbz-k));background:#fff;
+    font-size:max(15px,calc(20px * var(--sbz-k)));font-weight:500;color:var(--sbz-blue);
+    transition:color .35s ease;
+  }
+  .sbz-steps__item.is-active .sbz-steps__num{color:var(--sbz-navy)}
+  .sbz-steps__txt{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 auto}
+  .sbz-steps__ttl{font-size:max(18px,calc(26px * var(--sbz-k)));font-weight:600;line-height:1.23;color:var(--sbz-navy);transition:color .35s ease}
+  .sbz-steps__dsc{font-size:max(13px,calc(16px * var(--sbz-k)));font-weight:400;line-height:1.45;color:var(--sbz-text);transition:color .35s ease}
+  .sbz-steps__dsc strong{font-weight:600}
+  .sbz-steps__item.is-active .sbz-steps__ttl{color:#fff}
+  .sbz-steps__item.is-active .sbz-steps__dsc{color:rgba(255,255,255,.88)}
+
+  /* ---------- imagem ---------- */
+  .sbz-steps__stage{
+    position:relative;overflow:hidden;border-radius:32px;min-height:0;
+    background:linear-gradient(to top left,#4299d7 0%,#a8d8fa 23%,#e6f4ff 100%);   /* reserva enquanto as imagens carregam: Azul 500 > 200 > 50 */
+  }
+  .sbz-steps__img{
+    position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;
+    opacity:0;transform:translateY(28px) scale(.97);pointer-events:none;
+    transition:opacity .6s ease,transform .8s var(--sbz-ease);
+  }
+  .sbz-steps__img.is-before{transform:translateY(-28px) scale(.97)}
+  .sbz-steps__img.is-active{opacity:1;transform:none}
+  .sbz-steps__dots{display:none}
+
+  /* ---------- modo fixo na tela (ligado pelo script) ---------- */
+  .sbz-steps.is-pin .sbz-steps__pin{position:sticky;top:var(--sbz-pin-top,0px)}
+  .sbz-steps.is-pin.is-fallback .sbz-steps__pin{position:absolute;left:0;right:0;top:0}
+
+  /* ---------- entrada ao aparecer na tela (só ativa se o JavaScript rodar) ---------- */
+  .sbz-steps [data-rv]{transition-delay:var(--d,0s)}
+  .sbz-steps__panel[data-rv]{transition:opacity .7s ease var(--d,0s),transform .8s var(--sbz-ease) var(--d,0s)}
+  .sbz-steps.is-reveal [data-rv]:not(.is-in){opacity:0;transform:translateY(28px)}
+  .sbz-steps [data-rv].is-done{transition-delay:0s}
+  .sbz-steps.is-reveal:not(.is-armed),
+  .sbz-steps.is-reveal:not(.is-armed) *,
+  .sbz-steps.is-reveal:not(.is-armed) *::before{transition:none !important}
+
+  /* ---------- mobile ---------- */
+  @media (max-width:900px){
+    .sbz-steps__in{padding:64px 28px}
+    .sbz-steps__head{flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:32px}
+    .sbz-steps__tbox{gap:20px}
+    .sbz-steps__pill{font-size:14px;padding:7px 16px}
+    .sbz-steps__title{font-size:32px}
+    .sbz-steps__sub{flex:none;font-size:17px;line-height:26px}
+    .sbz-steps__panel,.sbz-steps.is-ready .sbz-steps__panel{
+      grid-template-columns:minmax(0,1fr);height:auto;gap:16px;padding:16px;border-radius:28px;
+    }
+    .sbz-steps__stage{order:1;aspect-ratio:663/701;border-radius:22px}
+    .sbz-steps__dots{order:2;display:flex;gap:8px}
+    .sbz-steps__list{order:3;display:grid;gap:0;justify-content:stretch}
+    .sbz-steps__hl{display:none}
+    .sbz-steps__li{grid-area:1/1}
+    .sbz-steps__item{
+      padding:4px 4px 8px;border-radius:0;background:transparent;
+      opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s;
+    }
+    .sbz-steps__item.is-active,.sbz-steps.is-ready .sbz-steps__item.is-active{
+      background:transparent;opacity:1;visibility:visible;transition:opacity .45s ease .1s,visibility 0s;
+    }
+    .sbz-steps__item:not(.is-active):hover{background:transparent}
+    .sbz-steps__num{display:none}
+    .sbz-steps__ttl{font-size:22px;line-height:1.25;color:var(--sbz-navy) !important}
+    .sbz-steps__dsc{font-size:16px;line-height:1.45;color:var(--sbz-text) !important}
+    .sbz-steps__dots li{flex:1 1 0;min-width:0}
+    .sbz-steps__dot{
+      width:100%;min-width:0;height:40px;display:flex;align-items:center;justify-content:center;
+      border-radius:12px;background:#fff;font-size:15px;font-weight:500;color:var(--sbz-blue);
+      transition:background-color .3s ease,color .3s ease;
+    }
+    .sbz-steps__dot.is-active{background:var(--sbz-navy);color:#fff}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .sbz-steps *{transition:none !important;animation:none !important}
+    .sbz-steps.is-reveal [data-rv]:not(.is-in){opacity:1;transform:none}
+  }
+</style>
+
+<section class="sbz-steps sbz-nofx" id="sbz-steps" aria-labelledby="sbz-steps-title">
+  <div class="sbz-steps__in">
+
+    <div class="sbz-steps__head">
+      <div class="sbz-steps__tbox">
+        <p class="sbz-steps__pill" data-rv><span class="sbz-steps__dot0" aria-hidden="true"></span>Dúvida na hora da compra</p>
+        <h2 class="sbz-steps__title" id="sbz-steps-title" data-rv style="--d:.1s">Seu cliente não compra<br> porque não tem certeza</h2>
+      </div>
+      <p class="sbz-steps__sub" data-rv style="--d:.2s">Quando o cliente fica em dúvida sobre tamanho, caimento ou look, ele adia a compra. O provador virtual da Sizebay resolve cada uma dessas dúvidas direto na página do produto.</p>
+    </div>
+
+    <div class="sbz-steps__track" id="sbz-steps-track">
+      <div class="sbz-steps__pin" id="sbz-steps-pin">
+      <div class="sbz-steps__panel" data-rv>
+
+        <ol class="sbz-steps__list" id="sbz-steps-list" aria-label="Dúvidas dos clientes">
+          <li class="sbz-steps__hl" aria-hidden="true" id="sbz-steps-hl"></li>
+        <li class="sbz-steps__li"><button type="button" class="sbz-steps__item is-active" data-i="0" aria-current="step">
+          <span class="sbz-steps__num" aria-hidden="true">01</span>
+          <span class="sbz-steps__txt"><span class="sbz-steps__ttl">Dúvida de tamanho</span><span class="sbz-steps__dsc">O provador virtual ajuda seu cliente a escolher o tamanho ideal com base em medidas reais e inteligência de dados.</span></span>
+        </button></li>
+        <li class="sbz-steps__li"><button type="button" class="sbz-steps__item" data-i="1">
+          <span class="sbz-steps__num" aria-hidden="true">02</span>
+          <span class="sbz-steps__txt"><span class="sbz-steps__ttl">Falta de visualização real</span><span class="sbz-steps__dsc">O Try-On permite que seu cliente veja como a peça fica no próprio corpo em segundos, usando sua própria foto.</span></span>
+        </button></li>
+        <li class="sbz-steps__li"><button type="button" class="sbz-steps__item" data-i="2">
+          <span class="sbz-steps__num" aria-hidden="true">03</span>
+          <span class="sbz-steps__txt"><span class="sbz-steps__ttl">Falta de visualização do look completo</span><span class="sbz-steps__dsc">O Fashion Looks auxilia seu cliente a visualizar combinações completas de peças e montar o outfit ideal.</span></span>
+        </button></li>
+        <li class="sbz-steps__li"><button type="button" class="sbz-steps__item" data-i="3">
+          <span class="sbz-steps__num" aria-hidden="true">04</span>
+          <span class="sbz-steps__txt"><span class="sbz-steps__ttl">Excesso de opções sem direcionamento</span><span class="sbz-steps__dsc">O Fashion Hint guia seu cliente com recomendações inteligentes e personalizadas, tornando a compra mais simples.</span></span>
+        </button></li>
+        <li class="sbz-steps__li"><button type="button" class="sbz-steps__item" data-i="4">
+          <span class="sbz-steps__num" aria-hidden="true">05</span>
+          <span class="sbz-steps__txt"><span class="sbz-steps__ttl">Resultando em abandono de carrinho e devoluções</span><span class="sbz-steps__dsc">Hoje, até <strong>30%</strong> dos consumidores desistem por dúvida de tamanho</span></span>
+        </button></li>
+        </ol>
+
+        <div class="sbz-steps__stage" id="sbz-steps-stage">
+        <img class="sbz-steps__img is-active" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$im7jlzi7par" alt="Provador virtual com o corpo do cliente e a recomendação de tamanho ideal" loading="eager" decoding="async">
+        <img class="sbz-steps__img" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$orrycnruba8" alt="Try-on: a peça aplicada sobre a foto do cliente" loading="lazy" decoding="async">
+        <img class="sbz-steps__img" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$o2c6cu4n5jr" alt="Fashion Looks: o look completo montado peça por peça" loading="lazy" decoding="async">
+        <img class="sbz-steps__img" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$xkg1f75r41q" alt="Fashion Hint: recomendações de peças similares e complementares" loading="lazy" decoding="async">
+        <img class="sbz-steps__img" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$br6bytwxixk" alt="Carrinho de compras com sacolas rosa e roxa" loading="lazy" decoding="async">
+        </div>
+
+        <ol class="sbz-steps__dots" aria-label="Passos">
+        <li><button type="button" class="sbz-steps__dot is-active" data-i="0" aria-label="Ir para: Dúvida de tamanho">01</button></li>
+        <li><button type="button" class="sbz-steps__dot" data-i="1" aria-label="Ir para: Falta de visualização real">02</button></li>
+        <li><button type="button" class="sbz-steps__dot" data-i="2" aria-label="Ir para: Falta de visualização do look completo">03</button></li>
+        <li><button type="button" class="sbz-steps__dot" data-i="3" aria-label="Ir para: Excesso de opções sem direcionamento">04</button></li>
+        <li><button type="button" class="sbz-steps__dot" data-i="4" aria-label="Ir para: Resultando em abandono de carrinho e devoluções">05</button></li>
+        </ol>
+
+      </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  /* 1) Tela inteira: a seção ocupa a largura da janela de ponta a ponta, mesmo dentro de colunas do RD
+        (para desligar, coloque data-sbz-fit="off" na <section>).
+     2) Painel fixo: quando chega no topo, o painel fica parado e a rolagem troca o item ativo e a imagem.
+        Cada rolada avança um item (ao parar de rolar, a página assenta no próximo item). Depois do último
+        item a página volta a rolar normalmente. Clicar em um item leva direto a ele.
+     3) Entrada só quando cada parte aparece na tela.
+     Sem JavaScript (ou com "reduzir movimento") não há painel fixo: aparece o item 01 e dá para clicar nos outros. */
+  (function(){
+    var root=document.getElementById('sbz-steps');
+    if(!root)return;
+
+    /* ---------- tela inteira ---------- */
+    function fit(){
+      if(root.getAttribute('data-sbz-fit')==='off')return;
+      root.style.width='100%';
+      root.style.marginLeft='0px';
+      root.style.marginRight='0px';
+      var r=root.getBoundingClientRect();
+      var vw=document.documentElement.clientWidth;
+      var L=r.left,R=vw-r.right;
+      if(r.width<=0||(Math.abs(L)<0.5&&Math.abs(R)<0.5))return;
+      root.style.width=(r.width+L+R)+'px';
+      root.style.marginLeft=(-L)+'px';
+      root.style.marginRight=(-R)+'px';
+    }
+    fit();
+
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var track=document.getElementById('sbz-steps-track');
+    var pin=document.getElementById('sbz-steps-pin');
+    var list=document.getElementById('sbz-steps-list');
+    var hl=document.getElementById('sbz-steps-hl');
+    var items=[].slice.call(root.querySelectorAll('.sbz-steps__item'));
+    var dots=[].slice.call(root.querySelectorAll('.sbz-steps__dot'));
+    var imgs=[].slice.call(root.querySelectorAll('.sbz-steps__img'));
+    var N=items.length,active=0,k=1,stepPx=300,pinTop=0,pinH=0,fallback=false;
+    var pinned=false,idle=null,snapping=false,lastY=window.pageYOffset,dir=1;
+    var mq=window.matchMedia?window.matchMedia('(max-width:900px)'):{matches:false};
+
+    /* ---------- item ativo ---------- */
+    function placeHl(){
+      var it=items[active];
+      if(!it||mq.matches)return;
+      var li=it.parentNode;
+      hl.style.height=li.offsetHeight+'px';
+      hl.style.transform='translateY('+li.offsetTop+'px)';
+    }
+    function setActive(i){
+      if(i<0)i=0; if(i>N-1)i=N-1;
+      active=i;
+      items.forEach(function(el,j){
+        el.classList.toggle('is-active',j===i);
+        if(j===i)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+      });
+      dots.forEach(function(el,j){
+        el.classList.toggle('is-active',j===i);
+        if(j===i)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+      });
+      imgs.forEach(function(el,j){
+        el.classList.toggle('is-active',j===i);
+        el.classList.toggle('is-before',j<i);
+      });
+      placeHl();
+    }
+    root.classList.add('is-ready');
+    setActive(0);
+
+    /* ---------- medidas e modo fixo ---------- */
+    function ancestorsClip(){
+      var p=track.parentElement;
+      while(p&&p!==document.body&&p!==document.documentElement){
+        var cs=getComputedStyle(p);
+        if(/(hidden|auto|scroll)/.test(cs.overflowX+cs.overflowY))return true;
+        p=p.parentElement;
+      }
+      return false;
+    }
+    function layout(){
+      var vw=document.documentElement.clientWidth,vh=window.innerHeight;
+      var stacked=mq.matches;
+      pinned=false;
+      root.classList.remove('is-pin','is-fallback');
+      track.style.height='';
+      pin.style.cssText='';
+      /* escala do painel em telas baixas (desktop) */
+      k=1;
+      if(!stacked){
+        k=Math.min(1,(vh-64)/767);
+        if(k<.55)k=.55;
+        root.style.setProperty('--sbz-k',k.toFixed(3));
+        var guard=0;
+        while(list.scrollHeight>list.clientHeight+Math.round(20*k)&&k>.55&&guard++<12){
+          k=Math.max(.55,k-.04);
+          root.style.setProperty('--sbz-k',k.toFixed(3));
+        }
+      }else{
+        root.style.setProperty('--sbz-k','1');
+      }
+      pinH=pin.offsetHeight;
+      stepPx=Math.round(vh*.42);
+      pinTop=Math.max(12,Math.round((vh-pinH)/2));
+      if(reduce||pinH>vh-16||vh<420){placeHl();return;}   /* sem painel fixo: lista normal, clique troca */
+      fallback=ancestorsClip();
+      root.style.setProperty('--sbz-pin-top',pinTop+'px');
+      track.style.height=(pinH+(N-1)*stepPx)+'px';
+      root.classList.add('is-pin');
+      if(fallback)root.classList.add('is-fallback');
+      pinned=true;
+      placeHl();
+      update();
+    }
+
+    /* ---------- rolagem ---------- */
+    function progress(){
+      var r=track.getBoundingClientRect();
+      return (pinTop-r.top)/stepPx;
+    }
+    function update(){
+      if(!pinned)return;
+      var r=track.getBoundingClientRect();
+      if(fallback){
+        var th=track.offsetHeight;
+        if(r.top>pinTop){pin.style.position='absolute';pin.style.top='0px';pin.style.left='0px';pin.style.right='0px';pin.style.width='';}
+        else if(r.top+th-pinH<pinTop){pin.style.position='absolute';pin.style.top=(th-pinH)+'px';pin.style.left='0px';pin.style.right='0px';pin.style.width='';}
+        else{pin.style.position='fixed';pin.style.top=pinTop+'px';pin.style.left=r.left+'px';pin.style.right='auto';pin.style.width=r.width+'px';}
+      }
+      var p=Math.max(0,Math.min(N-1,progress()));
+      var idx=Math.abs(p-active)>.55?Math.round(p):active;
+      if(idx!==active)setActive(idx);
+    }
+    function settle(){
+      if(!pinned||reduce||snapping)return;
+      var p=progress();
+      if(p<=.03||p>=N-1-.03)return;
+      var t=dir>0?Math.ceil(p-.03):Math.floor(p+.03);
+      t=Math.max(0,Math.min(N-1,t));
+      if(Math.abs(t-p)<.02)return;
+      snapping=true;
+      window.scrollBy({top:(t-p)*stepPx,behavior:'smooth'});
+      setTimeout(function(){snapping=false;},800);
+    }
+    function onScroll(){
+      var y=window.pageYOffset;
+      if(y!==lastY){dir=y>lastY?1:-1;lastY=y;}
+      update();
+      if(!pinned||reduce||snapping)return;
+      clearTimeout(idle);
+      idle=setTimeout(settle,140);
+    }
+    function goTo(i){
+      if(!pinned){setActive(i);return;}
+      var r=track.getBoundingClientRect();
+      snapping=true;
+      window.scrollBy({top:r.top-(pinTop-i*stepPx),behavior:reduce?'auto':'smooth'});
+      setActive(i);
+      setTimeout(function(){snapping=false;},900);
+    }
+    items.concat(dots).forEach(function(el){
+      el.addEventListener('click',function(){goTo(parseInt(el.getAttribute('data-i'),10));});
+    });
+    window.addEventListener('scroll',onScroll,{passive:true});
+    var rt=null;
+    function onResize(){fit();clearTimeout(rt);rt=setTimeout(layout,120);}
+    window.addEventListener('resize',onResize);
+    window.addEventListener('load',function(){fit();layout();});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+    if(window.ResizeObserver&&root.parentElement)new ResizeObserver(fit).observe(root.parentElement);
+    layout();
+    setTimeout(layout,700);
+
+    /* ---------- entrada ao aparecer na tela ---------- */
+    if(reduce||!('IntersectionObserver' in window))return;
+    var rv=[].slice.call(root.querySelectorAll('[data-rv]')).map(function(n){return {el:n,done:false};});
+    root.classList.add('is-reveal');
+    void root.offsetWidth;                 /* aplica o estado escondido antes de liberar as transições */
+    root.classList.add('is-armed');
+    function reveal(list2){
+      list2.forEach(function(it,i){
+        if(it.done)return;
+        it.done=true;
+        if(io)io.unobserve(it.el);
+        var has=it.el.style.getPropertyValue('--d');
+        var d=has?null:i*110;
+        if(d!==null)it.el.style.setProperty('--d',d+'ms');
+        it.el.classList.add('is-in');
+        setTimeout(function(){it.el.classList.add('is-done');},1900+(d||200));
+      });
+    }
+    var io=new IntersectionObserver(function(es){
+      var hit=es.filter(function(e){return e.isIntersecting;}).map(function(e){
+        return rv.filter(function(x){return x.el===e.target;})[0];
+      }).filter(Boolean);
+      hit.sort(function(a,b){return (a.el.compareDocumentPosition(b.el)&4)?-1:1;});
+      reveal(hit);
+    },{threshold:.15});
+    rv.forEach(function(it){io.observe(it.el);});
+    function sweep(){
+      var hit=rv.filter(function(it){
+        if(it.done)return false;
+        var r=it.el.getBoundingClientRect();
+        return r.bottom>0&&r.top<window.innerHeight*.9;
+      });
+      if(hit.length)reveal(hit);
+    }
+    window.addEventListener('scroll',sweep,{passive:true});
+    window.addEventListener('resize',sweep);
+    window.addEventListener('load',sweep);
+    setTimeout(sweep,1200);
+    setTimeout(sweep,3500);
+  })();
+</script>

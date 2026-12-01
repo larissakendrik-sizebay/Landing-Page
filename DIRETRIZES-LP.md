@@ -92,6 +92,18 @@ Painel 44 · cards/itens 32 · badge numérico 18 · pill e botões 100.
 - Teste obrigatório do ajuste: bloco dentro de (a) linha flex centralizada, (b) coluna com margem/padding, (c) container com `max-width` + flex, em desktop e mobile, conferindo `left = 0`, largura = janela e nenhuma barra horizontal.
 - Opt-out: `data-sbz-fit="off"` na `<section>` (usado nas páginas de prévia).
 
+### Seção com painel fixo na tela (troca com a rolagem)
+Padrão do bloco `rd-duvidas-uol.html`:
+- Uma trilha alta (`track`) com um painel `position:sticky` dentro; o progresso de rolagem escolhe o item ativo. A página **não é sequestrada** (rolagem nativa, funciona com mouse, trackpad e toque).
+- Distância de um passo = 42% da altura da janela. **Uma rolada = um item**: ao parar de rolar (140ms) a página assenta (`scrollBy` suave) no próximo item **na direção do movimento**. Depois do último item a página volta a rolar normalmente.
+- O item ativo é um destaque único (`.hl`) que desliza entre os itens; a imagem troca com fade + deslize (as anteriores saem para cima, as próximas esperam embaixo). Clique no item/bolinha leva direto a ele.
+- `overflow-x:clip` na raiz (nunca `hidden`: quebra o sticky). Se algum ancestral do RD tiver `overflow` diferente de `visible`, o script usa o **modo alternativo** (`position:fixed` por JS) automaticamente.
+- Em telas baixas o painel é reduzido por um fator `--sbz-k` (mín. 0,55) até a lista caber; se ainda não couber, sem painel fixo.
+- **Mobile:** imagem em cima, bolinhas 01–05 e só o texto do item ativo embaixo (os outros ficam sobrepostos na mesma célula e a altura é a do maior).
+- **Sem JavaScript / "reduzir movimento":** sem painel fixo; aparece o item 01 e dá para clicar nos outros.
+- Imagens do painel já vêm **com o fundo**: `object-fit:cover` preenchendo o painel; o degradê azul fica só como reserva enquanto carregam.
+- Na página de visualização, o mobile é simulado com `@container` + `matchMedia` substituído (só no Artifact).
+
 ### Hovers
 - Cards: sobem 6px com sombra (`0 18px 40px rgba(4,42,68,.18)`).
 - Botões: leve subida, brilho que cruza o botão e seta que anda; efeito de pulso suave em repouso.
