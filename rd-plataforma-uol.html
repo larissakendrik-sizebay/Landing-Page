@@ -1,0 +1,304 @@
+<!-- ===== Plataforma (Sizebay) – seção inteira, colar em um bloco HTML do RD Station ===== -->
+<!-- Pill + título + segmentos + 3 cards com foto. Fotos hospedadas no RD (CDN). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  .sbz-plat{
+    --sbz-navy:#07385a;      /* Azul 900 */
+    --sbz-blue:#2f82bc;      /* Azul 600 */
+    --sbz-blue-500:#4299d7;  /* Azul 500 */
+    --sbz-ice:#d2ecff;       /* Azul 100 */
+    --sbz-rose:#ecc4d7;      /* Rosa 200 */
+    --sbz-bg:#f0f4f7;        /* Branco 100 */
+    display:block;
+    width:100%;
+    min-width:min(100vw,640px);   /* nunca vira uma faixa fina quando o RD encolhe a caixa ao conteúdo */
+    flex:1 1 100%;
+    box-sizing:border-box;
+    padding:110px 40px;
+    background:var(--sbz-bg);
+    color:var(--sbz-navy);
+    font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    overflow:hidden;
+  }
+  .sbz-plat *{box-sizing:border-box}
+  .sbz-plat__in{
+    width:100%;
+    max-width:1370px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:36px;
+  }
+
+  /* ---------- pill + título ---------- */
+  .sbz-plat__pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin:0;
+    padding:8px 18px;
+    background:#fff;
+    border:1.5px solid var(--sbz-ice);
+    border-radius:999px;
+    font-size:15px;
+    font-weight:500;
+    line-height:1.3;
+    color:var(--sbz-blue);
+    transition:border-color .3s ease,box-shadow .3s ease,opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);
+  }
+  .sbz-plat__pill:hover{border-color:var(--sbz-rose);box-shadow:0 6px 18px rgba(4,42,68,.12)}
+  .sbz-plat__dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--sbz-rose)}
+  .sbz-plat__pill:hover .sbz-plat__dot{animation:sbz-plat-ping 1s ease-out infinite}
+  @keyframes sbz-plat-ping{0%{box-shadow:0 0 0 0 rgba(236,196,215,.9)}100%{box-shadow:0 0 0 9px rgba(236,196,215,0)}}
+  .sbz-plat__title{
+    margin:0;
+    max-width:1000px;
+    text-align:center;
+    font-size:46px;
+    font-weight:500;
+    line-height:1.2;
+    letter-spacing:0;
+    color:var(--sbz-navy);
+    text-wrap:balance;
+  }
+
+  /* ---------- segmentos ---------- */
+  .sbz-plat__chips{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .sbz-plat__chip{
+    margin:0;
+    padding:8px 20px;
+    height:40px;
+    display:flex;
+    align-items:center;
+    background:rgba(255,255,255,.9);
+    border-radius:20px;
+    font-size:16px;
+    font-weight:500;
+    line-height:1.25;
+    color:var(--sbz-navy);
+    transition:background-color .25s ease,transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,opacity .6s ease;
+  }
+  .sbz-plat__chip:hover{background:var(--sbz-ice);transform:translateY(-2px);box-shadow:0 6px 16px rgba(4,42,68,.1)}
+
+  /* ---------- cards ---------- */
+  .sbz-plat__cards{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px;
+    align-items:start;
+    margin-top:20px;
+  }
+  .sbz-plat__card{
+    position:relative;
+    overflow:hidden;
+    border-radius:32px;
+    background:var(--sbz-ice);
+    aspect-ratio:443/560;
+    isolation:isolate;
+    transition:transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,opacity .7s ease;
+  }
+  .sbz-plat__card--side{margin-top:50px}
+  .sbz-plat__card--center{aspect-ratio:443/660}
+  .sbz-plat__card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(4,42,68,.18)}
+  .sbz-plat__photo{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    max-width:none;
+    object-fit:cover;
+    display:block;
+    transition:transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  .sbz-plat__card:hover .sbz-plat__photo{transform:scale(1.04)}
+  .sbz-plat__glass{
+    position:absolute;
+    left:27px;right:26px;bottom:28px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:26px;
+    background:rgba(255,255,255,.82);
+    -webkit-backdrop-filter:blur(18px) saturate(1.2);
+            backdrop-filter:blur(18px) saturate(1.2);
+    border-radius:20px;
+    transition:opacity .7s ease .35s,transform .8s cubic-bezier(.2,.7,.2,1) .35s;
+  }
+  .sbz-plat__icon{
+    flex:0 0 46px;
+    width:46px;height:46px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:6px;
+    background:var(--sbz-blue-500);
+    color:#fff;
+    transition:transform .35s ease;
+  }
+  .sbz-plat__icon svg{display:block;width:28px;height:28px}
+  .sbz-plat__card:hover .sbz-plat__icon{transform:rotate(-8deg) scale(1.08)}
+  .sbz-plat__text{
+    margin:0;
+    flex:1 1 auto;
+    min-width:0;
+    font-size:18px;
+    font-weight:400;
+    line-height:1.5;
+    color:var(--sbz-navy);
+  }
+
+  /* ---------- entrada ao aparecer na tela (só ativa se o JavaScript rodar) ---------- */
+  .sbz-plat [data-rv]{transition-delay:var(--d,0s)}
+  .sbz-plat.is-ready [data-rv]:not(.is-in){opacity:0;transform:translateY(28px)}
+  .sbz-plat.is-ready .sbz-plat__chip[data-rv]:not(.is-in){transform:translateY(14px) scale(.94)}
+  .sbz-plat.is-ready .sbz-plat__card:not(.is-in) .sbz-plat__photo{transform:scale(1.12)}
+  .sbz-plat.is-ready .sbz-plat__card:not(.is-in) .sbz-plat__glass{opacity:0;transform:translateY(22px)}
+  .sbz-plat [data-rv].is-done{transition-delay:0s;transition-duration:.3s}
+  .sbz-plat .sbz-plat__card.is-done .sbz-plat__glass{transition-delay:0s}
+
+  /* ---------- mobile ---------- */
+  @media (max-width:768px){
+    .sbz-plat{padding:64px 28px}
+    .sbz-plat__in{gap:24px}
+    .sbz-plat__pill{font-size:14px;padding:7px 16px}
+    .sbz-plat__title{font-size:32px}
+    .sbz-plat__title br{display:none}
+    .sbz-plat__chips{gap:8px}
+    .sbz-plat__chip{height:36px;padding:6px 16px;font-size:14px;border-radius:18px}
+    .sbz-plat__cards{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:8px}
+    .sbz-plat__card,.sbz-plat__card--center{aspect-ratio:4/5;border-radius:28px}
+    .sbz-plat__card--side{margin-top:0}
+    .sbz-plat__glass{left:16px;right:16px;bottom:16px;padding:18px;gap:14px;border-radius:18px}
+    .sbz-plat__icon{flex-basis:40px;width:40px;height:40px}
+    .sbz-plat__icon svg{width:24px;height:24px}
+    .sbz-plat__text{font-size:16px;line-height:1.45}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .sbz-plat *{transition:none !important;animation:none !important}
+    .sbz-plat.is-ready [data-rv]:not(.is-in),
+    .sbz-plat.is-ready .sbz-plat__card:not(.is-in) .sbz-plat__glass{opacity:1;transform:none}
+    .sbz-plat.is-ready .sbz-plat__card:not(.is-in) .sbz-plat__photo{transform:none}
+  }
+</style>
+
+<section class="sbz-plat sbz-nofx" id="sbz-plat" aria-labelledby="sbz-plat-title">
+  <div class="sbz-plat__in">
+    <p class="sbz-plat__pill" data-rv><span class="sbz-plat__dot" aria-hidden="true"></span>Integre na sua loja UOL</p>
+    <h2 class="sbz-plat__title" id="sbz-plat-title" data-rv style="--d:.1s">Uma plataforma completa<br> para decisão de compra em moda</h2>
+    <ul class="sbz-plat__chips" aria-label="Segmentos atendidos">
+      <li class="sbz-plat__chip" data-rv>Vestuário</li>
+      <li class="sbz-plat__chip" data-rv>Calçados</li>
+      <li class="sbz-plat__chip" data-rv>Moda Masculina</li>
+      <li class="sbz-plat__chip" data-rv>Moda Feminina</li>
+      <li class="sbz-plat__chip" data-rv>Moda Íntima</li>
+      <li class="sbz-plat__chip" data-rv>Moda infantil</li>
+      <li class="sbz-plat__chip" data-rv>Óculos</li>
+    </ul>
+    <div class="sbz-plat__cards">
+      <article class="sbz-plat__card sbz-plat__card--side" data-rv>
+        <img class="sbz-plat__photo" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$z8x7enjsc5" alt="Modelo com casaco cinza em um provador" loading="lazy" decoding="async">
+        <div class="sbz-plat__glass">
+          <span class="sbz-plat__icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M10.0516 12.0022C11.8232 12.3482 13.6172 11.5613 13.6172 10.7188C13.6172 10.0734 12.4712 9.35156 10.9375 9.35156C9.50239 9.35156 8.25781 10.0253 8.25781 10.7188C8.25781 11.2512 9.02902 11.803 10.0516 12.0022Z" fill="currentColor"/><path d="M18.7324 16.0234H21.8201V14.0442C20.9403 14.8763 19.8314 15.5267 18.7324 16.0234Z" fill="currentColor"/><path d="M2.48101 13.6826C4.00061 14.6153 6.04592 15.3728 8.09238 15.761C14.347 16.9494 21.8203 13.8126 21.8203 10.7188C21.8203 8.78555 20.6338 6.99863 18.4793 5.68712C16.452 4.45309 13.7735 3.77344 10.9375 3.77344C5.09824 3.77344 0 6.71027 0 10.7188C0 11.6698 0.916398 12.7224 2.48101 13.6826ZM6.65328 10.321C6.92809 8.80923 8.72998 7.71094 10.9375 7.71094C13.3601 7.71094 15.2578 9.03213 15.2578 10.7188C15.2578 12.4054 13.3601 13.7266 10.9375 13.7266C10.529 13.7266 10.1253 13.6882 9.7376 13.6125C7.87134 13.249 6.61719 12.086 6.61719 10.7188C6.61719 10.5854 6.62938 10.4515 6.65328 10.321Z" fill="currentColor"/><path d="M10.9375 17.6641C9.86338 17.6641 8.80321 17.5662 7.78641 17.3729C5.21117 16.8844 1.93145 15.6975 0 13.9131V19.0313C0 20.5947 1.11666 22.0346 3.04516 23.0859C4.13355 23.679 5.33728 24.0505 6.62298 24.1902C6.68495 24.197 6.6342 24.1948 7.92974 24.1968V21.242C7.92974 20.8003 8.26919 20.4202 8.71041 20.3994C9.18143 20.3772 9.57031 20.7526 9.57031 21.2188V24.1993L12.3047 24.2036V21.242C12.3047 20.8003 12.6441 20.4202 13.0854 20.3994C13.5564 20.3772 13.9453 20.7526 13.9453 21.2188V24.2061L16.6797 24.2104V21.242C16.6797 20.8003 17.0191 20.4202 17.4604 20.3994C17.9314 20.3772 18.3203 20.7526 18.3203 21.2188V24.2129L21.0547 24.2172V21.242C21.0547 20.8003 21.3941 20.4202 21.8354 20.3994C22.3064 20.3772 22.6953 20.7526 22.6953 21.2188V24.2197L27.1784 24.2266C27.6076 24.2266 28 23.8905 28 23.3923V18.4844C28 18.0314 27.6327 17.6641 27.1797 17.6641H10.9375Z" fill="currentColor"/></svg></span>
+          <p class="sbz-plat__text">Prova Virtual integrada com Recomendação de tamanho</p>
+        </div>
+      </article>
+      <article class="sbz-plat__card sbz-plat__card--center" data-rv>
+        <img class="sbz-plat__photo" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$73i1ek9x3d4" alt="Modelo com jaqueta de couro e saia xadrez" loading="lazy" decoding="async">
+        <div class="sbz-plat__glass">
+          <span class="sbz-plat__icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M3.52341 13.0171C3.22006 12.7138 3.22006 12.2238 3.52341 11.9204L9.39562 6.04821C10.0879 5.35598 11.1534 5.16932 12.0401 5.5893L16.6756 7.76712C16.9634 7.90711 17.3212 7.84488 17.5545 7.61156L23.3723 1.79379C23.6756 1.49045 24.1734 1.49045 24.4767 1.79379C24.7801 2.09709 24.7801 2.58709 24.4767 2.89044L18.6512 8.71599C17.959 9.40822 16.8934 9.59488 16.0067 9.1749L11.3789 6.99713C11.0834 6.85709 10.7256 6.91932 10.4923 7.14486L4.62784 13.0171C4.47227 13.1726 4.27783 13.2427 4.07565 13.2427C3.87342 13.2427 3.67897 13.1726 3.52341 13.0171Z" fill="currentColor"/><path d="M13.028 15.2337V24.8781C13.028 25.7414 12.328 26.4337 11.4724 26.4337H9.91688C9.06135 26.4337 8.36133 25.7414 8.36133 24.8781V15.2337C8.36133 14.3781 9.06135 13.6781 9.91688 13.6781H11.4724C12.328 13.6781 13.028 14.3781 13.028 15.2337Z" fill="currentColor"/><path d="M26.2497 9.7737V24.8782C26.2497 25.7415 25.5497 26.4337 24.6941 26.4337H23.1386C22.283 26.4337 21.583 25.7415 21.583 24.8782V9.7737C21.583 8.91816 22.283 8.21814 23.1386 8.21814H24.6941C25.5497 8.21814 26.2497 8.91816 26.2497 9.7737Z" fill="currentColor"/><path d="M6.41667 22.187V24.8782C6.41667 25.7415 5.71669 26.4337 4.86111 26.4337H3.30556C2.45002 26.4337 1.75 25.7415 1.75 24.8782V22.187C1.75 21.3315 2.45002 20.6315 3.30556 20.6315H4.86111C5.71669 20.6315 6.41667 21.3315 6.41667 22.187Z" fill="currentColor"/><path d="M19.6393 17.9404V24.8783C19.6393 25.7416 18.9394 26.4338 18.0838 26.4338H16.5282C15.6727 26.4338 14.9727 25.7416 14.9727 24.8783V17.9404C14.9727 17.0849 15.6727 16.3849 16.5282 16.3849H18.0838C18.9394 16.3849 19.6393 17.0849 19.6393 17.9404Z" fill="currentColor"/></svg></span>
+          <p class="sbz-plat__text">Dashboards em tempo real, integrados ao Google Analytics.</p>
+        </div>
+      </article>
+      <article class="sbz-plat__card sbz-plat__card--side" data-rv>
+        <img class="sbz-plat__photo" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$albu7wqip97" alt="Modelo sentada com jaqueta preta e colares" loading="lazy" decoding="async">
+        <div class="sbz-plat__glass">
+          <span class="sbz-plat__icon"><svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M4.923 11.3214V26.3076H23.0834V11.3214L24.2903 12.1275L27.9999 6.75094L20.7765 1.6925H16.4647V2.513C16.4647 3.87033 15.3605 4.9745 14.0032 4.9745C12.6459 4.9745 11.5417 3.87033 11.5417 2.513V1.6925H7.22986L0 6.75094L3.76434 12.1275L4.923 11.3214Z" fill="currentColor"/></svg></span>
+          <p class="sbz-plat__text">Vitrine Virtual com descoberta e Recomendação de Produtos</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* 1) Tela inteira: a seção ocupa a largura da janela de ponta a ponta, mesmo dentro de colunas do RD
+        (para desligar, coloque data-sbz-fit="off" na <section>).
+     2) Entrada só quando cada parte aparece na tela (não no carregamento da página): pill e título sobem,
+        os segmentos entram um a um e os cards sobem com a foto assentando e o texto aparecendo por último.
+        Sem JavaScript (ou com "reduzir movimento") tudo aparece estático. */
+  (function(){
+    var el=document.getElementById('sbz-plat');
+    if(!el)return;
+
+    function fit(){
+      if(el.getAttribute('data-sbz-fit')==='off')return;
+      el.style.width='100%';
+      el.style.marginLeft='0px';
+      el.style.marginRight='0px';
+      var r=el.getBoundingClientRect();
+      var vw=document.documentElement.clientWidth;
+      var L=r.left, R=vw-r.right;
+      if(r.width<=0||(Math.abs(L)<0.5&&Math.abs(R)<0.5))return;
+      el.style.width=(r.width+L+R)+'px';
+      el.style.marginLeft=(-L)+'px';
+      el.style.marginRight=(-R)+'px';
+    }
+    fit();
+    window.addEventListener('resize',fit);
+    window.addEventListener('load',fit);
+    setTimeout(fit,600);
+    if(window.ResizeObserver&&el.parentElement)new ResizeObserver(fit).observe(el.parentElement);
+
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce||!('IntersectionObserver' in window))return;
+    var items=[].slice.call(el.querySelectorAll('[data-rv]')).map(function(n){return {el:n,done:false};});
+    el.classList.add('is-ready');
+
+    function reveal(list){
+      list.forEach(function(it,i){
+        if(it.done)return;
+        it.done=true;
+        if(io)io.unobserve(it.el);
+        var d=it.el.hasAttribute('style')&&it.el.style.getPropertyValue('--d')?null:i*110;
+        if(d!==null)it.el.style.setProperty('--d',d+'ms');
+        it.el.classList.add('is-in');
+        setTimeout(function(){it.el.classList.add('is-done');},1900+(d||200));
+      });
+    }
+    var io=new IntersectionObserver(function(es){
+      var hit=es.filter(function(e){return e.isIntersecting;}).map(function(e){
+        return items.filter(function(x){return x.el===e.target;})[0];
+      }).filter(Boolean);
+      hit.sort(function(a,b){return (a.el.compareDocumentPosition(b.el)&4)?-1:1;});
+      reveal(hit);
+    },{threshold:.2});
+    items.forEach(function(it){io.observe(it.el);});
+
+    /* Garantia: se o navegador não avisar que o elemento apareceu, revelamos pela posição na tela */
+    function sweep(){
+      var hit=items.filter(function(it){
+        if(it.done)return false;
+        var r=it.el.getBoundingClientRect();
+        return r.bottom>0&&r.top<window.innerHeight*.9;
+      });
+      if(hit.length)reveal(hit);
+    }
+    window.addEventListener('scroll',sweep,{passive:true});
+    window.addEventListener('resize',sweep);
+    window.addEventListener('load',sweep);
+    setTimeout(sweep,1200);
+    setTimeout(sweep,3500);
+  })();
+</script>
