@@ -92,13 +92,16 @@
   /* ---------- imagem ---------- */
   .sbz-steps__stage{
     position:relative;overflow:hidden;border-radius:32px;min-height:0;
-    background:linear-gradient(to top left,#4299d7 0%,#a8d8fa 23%,#e6f4ff 100%);   /* reserva enquanto as imagens carregam: Azul 500 > 200 > 50 */
+    background:linear-gradient(to top left,#4299d7 0%,#a8d8fa 23%,#e6f4ff 100%);   /* fundo fixo do painel: Azul 500 > Azul 200 > Azul 50 */
   }
   .sbz-steps__img{
-    position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;
+    position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;
+    object-fit:contain;                              /* PNG transparente: o mockup se ajusta ao painel em qualquer tela */
+    padding:var(--sbz-img-pad,clamp(14px,4.5%,40px));
     opacity:0;transform:translateY(28px) scale(.97);pointer-events:none;
     transition:opacity .6s ease,transform .8s var(--sbz-ease);
   }
+  .sbz-steps__img[data-fit="cover"]{object-fit:cover;padding:0}   /* foto que já ocupa o painel todo */
   .sbz-steps__img.is-before{transform:translateY(-28px) scale(.97)}
   .sbz-steps__img.is-active{opacity:1;transform:none}
   .sbz-steps__dots{display:none}
@@ -202,7 +205,7 @@
         <img class="sbz-steps__img" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$orrycnruba8" alt="Try-on: a peça aplicada sobre a foto do cliente" loading="lazy" decoding="async">
         <img class="sbz-steps__img" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$o2c6cu4n5jr" alt="Fashion Looks: o look completo montado peça por peça" loading="lazy" decoding="async">
         <img class="sbz-steps__img" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$xkg1f75r41q" alt="Fashion Hint: recomendações de peças similares e complementares" loading="lazy" decoding="async">
-        <img class="sbz-steps__img" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$br6bytwxixk" alt="Carrinho de compras com sacolas rosa e roxa" loading="lazy" decoding="async">
+        <img class="sbz-steps__img" data-fit="cover" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$br6bytwxixk" alt="Carrinho de compras com sacolas rosa e roxa" loading="lazy" decoding="async">
         </div>
 
         <ol class="sbz-steps__dots" aria-label="Passos">
