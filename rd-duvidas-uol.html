@@ -163,7 +163,7 @@
     }
     .sbz-steps__stage,.sbz-steps__dots,.sbz-steps__hl{display:none !important}      /* sem painel fixo no mobile: cada card traz a própria imagem */
     .sbz-steps__list{display:flex;flex-direction:column;gap:16px;justify-content:flex-start}
-    .sbz-steps__li{background:var(--sbz-panel);border-radius:28px;overflow:hidden;width:100%;max-width:560px;margin:0 auto}   /* em telas médias os cards não esticam demais */
+    .sbz-steps__li{background:var(--sbz-panel);border-radius:28px;overflow:hidden;width:100%;max-width:560px;margin:0 auto;transition:opacity .7s ease var(--d,0s),transform .8s var(--sbz-ease) var(--d,0s)}   /* em telas médias os cards não esticam demais */
     .sbz-steps__item,.sbz-steps__item.is-active,.sbz-steps.is-ready .sbz-steps__item.is-active{
       display:grid;grid-template-columns:minmax(0,1fr);row-gap:16px;align-items:start;
       padding:16px 16px 20px;border-radius:0;background:transparent;
