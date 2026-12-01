@@ -259,6 +259,20 @@
   #rd-form-mnhr520e button[type=submit]:focus-visible,
   #rd-form-mnhr520e [id^="rd-button-"] a:focus-visible,
   #rd-form-mnhr520e [id^="rd-button-"] button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+  /* HOVER reforçado (igual aos outros botões): vale se o RD aplicar o hover no botão OU na caixa em volta dele.
+     Usa "translate" (propriedade própria) para não ser anulado por nenhum "transform" do RD. */
+  html body #rd-form-mnhr520e :is(button[type=submit],input[type=submit],[id^="rd-button-"] a,[id^="rd-button-"] button,a[id^="rd-button-"],button[id^="rd-button-"]){
+    transition:translate .25s var(--f-ease,cubic-bezier(.2,.7,.2,1)),filter .25s ease,box-shadow .25s ease,transform .25s ease !important;
+  }
+  html body #rd-form-mnhr520e :is(button[type=submit],input[type=submit],[id^="rd-button-"] a,[id^="rd-button-"] button,a[id^="rd-button-"],button[id^="rd-button-"]):hover,
+  html body #rd-form-mnhr520e [id^="rd-button-"]:hover :is(a,button){
+    translate:0 -3px !important;
+    filter:brightness(1.05) !important;
+    box-shadow:0 12px 28px rgba(2,22,36,.35) !important;
+  }
+  html body #rd-form-mnhr520e :is(button[type=submit],[id^="rd-button-"] a,[id^="rd-button-"] button,a[id^="rd-button-"],button[id^="rd-button-"]):hover::after,
+  html body #rd-form-mnhr520e [id^="rd-button-"]:hover :is(a,button)::after{transform:translateX(5px) !important}
+  html body #rd-form-mnhr520e :is(button[type=submit],[id^="rd-button-"] a,[id^="rd-button-"] button,a[id^="rd-button-"],button[id^="rd-button-"]):active{translate:0 0 !important;scale:.97}
   #rd-form-mnhr520e button[disabled],
   #rd-form-mnhr520e button[aria-busy="true"]{opacity:.65;cursor:progress;transform:none !important}
 
