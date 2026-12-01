@@ -1,0 +1,278 @@
+<!-- ===== Benefícios (Sizebay) – seção inteira, colar em um bloco HTML do RD Station ===== -->
+<!-- Título + 4 cards com números que contam ao aparecer + botão. Fundo Azul 900, de ponta a ponta da tela. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  .sbz-ben{
+    --sbz-navy:#07385a;      /* Azul 900 – fundo */
+    --sbz-blue:#2f82bc;      /* Azul 600 – números */
+    --sbz-card:#f0f4f7;      /* Branco 100 – cards */
+    --sbz-btn:#dfaac3;       /* Rosa 300 – botão */
+    --sbz-btn-text:#ffffff;  /* texto do botão (para mais contraste use #07385a) */
+    --sbz-ease:cubic-bezier(.2,.7,.2,1);
+    display:block;
+    width:100%;
+    min-width:min(100vw,640px);   /* nunca vira uma faixa fina quando o RD encolhe a caixa ao conteúdo */
+    flex:1 1 100%;
+    box-sizing:border-box;
+    padding:130px 40px;
+    background:var(--sbz-navy);
+    color:#fff;
+    font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    overflow:hidden;
+  }
+  .sbz-ben *{box-sizing:border-box}
+  .sbz-ben__in{
+    width:100%;
+    max-width:1344px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:36px;
+  }
+  .sbz-ben__title{
+    margin:0;
+    text-align:center;
+    font-size:46px;
+    font-weight:500;
+    line-height:1.2;
+    letter-spacing:0;
+    color:#fff;
+    text-wrap:balance;
+  }
+
+  /* ---------- cards ---------- */
+  .sbz-ben__grid{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:24px;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .sbz-ben__card{
+    min-height:260px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:16px;
+    padding:44px 24px 40px;
+    background:var(--sbz-card);
+    border-radius:32px;
+    text-align:center;
+    transition:opacity .7s ease var(--d,0s),transform .8s var(--sbz-ease) var(--d,0s),box-shadow .35s ease;
+  }
+  .sbz-ben__card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(2,22,36,.38)}
+  .sbz-ben__num{
+    display:block;
+    margin:0;
+    font-size:clamp(48px,6.4vw,92px);
+    font-weight:600;
+    line-height:1.1;
+    color:var(--sbz-blue);
+    font-variant-numeric:tabular-nums;
+    text-align:center;
+    white-space:nowrap;
+  }
+  .sbz-ben__label{
+    margin:0;
+    max-width:262px;
+    font-size:clamp(16px,1.53vw,22px);
+    font-weight:600;
+    line-height:1.45;
+    text-transform:uppercase;
+    color:var(--sbz-navy);
+  }
+
+  /* ---------- botão ---------- */
+  .sbz-ben__btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin-top:4px;
+    padding:12px 65px;
+    min-height:66px;
+    background:var(--sbz-btn);
+    border-radius:999px;
+    color:var(--sbz-btn-text);
+    font-size:18px;
+    font-weight:700;
+    letter-spacing:.1em;
+    line-height:1.3;
+    text-transform:uppercase;
+    text-decoration:none;
+    white-space:nowrap;
+    cursor:pointer;
+    transition:opacity .7s ease var(--d,0s),transform .8s var(--sbz-ease) var(--d,0s),box-shadow .3s ease,filter .3s ease;
+  }
+  .sbz-ben__btn:hover{transform:translateY(-3px);filter:brightness(1.05);box-shadow:0 12px 28px rgba(2,22,36,.35)}
+  .sbz-ben__btn:active{transform:translateY(0) scale(.97)}
+  .sbz-ben__btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+  .sbz-ben__arrow{flex:0 0 22px;width:22px;height:22px;display:block;transition:transform .3s ease}
+  .sbz-ben__btn:hover .sbz-ben__arrow{transform:translateX(5px)}
+
+  /* ---------- entrada ao aparecer na tela (só ativa se o JavaScript rodar) ---------- */
+  .sbz-ben [data-rv]{transition-delay:var(--d,0s)}
+  .sbz-ben.is-reveal [data-rv]:not(.is-in){opacity:0;transform:translateY(28px)}
+  .sbz-ben [data-rv].is-done{transition-delay:0s}
+  .sbz-ben.is-reveal:not(.is-armed),
+  .sbz-ben.is-reveal:not(.is-armed) *,
+  .sbz-ben.is-reveal:not(.is-armed) *::before{transition:none !important}
+  .sbz-ben__title[data-rv]{transition:opacity .7s ease var(--d,0s),transform .8s var(--sbz-ease) var(--d,0s)}
+
+  /* ---------- tablet e mobile ---------- */
+  @media (max-width:900px){
+    .sbz-ben{padding:72px 28px}
+    .sbz-ben__in{gap:28px}
+    .sbz-ben__title{font-size:32px}
+    .sbz-ben__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .sbz-ben__card{min-height:0;gap:10px;padding:30px 12px 28px;border-radius:24px}
+    .sbz-ben__num{font-size:clamp(44px,13vw,64px)}
+    .sbz-ben__label{font-size:14px;line-height:1.4}
+    .sbz-ben__btn{width:100%;max-width:420px;padding:14px 28px;min-height:58px;font-size:16px;letter-spacing:.08em}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .sbz-ben *{transition:none !important;animation:none !important}
+    .sbz-ben.is-reveal [data-rv]:not(.is-in){opacity:1;transform:none}
+  }
+</style>
+
+<section class="sbz-ben sbz-nofx" id="sbz-ben" aria-labelledby="sbz-ben-title">
+  <div class="sbz-ben__in">
+    <h2 class="sbz-ben__title" id="sbz-ben-title" data-rv>O impacto direto no seu e-commerce</h2>
+
+    <ul class="sbz-ben__grid">
+      <li class="sbz-ben__card" data-rv><p class="sbz-ben__num" data-count>5X</p><p class="sbz-ben__label">mais conversão</p></li>
+      <li class="sbz-ben__card" data-rv><p class="sbz-ben__num" data-count>50%</p><p class="sbz-ben__label">menos trocas e devoluções</p></li>
+      <li class="sbz-ben__card" data-rv><p class="sbz-ben__num" data-count>+12%</p><p class="sbz-ben__label">aumento do ticket médio</p></li>
+      <li class="sbz-ben__card" data-rv><p class="sbz-ben__num" data-count>+40%</p><p class="sbz-ben__label">chance de recompra</p></li>
+    </ul>
+
+    <a class="sbz-ben__btn" href="#sbz-form" id="sbz-ben-btn" data-rv>
+      Quero testar grátis
+      <svg class="sbz-ben__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<script>
+  /* 1) Tela inteira: a seção ocupa a largura da janela de ponta a ponta, mesmo dentro de colunas do RD
+        (para desligar, coloque data-sbz-fit="off" na <section>).
+     2) Entrada só quando cada parte aparece na tela: título, cards (um após o outro, com os números
+        contando de 0 até o valor) e botão.
+     3) Botão: leva ao formulário. Dê o ID "sbz-form" à seção/linha do formulário no RD; se não existir,
+        o botão volta ao topo da página (onde fica o formulário da hero). */
+  (function(){
+    var el=document.getElementById('sbz-ben');
+    if(!el)return;
+
+    function fit(){
+      if(el.getAttribute('data-sbz-fit')==='off')return;
+      el.style.width='100%';
+      el.style.marginLeft='0px';
+      el.style.marginRight='0px';
+      var r=el.getBoundingClientRect();
+      var vw=document.documentElement.clientWidth;
+      var L=r.left,R=vw-r.right;
+      if(r.width<=0||(Math.abs(L)<0.5&&Math.abs(R)<0.5))return;
+      el.style.width=(r.width+L+R)+'px';
+      el.style.marginLeft=(-L)+'px';
+      el.style.marginRight=(-R)+'px';
+    }
+    fit();
+    window.addEventListener('resize',fit);
+    window.addEventListener('load',fit);
+    setTimeout(fit,600);
+    if(window.ResizeObserver&&el.parentElement)new ResizeObserver(fit).observe(el.parentElement);
+
+    /* botão -> formulário */
+    var btn=document.getElementById('sbz-ben-btn');
+    if(btn)btn.addEventListener('click',function(e){
+      var t=document.getElementById('sbz-form');
+      e.preventDefault();
+      var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var beh=reduceMotion?'auto':'smooth';
+      if(t)t.scrollIntoView({behavior:beh,block:'center'});
+      else window.scrollTo({top:0,behavior:beh});
+    });
+
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce||!('IntersectionObserver' in window))return;
+
+    /* números: guardam o valor final; a largura final é travada na hora de contar para não "pular" */
+    var nums=[].slice.call(el.querySelectorAll('[data-count]'));
+    nums.forEach(function(n){
+      var full=n.textContent.trim();
+      var m=full.match(/^([^\d]*)(\d+)(.*)$/);
+      if(!m)return;
+      n.setAttribute('data-full',full);
+      n._p=m[1];n._n=parseInt(m[2],10);n._s=m[3];
+    });
+    function count(n){
+      if(n._n===undefined)return;
+      var t0=null,dur=1300,end=n._n;
+      n.style.minWidth='';
+      n.textContent=n.getAttribute('data-full');
+      n.style.minWidth=Math.ceil(n.getBoundingClientRect().width)+'px';
+      n.textContent=n._p+'0'+n._s;
+      function step(t){
+        if(!t0)t0=t;
+        var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);
+        n.textContent=n._p+Math.round(end*e)+n._s;
+        if(p<1)requestAnimationFrame(step);else n.textContent=n.getAttribute('data-full');
+      }
+      requestAnimationFrame(step);
+    }
+    /* mostra "0" antes de aparecer (o valor final continua no HTML para quem não roda o script) */
+    nums.forEach(function(n){if(n._n!==undefined)n.textContent=n._p+'0'+n._s;});
+
+    var items=[].slice.call(el.querySelectorAll('[data-rv]')).map(function(n){return {el:n,done:false};});
+    el.classList.add('is-reveal');
+    void el.offsetWidth;                 /* aplica o estado escondido antes de liberar as transições */
+    el.classList.add('is-armed');
+
+    function reveal(list){
+      list.forEach(function(it,i){
+        if(it.done)return;
+        it.done=true;
+        if(io)io.unobserve(it.el);
+        var d=i*110;
+        it.el.style.setProperty('--d',d+'ms');
+        it.el.classList.add('is-in');
+        var n=it.el.querySelector('[data-count]');
+        if(n)setTimeout(function(){count(n);},d+250);
+        setTimeout(function(){it.el.classList.add('is-done');},1900+d);
+      });
+    }
+    var io=new IntersectionObserver(function(es){
+      var hit=es.filter(function(e){return e.isIntersecting;}).map(function(e){
+        return items.filter(function(x){return x.el===e.target;})[0];
+      }).filter(Boolean);
+      hit.sort(function(a,b){return (a.el.compareDocumentPosition(b.el)&4)?-1:1;});
+      reveal(hit);
+    },{threshold:.2});
+    items.forEach(function(it){io.observe(it.el);});
+
+    /* Garantia: se o navegador não avisar que o elemento apareceu, revelamos pela posição na tela */
+    function sweep(){
+      var hit=items.filter(function(it){
+        if(it.done)return false;
+        var r=it.el.getBoundingClientRect();
+        return r.bottom>0&&r.top<window.innerHeight*.9;
+      });
+      if(hit.length)reveal(hit);
+    }
+    window.addEventListener('scroll',sweep,{passive:true});
+    window.addEventListener('resize',sweep);
+    window.addEventListener('load',sweep);
+    setTimeout(sweep,1200);
+    setTimeout(sweep,3500);
+  })();
+</script>
