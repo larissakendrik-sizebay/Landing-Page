@@ -176,9 +176,9 @@
       background:linear-gradient(to top left,#4299d7 0%,#a8d8fa 23%,#e6f4ff 100%);
     }
     .sbz-steps__mimg{
-      position:absolute;left:0;top:0;width:100%;height:calc(100% + 3%);max-width:none;display:block;object-fit:contain;   /* +3%: a borda inferior do PNG fica para fora do quadro e é cortada */
-      object-position:50% 100%;                       /* a base do mockup encosta na base do quadro: sem "linha solta" de recorte */
-      padding:var(--sbz-img-pad,clamp(14px,4.5%,40px)) var(--sbz-img-pad,clamp(14px,4.5%,40px)) 0;
+      position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;object-fit:contain;
+      object-position:50% 50%;                        /* imagem centralizada no quadro */
+      padding:var(--sbz-img-pad,clamp(14px,4.5%,40px));
     }
     .sbz-steps__mimg[data-fit=cover]{object-fit:cover;padding:0 !important;height:100%}
     .sbz-steps__num,.sbz-steps__item.is-active .sbz-steps__num{
