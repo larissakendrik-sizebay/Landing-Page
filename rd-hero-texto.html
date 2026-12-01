@@ -109,6 +109,11 @@
   /* depois da entrada, os hovers respondem na hora (sem o atraso da entrada) */
   .sbz-hero-txt.is-done .sbz-rv{transition-delay:0s;transition-duration:.3s}
 
+  /* ao armar a entrada, os elementos são escondidos sem transição (evita um "pisca" de sumir e voltar) */
+  .sbz-hero-txt.is-ready:not(.is-armed),
+  .sbz-hero-txt.is-ready:not(.is-armed) *,
+  .sbz-hero-txt.is-ready:not(.is-armed) *::before{transition:none !important}
+
   /* ---------- mobile ---------- */
   @media (max-width:768px){
     .sbz-hero-txt{--sbz-pt:40px;--sbz-pb:32px;--sbz-px:28px}   /* margem em cima, embaixo e dos lados no mobile */
@@ -195,6 +200,8 @@
       setTimeout(function(){root.classList.add('is-done');},1900);
     }
     root.classList.add('is-ready');
+    void root.offsetWidth;                 /* aplica o estado escondido antes de liberar as transições */
+    root.classList.add('is-armed');
     var io=new IntersectionObserver(function(es){
       if(es[0].isIntersecting)show();
     },{threshold:.2});

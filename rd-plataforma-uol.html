@@ -165,6 +165,11 @@
   .sbz-plat [data-rv].is-done{transition-delay:0s;transition-duration:.3s}
   .sbz-plat .sbz-plat__card.is-done .sbz-plat__glass{transition-delay:0s}
 
+  /* ao armar a entrada, os elementos são escondidos sem transição (evita um "pisca" de sumir e voltar) */
+  .sbz-plat.is-ready:not(.is-armed),
+  .sbz-plat.is-ready:not(.is-armed) *,
+  .sbz-plat.is-ready:not(.is-armed) *::before{transition:none !important}
+
   /* ---------- mobile ---------- */
   @media (max-width:768px){
     .sbz-plat{padding:64px 28px}
@@ -263,6 +268,8 @@
     if(reduce||!('IntersectionObserver' in window))return;
     var items=[].slice.call(el.querySelectorAll('[data-rv]')).map(function(n){return {el:n,done:false};});
     el.classList.add('is-ready');
+    void el.offsetWidth;                 /* aplica o estado escondido antes de liberar as transições */
+    el.classList.add('is-armed');
 
     function reveal(list){
       list.forEach(function(it,i){

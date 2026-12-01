@@ -81,6 +81,8 @@ Painel 44 · cards/itens 32 · badge numérico 18 · pill e botões 100.
 - Classes: `sbz-pre` (estado inicial), `sbz-rv` (transição de entrada), `sbz-fx` (card com hover), `sbz-nofx` (exclui um elemento).
 - Em seções altas, **cada parte tem o próprio gatilho** (pill/título, cada segmento, cada card), para a animação acontecer quando a parte aparece e não quando a seção começa. Elementos que aparecem juntos entram escalonados (~110ms).
 - Cards: sobem, a foto assenta (zoom 1.12 → 1) e o texto de vidro aparece por último; depois da entrada o hover responde sem atraso (`is-done`).
+- **Sem "pisca":** ao armar a entrada o script adiciona `is-ready`, força o reflow e só então adiciona `is-armed`; até lá `transition:none`. Assim os elementos nascem escondidos em vez de sumirem com fade logo após o carregamento.
+- **Blocos vizinhos que formam uma coisa só** (ex.: logos + Plataforma) usam a **mesma linguagem de entrada** (sobe 28px + fade, `cubic-bezier(.2,.7,.2,1)`, escalonado) e a mesma cor de fundo; a superfície de fundo fica parada e só o conteúdo entra.
 - Todo bloco com animação leva `sbz-nofx` na raiz, para a animação global do `rd-interacoes.html` não duplicar o efeito.
 
 ### Blocos de seção inteira (tela inteira)
