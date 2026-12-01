@@ -17,7 +17,7 @@
     min-width:min(80vw,640px);   /* nunca vira uma faixa fina quando o RD encolhe a caixa ao conteúdo */
     flex:1 1 100%;
     box-sizing:border-box;
-    min-height:clamp(620px,39.6vw,760px);
+    min-height:clamp(460px,29vw,560px);
     background:var(--sbz-navy);
     color:#fff;
     font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
@@ -27,7 +27,10 @@
   .sbz-fin *{box-sizing:border-box}
 
   /* ---------- foto de fundo ---------- */
-  .sbz-fin__media{position:absolute;inset:0;z-index:0;overflow:hidden}
+  .sbz-fin__media{                                   /* a foto começa mais à direita e se dissolve no azul: as pessoas ficam longe do texto */
+    position:absolute;top:0;right:0;bottom:0;left:clamp(0px,9vw,190px);z-index:0;overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%);
+  }
   .sbz-fin__bg{
     position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;
     object-fit:cover;object-position:72% 40%;       /* mantém as quatro pessoas à direita em qualquer largura */
@@ -41,10 +44,10 @@
   /* ---------- conteúdo ---------- */
   .sbz-fin__in{
     position:relative;z-index:1;
-    width:100%;max-width:1370px;min-height:inherit;margin:0 auto;padding:100px 40px;
+    width:100%;max-width:1370px;min-height:inherit;margin:0 auto;padding:72px 40px;
     display:flex;align-items:center;
   }
-  .sbz-fin__col{width:100%;max-width:537px;display:flex;flex-direction:column;align-items:flex-start;gap:62px}
+  .sbz-fin__col{width:100%;max-width:537px;display:flex;flex-direction:column;align-items:flex-start;gap:44px}
   .sbz-fin__logos{display:block;width:100%;max-width:407px;height:auto;transition:transform .3s ease}
   .sbz-fin__logos:hover{transform:translateY(-3px)}
   .sbz-fin__body{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
@@ -87,8 +90,8 @@
   /* ---------- mobile: foto em cima (some no azul) e o texto embaixo ---------- */
   @media (max-width:900px){
     .sbz-fin{min-height:0;display:flex;flex-direction:column}
-    .sbz-fin__media{position:relative;inset:auto;flex:0 0 auto;aspect-ratio:5/4;width:100%}
-    .sbz-fin__bg{object-position:88% 22%}      /* centraliza o grupo das quatro pessoas no quadro da foto */
+    .sbz-fin__media{position:relative;inset:auto;left:auto;flex:0 0 auto;aspect-ratio:3/2;width:100%;-webkit-mask-image:none;mask-image:none}
+    .sbz-fin__bg{object-position:82% 24%}      /* centraliza o grupo das quatro pessoas no quadro da foto */
     .sbz-fin__shade{background:linear-gradient(180deg,rgba(7,56,90,0) 52%,var(--sbz-navy) 100%)}
     .sbz-fin__in{min-height:0;padding:0 28px 64px;margin-top:-8px}
     .sbz-fin__col{max-width:none;gap:32px}
