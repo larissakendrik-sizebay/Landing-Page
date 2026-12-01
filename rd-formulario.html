@@ -1,5 +1,5 @@
 <!-- ===== Estilo do formulário nativo do RD (Sizebay) – colar em UM bloco HTML do RD Station, no fim da página ===== -->
-<!-- Só CSS. Alvo: caixa #rd-box-mnhrcpmi (.rd-box) e formulário #rd-form-mnhr520e (.rd-form). -->
+<!-- CSS + um pequeno script de entrada. Alvo: caixa #rd-box-mnhrcpmi (.rd-box) e formulário #rd-form-mnhr520e (.rd-form). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -291,7 +291,53 @@
     #rd-form-mnhr520e [id^="rd-button-"] button{width:100% !important;max-width:420px;min-height:58px;padding:14px 28px !important;font-size:16px !important;letter-spacing:.08em !important}
   }
 
+  /* ---------- entrada ao aparecer na tela (o script abaixo liga e desliga estas classes) ---------- */
+  #rd-box-mnhrcpmi.sbz-f-rv:not(.sbz-f-in){opacity:0;transform:translateY(36px)}
+  #rd-box-mnhrcpmi.sbz-f-rv:not(.sbz-f-in) #rd-form-mnhr520e > *{opacity:0;transform:translateY(18px)}
+  #rd-box-mnhrcpmi.sbz-f-armed{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  #rd-box-mnhrcpmi.sbz-f-armed #rd-form-mnhr520e > *{
+    transition:opacity .7s ease var(--sbz-fd,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--sbz-fd,0s);
+  }
+
   @media (prefers-reduced-motion:reduce){
     #rd-form-mnhr520e *,#rd-form-mnhr520e *::after{transition:none !important;animation:none !important}
   }
 </style>
+
+<script>
+  /* Entrada do formulário: só começa quando a caixa aparece na tela. Sem JavaScript ou com "reduzir movimento",
+     o formulário simplesmente aparece (nada fica escondido). */
+  (function(){
+    if(!('IntersectionObserver' in window))return;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var tries=0,timer=setInterval(function(){          /* o formulário do RD pode ser montado depois que a página carrega */
+      var bx=document.getElementById('rd-box-mnhrcpmi'),fm=document.getElementById('rd-form-mnhr520e');
+      if(bx&&fm&&fm.children.length){clearInterval(timer);start(bx,fm);}
+      else if(++tries>50)clearInterval(timer);
+    },200);
+    function start(box,form){
+    var kids=form?[].slice.call(form.children):[];
+    kids.forEach(function(k,i){k.style.setProperty('--sbz-fd',(.18+Math.min(i,9)*.06).toFixed(2)+'s');});
+    box.classList.add('sbz-f-rv');
+    void box.offsetWidth;                  /* aplica o estado escondido antes de liberar as transições */
+    box.classList.add('sbz-f-armed');
+    var done=false;
+    function play(){
+      if(done)return;done=true;
+      box.classList.add('sbz-f-in');
+      setTimeout(function(){                /* limpa tudo no fim: hover e foco voltam ao normal */
+        box.classList.remove('sbz-f-rv','sbz-f-armed','sbz-f-in');
+        kids.forEach(function(k){k.style.removeProperty('--sbz-fd');});
+      },2200);
+    }
+    var io=new IntersectionObserver(function(es){
+      if(es.some(function(e){return e.isIntersecting;})){io.disconnect();play();}
+    },{threshold:.15});
+    io.observe(box);
+    function sweep(){var r=box.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight*.9){io.disconnect();play();}}
+    window.addEventListener('scroll',sweep,{passive:true});
+    window.addEventListener('load',sweep);
+    setTimeout(sweep,1500);
+    }
+  })();
+</script>
