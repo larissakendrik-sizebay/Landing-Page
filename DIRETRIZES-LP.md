@@ -112,7 +112,14 @@ Painel 44 · cards/itens 32 · badge numérico 18 · pill e botões 100.
 - Imagens hospedadas no CDN do RD; `loading="lazy"` abaixo da primeira dobra.
 - Nenhum conteúdo depende de JavaScript para existir.
 
-## 6. Checklist de entrega de um bloco
+## 6. Como entregar cada bloco
+
+- Além do arquivo no repositório, publicar uma **página de visualização (Artifact)** por bloco:
+  - **Prévia ao vivo** do bloco, com alternância **desktop / mobile**, para conferir entrada ao rolar e hovers.
+  - **Código HTML** pronto para colar no bloco HTML do RD Station, com botão **Copiar**.
+- Link da página enviado junto com o resumo do que o bloco faz.
+
+## 7. Checklist de entrega de um bloco
 
 - [ ] Layout igual ao Figma (cores por variável, Outfit, tamanhos do design system)
 - [ ] Versão mobile conferida
@@ -122,6 +129,6 @@ Painel 44 · cards/itens 32 · badge numérico 18 · pill e botões 100.
 - [ ] Funciona com o script bloqueado (conteúdo visível)
 - [ ] IDs do RD conferidos (botões, box do formulário)
 
-## 7. Diretrizes a incluir (pendentes)
+## 8. Diretrizes a incluir (pendentes)
 
 - _Novas diretrizes passadas pela Larissa entram aqui._
