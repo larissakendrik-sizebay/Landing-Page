@@ -149,6 +149,18 @@
   #rd-form-mnhr520e input[type=radio]:checked{background:radial-gradient(circle,var(--f-check) 0 4px,#fff 5px)}
   #rd-form-mnhr520e input[type=checkbox]:focus-visible,
   #rd-form-mnhr520e input[type=radio]:focus-visible{outline:3px solid var(--f-line);outline-offset:2px}
+  /* todos os nichos (e demais opções) sempre visíveis: sem altura fixa, sem rolagem interna e sem corte */
+  #rd-form-mnhr520e :has(input[type=checkbox]),
+  #rd-form-mnhr520e :has(input[type=radio]),
+  #rd-form-mnhr520e [class*="checkbox"],
+  #rd-form-mnhr520e [class*="options"],
+  #rd-form-mnhr520e [class*="scroll"]{
+    max-height:none !important;
+    height:auto !important;
+    overflow:visible !important;
+  }
+  #rd-form-mnhr520e select[multiple]{height:auto !important;min-height:0;line-height:1.5}
+
   /* rótulo ao lado do checkbox */
   #rd-form-mnhr520e label:has(input[type=checkbox]),
   #rd-form-mnhr520e label:has(input[type=radio]),

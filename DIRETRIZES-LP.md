@@ -138,7 +138,7 @@ Padrão do bloco `rd-duvidas-uol.html`:
 
 ### Lições do editor do RD (obrigatório seguir)
 - **Nunca usar `container-type` na raiz do bloco:** ele zera a largura "natural" e, quando o RD encolhe a caixa ao conteúdo, o bloco vira uma faixa fina. Responsividade só com `@media (max-width:768px)`.
-- Raiz do bloco de seção: `width:100%` + `min-width:min(100vw,640px)` + `flex:1 1 100%`. Qualquer conteúdo que se move (marquee) fica com `contain:inline-size` para não alargar o bloco.
+- Raiz do bloco de seção: `width:100%` + `min-width:min(80vw,640px)` (80vw, e não 100vw: com 100vw o bloco estoura a coluna no mobile e cria barra de rolagem horizontal quando o script não roda) + `flex:1 1 100%`. Qualquer conteúdo que se move (marquee) fica com `contain:inline-size` para não alargar o bloco.
 - Tela inteira só com o script `fit` (margens negativas), nunca `100vw`/`position`.
 - No editor do RD o script pode não rodar: o bloco precisa ficar correto (largura mínima, conteúdo visível) mesmo sem JavaScript.
 - Bloco **parcial ao lado do formulário (hero)** no mobile precisa de margens próprias no bloco: topo 40px, base 32px, lados 28px (variáveis `--sbz-pt`, `--sbz-pb`, `--sbz-px`), porque o RD corta margens externas.
