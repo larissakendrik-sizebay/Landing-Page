@@ -15,6 +15,7 @@
     width:100%;
     max-width:537px;
     box-sizing:border-box;
+    padding:var(--sbz-pt,0) 0 var(--sbz-pb,0);   /* respiro do bloco (no mobile é aplicado abaixo) */
     font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   }
   .sbz-hero-txt *{box-sizing:border-box}
@@ -110,6 +111,7 @@
 
   /* ---------- mobile ---------- */
   @media (max-width:768px){
+    .sbz-hero-txt{--sbz-pt:40px;--sbz-pb:32px}   /* margem em cima e embaixo no mobile */
     .sbz-hero-txt__logos{max-width:300px;margin-bottom:36px}
     .sbz-hero-txt__body{gap:18px}
     .sbz-hero-txt__pill{font-size:14px;padding:7px 16px}
