@@ -9,7 +9,8 @@ Este arquivo é vivo: novas diretrizes entram aqui.
 
 | # | Arquivo | O que é |
 |---|---|---|
-| 1 | `rd-hero-texto.html` | Hero: texto ao lado do formulário nativo (parcial) |
+| 1 | `rd-hero-texto.html` | Hero: texto (logos, pill, título, texto e botão) ao lado da imagem da hero (parcial) |
+| 1b | `rd-formulario-texto.html` | Texto ao lado do formulário nativo, logo abaixo da hero (parcial: logos, título e texto) |
 | 2 | `rd-logos-uol.html` | Faixa de logos de clientes |
 | 3 | `rd-plataforma-uol.html` | Plataforma: pill, título, segmentos e 3 cards com foto |
 | 4 | `rd-duvidas-uol.html` | Dúvidas: painel fixo que troca texto e imagem com a rolagem |
