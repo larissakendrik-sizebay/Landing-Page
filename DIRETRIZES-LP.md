@@ -23,7 +23,7 @@ Este arquivo é vivo: novas diretrizes entram aqui.
 | – | `rd-interacoes.html` | Estilo global dos botões `rd-button-*` e entrada dos componentes nativos do RD |
 
 > Dúvidas (bloco 3): no mobile (≤900px) não há painel fixo — são 5 cards empilhados, cada um com a própria imagem; no desktop mantém o painel fixo com troca a cada rolada.
-> Botões (todos, inclusive o do formulário): padding 12px 65px, min-height 66px, fonte 18px/700, letter-spacing .1em, seta SVG 22px; mobile 14px 28px, min-height 58px, 16px.
+> Botões (todos, inclusive o do formulário): fundo Rosa 300 `#dfaac3` com texto Azul 900 `#07385a`, padding 12px 65px, min-height 66px, fonte 18px/700, letter-spacing .1em, seta SVG 22px; mobile 14px 28px, min-height 58px, 16px.
 
 ## 1. Processo
 
