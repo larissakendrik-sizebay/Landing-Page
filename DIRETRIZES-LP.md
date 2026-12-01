@@ -17,6 +17,9 @@ Este arquivo é vivo: novas diretrizes entram aqui.
 | 6 | `rd-integracao-uol.html` | Integração: foto com tamanhos/medidas interativos + 3 passos |
 | 7 | `rd-final-uol.html` | Final: foto de fundo, texto e botão |
 | 8 | `rd-rodape-uol.html` | Rodapé |
+
+> Dúvidas (bloco 3): no mobile (≤900px) não há painel fixo — são 5 cards empilhados, cada um com a própria imagem; no desktop mantém o painel fixo com troca a cada rolada.
+> Botões (todos, inclusive o do formulário): padding 12px 65px, min-height 66px, fonte 18px/700, letter-spacing .1em, seta SVG 22px; mobile 14px 28px, min-height 58px, 16px.
 | – | `rd-formulario.html` | CSS do formulário nativo (`#rd-box-mnhrcpmi` / `#rd-form-mnhr520e`) |
 | – | `rd-interacoes.html` | Estilo global dos botões `rd-button-*` e entrada dos componentes nativos do RD |
 

@@ -105,6 +105,7 @@
   .sbz-steps__img.is-before{transform:translateY(-28px) scale(.97)}
   .sbz-steps__img.is-active{opacity:1;transform:none}
   .sbz-steps__dots{display:none}
+  .sbz-steps__mfig{display:none}
 
   /* ---------- modo fixo na tela (ligado pelo script) ---------- */
   .sbz-steps.is-pin .sbz-steps__pin{position:sticky;top:var(--sbz-pin-top,0px)}
@@ -128,31 +129,32 @@
     .sbz-steps__title{font-size:32px}
     .sbz-steps__sub{flex:none;font-size:17px;line-height:26px}
     .sbz-steps__panel,.sbz-steps.is-ready .sbz-steps__panel{
-      grid-template-columns:minmax(0,1fr);height:auto;gap:16px;padding:16px;border-radius:28px;
+      grid-template-columns:minmax(0,1fr);height:auto;gap:0;padding:0;background:transparent;border-radius:0;
     }
-    .sbz-steps__stage{order:1;aspect-ratio:663/701;border-radius:22px}
-    .sbz-steps__dots{order:2;display:flex;gap:8px}
-    .sbz-steps__list{order:3;display:grid;gap:0;justify-content:stretch}
-    .sbz-steps__hl{display:none}
-    .sbz-steps__li{grid-area:1/1}
-    .sbz-steps__item{
-      padding:4px 4px 8px;border-radius:0;background:transparent;
-      opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s;
-    }
-    .sbz-steps__item.is-active,.sbz-steps.is-ready .sbz-steps__item.is-active{
-      background:transparent;opacity:1;visibility:visible;transition:opacity .45s ease .1s,visibility 0s;
+    .sbz-steps__stage,.sbz-steps__dots,.sbz-steps__hl{display:none !important}      /* sem painel fixo no mobile: cada card traz a própria imagem */
+    .sbz-steps__list{display:flex;flex-direction:column;gap:16px;justify-content:flex-start}
+    .sbz-steps__li{background:var(--sbz-panel);border-radius:28px;overflow:hidden}
+    .sbz-steps__item,.sbz-steps__item.is-active,.sbz-steps.is-ready .sbz-steps__item.is-active{
+      display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;row-gap:16px;align-items:start;
+      padding:16px 16px 20px;border-radius:0;background:transparent;
+      opacity:1;visibility:visible;transition:none;
     }
     .sbz-steps__item:not(.is-active):hover{background:transparent}
-    .sbz-steps__num{display:none}
-    .sbz-steps__ttl{font-size:22px;line-height:1.25;color:var(--sbz-navy) !important}
-    .sbz-steps__dsc{font-size:16px;line-height:1.45;color:var(--sbz-text) !important}
-    .sbz-steps__dots li{flex:1 1 0;min-width:0}
-    .sbz-steps__dot{
-      width:100%;min-width:0;height:40px;display:flex;align-items:center;justify-content:center;
-      border-radius:12px;background:#fff;font-size:15px;font-weight:500;color:var(--sbz-blue);
-      transition:background-color .3s ease,color .3s ease;
+    .sbz-steps__mfig{
+      grid-column:1 / -1;
+      display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:663/701;border-radius:22px;
+      background:linear-gradient(to top left,#4299d7 0%,#a8d8fa 23%,#e6f4ff 100%);
     }
-    .sbz-steps__dot.is-active{background:var(--sbz-navy);color:#fff}
+    .sbz-steps__mimg{
+      position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;object-fit:contain;
+      padding:var(--sbz-img-pad,clamp(14px,4.5%,40px));
+    }
+    .sbz-steps__num,.sbz-steps__item.is-active .sbz-steps__num{
+      display:flex;flex:none;width:48px;height:48px;border-radius:14px;font-size:17px;color:var(--sbz-blue);background:var(--sbz-ice);
+    }
+    .sbz-steps__txt{gap:6px}
+    .sbz-steps__ttl,.sbz-steps__item.is-active .sbz-steps__ttl{font-size:21px;line-height:1.25;color:var(--sbz-navy) !important}
+    .sbz-steps__dsc,.sbz-steps__item.is-active .sbz-steps__dsc{font-size:15px;line-height:22px;color:var(--sbz-text) !important}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -178,23 +180,28 @@
 
         <ol class="sbz-steps__list" id="sbz-steps-list" aria-label="Dúvidas dos clientes">
           <li class="sbz-steps__hl" aria-hidden="true" id="sbz-steps-hl"></li>
-        <li class="sbz-steps__li"><button type="button" class="sbz-steps__item is-active" data-i="0" aria-current="step">
+        <li class="sbz-steps__li" data-rvm><button type="button" class="sbz-steps__item is-active" data-i="0" aria-current="step">
+          <span class="sbz-steps__mfig" aria-hidden="true"><img class="sbz-steps__mimg" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$bjuu3am78ym" alt="" loading="lazy" decoding="async"></span>
           <span class="sbz-steps__num" aria-hidden="true">01</span>
           <span class="sbz-steps__txt"><span class="sbz-steps__ttl">Dúvida de tamanho</span><span class="sbz-steps__dsc">O provador virtual ajuda seu cliente a escolher o tamanho ideal com base em medidas reais e inteligência de dados.</span></span>
         </button></li>
-        <li class="sbz-steps__li"><button type="button" class="sbz-steps__item" data-i="1">
+        <li class="sbz-steps__li" data-rvm><button type="button" class="sbz-steps__item" data-i="1">
+          <span class="sbz-steps__mfig" aria-hidden="true"><img class="sbz-steps__mimg" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$iioy2z5qp7" alt="" loading="lazy" decoding="async"></span>
           <span class="sbz-steps__num" aria-hidden="true">02</span>
           <span class="sbz-steps__txt"><span class="sbz-steps__ttl">Falta de visualização real</span><span class="sbz-steps__dsc">O Try-On permite que seu cliente veja como a peça fica no próprio corpo em segundos, usando sua própria foto.</span></span>
         </button></li>
-        <li class="sbz-steps__li"><button type="button" class="sbz-steps__item" data-i="2">
+        <li class="sbz-steps__li" data-rvm><button type="button" class="sbz-steps__item" data-i="2">
+          <span class="sbz-steps__mfig" aria-hidden="true"><img class="sbz-steps__mimg" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$cyoifd34o4t" alt="" loading="lazy" decoding="async"></span>
           <span class="sbz-steps__num" aria-hidden="true">03</span>
           <span class="sbz-steps__txt"><span class="sbz-steps__ttl">Falta de visualização do look completo</span><span class="sbz-steps__dsc">O Fashion Looks auxilia seu cliente a visualizar combinações completas de peças e montar o outfit ideal.</span></span>
         </button></li>
-        <li class="sbz-steps__li"><button type="button" class="sbz-steps__item" data-i="3">
+        <li class="sbz-steps__li" data-rvm><button type="button" class="sbz-steps__item" data-i="3">
+          <span class="sbz-steps__mfig" aria-hidden="true"><img class="sbz-steps__mimg" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$p5tic994ceb" alt="" loading="lazy" decoding="async"></span>
           <span class="sbz-steps__num" aria-hidden="true">04</span>
           <span class="sbz-steps__txt"><span class="sbz-steps__ttl">Excesso de opções sem direcionamento</span><span class="sbz-steps__dsc">O Fashion Hint guia seu cliente com recomendações inteligentes e personalizadas, tornando a compra mais simples.</span></span>
         </button></li>
-        <li class="sbz-steps__li"><button type="button" class="sbz-steps__item" data-i="4">
+        <li class="sbz-steps__li" data-rvm><button type="button" class="sbz-steps__item" data-i="4">
+          <span class="sbz-steps__mfig" aria-hidden="true"><img class="sbz-steps__mimg" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796145659/$80qu0szuz0t" alt="" loading="lazy" decoding="async"></span>
           <span class="sbz-steps__num" aria-hidden="true">05</span>
           <span class="sbz-steps__txt"><span class="sbz-steps__ttl">Resultando em abandono de carrinho e devoluções</span><span class="sbz-steps__dsc">Hoje, até <strong>30%</strong> dos consumidores desistem por dúvida de tamanho</span></span>
         </button></li>
@@ -230,6 +237,7 @@
         Cada rolada avança um item (ao parar de rolar, a página assenta no próximo item). Depois do último
         item a página volta a rolar normalmente. Clicar em um item leva direto a ele.
      3) Entrada só quando cada parte aparece na tela.
+     No mobile não há painel fixo: são 5 cards empilhados, cada um com a sua imagem.
      Sem JavaScript (ou com "reduzir movimento") não há painel fixo: aparece o item 01 e dá para clicar nos outros. */
   (function(){
     var root=document.getElementById('sbz-steps');
@@ -325,7 +333,7 @@
       pinH=pin.offsetHeight;
       stepPx=Math.round(vh*.42);
       pinTop=Math.max(12,Math.round((vh-pinH)/2));
-      if(reduce||pinH>vh-16||vh<420){placeHl();return;}   /* sem painel fixo: lista normal, clique troca */
+      if(stacked||reduce||pinH>vh-16||vh<420){placeHl();return;}   /* sem painel fixo (mobile): cards empilhados; desktop com movimento reduzido: lista normal, clique troca */
       fallback=ancestorsClip();
       root.style.setProperty('--sbz-pin-top',pinTop+'px');
       track.style.height=(pinH+(N-1)*stepPx)+'px';
@@ -396,6 +404,10 @@
 
     /* ---------- entrada ao aparecer na tela ---------- */
     if(reduce||!('IntersectionObserver' in window))return;
+    if(mq.matches){                      /* mobile: cada card entra sozinho, o painel não anima */
+      var pn=root.querySelector('.sbz-steps__panel');if(pn)pn.removeAttribute('data-rv');
+      [].forEach.call(root.querySelectorAll('[data-rvm]'),function(n){n.setAttribute('data-rv','');});
+    }
     var rv=[].slice.call(root.querySelectorAll('[data-rv]')).map(function(n){return {el:n,done:false};});
     root.classList.add('is-reveal');
     void root.offsetWidth;                 /* aplica o estado escondido antes de liberar as transições */

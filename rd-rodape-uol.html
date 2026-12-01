@@ -9,7 +9,7 @@
     min-width:min(80vw,640px);   /* nunca vira uma faixa fina quando o RD encolhe a caixa ao conteúdo */
     flex:1 1 100%;
     box-sizing:border-box;
-    padding:48px 40px;
+    padding:28px 40px;
     background:var(--sbz-bg);
     overflow:hidden;
   }
@@ -18,7 +18,7 @@
   .sbz-foot__logos{
     display:block;
     width:100%;
-    max-width:397px;
+    max-width:260px;
     height:auto;
     transition:opacity .7s ease var(--d,0s),transform .8s var(--sbz-ease) var(--d,0s);
   }
@@ -32,8 +32,8 @@
 
   /* ---------- mobile ---------- */
   @media (max-width:768px){
-    .sbz-foot{padding:36px 28px}
-    .sbz-foot__logos{max-width:300px}
+    .sbz-foot{padding:24px 28px}
+    .sbz-foot__logos{max-width:210px}
   }
   @media (prefers-reduced-motion:reduce){
     .sbz-foot *{transition:none !important}

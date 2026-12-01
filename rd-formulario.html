@@ -199,20 +199,20 @@
     position:relative !important;
     display:flex !important;
     align-items:center;justify-content:center;gap:12px;
-    width:100% !important;
-    min-height:72px;
-    margin:14px 0 0 !important;
-    padding:22px 48px !important;
+    width:fit-content !important;max-width:100%;
+    min-height:66px;
+    margin:14px auto 0 !important;
+    padding:12px 65px !important;
     background:var(--f-btn,#dfaac3) !important;
     background-image:none !important;
     color:var(--f-btn-text,#ffffff) !important;
-    font-size:20px !important;
+    font-size:18px !important;
     font-weight:700 !important;
     letter-spacing:.1em !important;
     line-height:1.3 !important;
     text-transform:uppercase !important;
     text-decoration:none !important;
-    white-space:normal;
+    white-space:nowrap;
     border:0 !important;
     border-radius:999px !important;
     box-shadow:none !important;
@@ -233,12 +233,14 @@
   #rd-form-mnhr520e button[type=submit]::after,
   #rd-form-mnhr520e [id^="rd-button-"] a::after,
   #rd-form-mnhr520e [id^="rd-button-"] button::after{
-    content:"\2192" !important;
+    content:"" !important;
     position:static !important;
-    display:inline-block !important;
+    display:block !important;flex:0 0 22px;width:22px;height:22px;
     margin:0 !important;
-    font-size:1.1em;
-    transition:transform .25s ease !important;
+    background:currentColor !important;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+    transition:transform .3s ease !important;
   }
   #rd-form-mnhr520e button[type=submit]:hover,
   #rd-form-mnhr520e input[type=submit]:hover,
@@ -246,7 +248,7 @@
   #rd-form-mnhr520e [id^="rd-button-"] button:hover{
     transform:translateY(-3px) !important;
     filter:brightness(1.05);
-    box-shadow:0 14px 30px rgba(2,22,36,.35) !important;
+    box-shadow:0 12px 28px rgba(2,22,36,.35) !important;
   }
   #rd-form-mnhr520e button[type=submit]:hover::after,
   #rd-form-mnhr520e [id^="rd-button-"] a:hover::after,
@@ -272,7 +274,7 @@
     #rd-form-mnhr520e button[type=submit],
     #rd-form-mnhr520e input[type=submit],
     #rd-form-mnhr520e [id^="rd-button-"] a,
-    #rd-form-mnhr520e [id^="rd-button-"] button{min-height:60px;padding:16px 28px !important;font-size:16px !important;letter-spacing:.08em !important}
+    #rd-form-mnhr520e [id^="rd-button-"] button{width:100% !important;max-width:420px;min-height:58px;padding:14px 28px !important;font-size:16px !important;letter-spacing:.08em !important}
   }
 
   @media (prefers-reduced-motion:reduce){
