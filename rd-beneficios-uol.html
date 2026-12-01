@@ -155,7 +155,7 @@
       <li class="sbz-ben__card" data-rv><p class="sbz-ben__num" data-count>+40%</p><p class="sbz-ben__label">chance de recompra</p></li>
     </ul>
 
-    <a class="sbz-ben__btn" href="#sbz-form" id="sbz-ben-btn" data-rv>
+    <a class="sbz-ben__btn" href="#rd-box-mnhrcpmi" id="sbz-ben-btn" data-rv>
       Quero testar grátis
       <svg class="sbz-ben__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
     </a>
@@ -167,8 +167,7 @@
         (para desligar, coloque data-sbz-fit="off" na <section>).
      2) Entrada só quando cada parte aparece na tela: título, cards (um após o outro, com os números
         contando de 0 até o valor) e botão.
-     3) Botão: leva ao formulário. Dê o ID "sbz-form" à seção/linha do formulário no RD; se não existir,
-        o botão volta ao topo da página (onde fica o formulário da hero). */
+     3) Botão: leva ao formulário da página (#rd-box-mnhrcpmi); se não existir, volta ao topo. */
   (function(){
     var el=document.getElementById('sbz-ben');
     if(!el)return;
@@ -192,15 +191,18 @@
     setTimeout(fit,600);
     if(window.ResizeObserver&&el.parentElement)new ResizeObserver(fit).observe(el.parentElement);
 
-    /* botão -> formulário */
+    /* botão -> formulário da página (#rd-box-mnhrcpmi) */
     var btn=document.getElementById('sbz-ben-btn');
     if(btn)btn.addEventListener('click',function(e){
-      var t=document.getElementById('sbz-form');
+      var t=document.getElementById('rd-box-mnhrcpmi');
       e.preventDefault();
-      var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var beh=reduceMotion?'auto':'smooth';
-      if(t)t.scrollIntoView({behavior:beh,block:'center'});
-      else window.scrollTo({top:0,behavior:beh});
+      var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var beh=rm?'auto':'smooth';
+      if(!t){window.scrollTo({top:0,behavior:beh});return;}
+      var r=t.getBoundingClientRect();
+      var tall=r.height>window.innerHeight*.9;
+      var top=window.pageYOffset+r.top-(tall?24:Math.max(24,(window.innerHeight-r.height)/2));
+      window.scrollTo({top:Math.max(0,top),behavior:beh});
     });
 
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;

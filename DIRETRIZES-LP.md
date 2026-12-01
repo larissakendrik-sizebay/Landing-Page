@@ -117,6 +117,11 @@ Padrão do bloco `rd-duvidas-uol.html`:
 - Ícones e logos pequenos vão em **SVG inline** (`currentColor` quando o ícone muda de cor).
 - Toda `<img>` tem `alt` descritivo, `loading="lazy"` (abaixo da primeira dobra) e `decoding="async"`.
 
+### Botões que levam ao formulário
+- Todo botão "Quero testar grátis" dos blocos leva ao **formulário nativo da página**, de ID **`#rd-box-mnhrcpmi`** (classe `.rd-box`). O clique faz rolagem suave até ele (centralizado; se o formulário for mais alto que a tela, alinha perto do topo com 24px de folga). Se o ID não existir, o botão volta ao topo da página.
+- Blocos com botão hoje: Benefícios (`rd-beneficios-uol.html`) e Final (`rd-final-uol.html`).
+- O botão é um `<a href="#rd-box-mnhrcpmi">` (funciona como âncora mesmo sem JavaScript).
+
 ### Botões do RD
 - Estilizados por seletor geral nos IDs `rd-button-*` (inclusive os criados depois), mais a classe `sbz-btn` para botões fora do RD.
 - Botão de formulário ocupa a largura toda.
