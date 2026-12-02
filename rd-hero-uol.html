@@ -1,5 +1,5 @@
 <!-- ===== Hero (Sizebay) – seção inteira, colar em um bloco HTML do RD Station ===== -->
-<!-- Fundo azul-claro de ponta a ponta + logos, pill, título, texto, botão (leva ao formulário) e a foto das quatro mulheres. -->
+<!-- Fundo azul-claro de ponta a ponta + logos, título, texto, botão (leva ao formulário) e a foto das quatro mulheres. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
     min-width:min(80vw,640px);   /* nunca vira uma faixa fina quando o RD encolhe a caixa ao conteúdo */
     flex:1 1 100%;
     box-sizing:border-box;
-    min-height:clamp(674px,39.6vw,760px);
+    min-height:clamp(600px,39.6vw,760px);
     background:var(--sbz-ice);
     color:var(--sbz-navy);
     font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
@@ -47,30 +47,15 @@
   /* ---------- conteúdo ---------- */
   .sbz-hero__in{
     position:relative;z-index:1;
-    width:100%;max-width:1370px;min-height:inherit;margin:0 auto;padding:56px 40px;
+    width:100%;max-width:1370px;min-height:inherit;margin:0 auto;padding:48px 40px;
     display:flex;align-items:center;
   }
   .sbz-hero__col{width:100%;max-width:537px;display:flex;flex-direction:column;align-items:flex-start}
   .sbz-hero__logos{display:block;width:100%;max-width:407px;height:auto;margin:0 0 62px;transition:transform .3s ease}
   .sbz-hero__logos:hover{transform:translateY(-3px)}
   .sbz-hero__body{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-  .sbz-hero__pill{
-    display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 18px;
-    background:#fff;border:1.5px solid var(--sbz-ice);border-radius:999px;
-    font-size:15px;font-weight:500;line-height:1.3;color:var(--sbz-blue);
-    transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease;
-  }
-  .sbz-hero__pill:hover{border-color:var(--sbz-rose);box-shadow:0 6px 18px rgba(4,42,68,.12);transform:translateY(-2px)}
-  .sbz-hero__dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--sbz-rose)}
-  .sbz-hero__pill:hover .sbz-hero__dot{animation:sbz-hero-ping 1s ease-out infinite}
-  @keyframes sbz-hero-ping{0%{box-shadow:0 0 0 0 rgba(236,196,215,.9)}100%{box-shadow:0 0 0 9px rgba(236,196,215,0)}}
-  .sbz-hero__title{margin:0;font-size:46px;font-weight:500;line-height:1.2;letter-spacing:0;color:var(--sbz-navy);text-wrap:balance}
+  .sbz-hero__title{margin:0;font-size:46px;font-weight:500;line-height:1.2;letter-spacing:0;color:var(--sbz-navy);text-wrap:wrap}
   .sbz-hero__text{margin:0;font-size:20px;font-weight:400;line-height:30px;color:var(--sbz-text)}
-  .sbz-hero__text strong{
-    font-weight:600;color:var(--sbz-navy);
-    background:linear-gradient(var(--sbz-rose),var(--sbz-rose)) 0 92%/100% 8px no-repeat;
-    transition:background-size .8s var(--sbz-ease) 1s;
-  }
 
   /* ---------- botão ---------- */
   .sbz-hero__btn{
@@ -92,7 +77,6 @@
   .sbz-hero .sbz-w{display:inline-block;transition:opacity .6s ease,transform .6s var(--sbz-ease);transition-delay:calc(var(--d,.2s) + var(--i,0) * 45ms)}
   .sbz-hero.is-reveal:not(.is-in) .sbz-rv{opacity:0;transform:translateY(24px)}
   .sbz-hero.is-reveal:not(.is-in) .sbz-w{opacity:0;transform:translateY(.45em)}
-  .sbz-hero.is-reveal:not(.is-in) .sbz-hero__text strong{background-size:0 8px}
   .sbz-hero.is-reveal:not(.is-in) .sbz-hero__photo{opacity:0;transform:translateY(5%) scale(.97)}
   .sbz-hero.is-done .sbz-rv{transition-delay:0s;transition-duration:.3s}
   .sbz-hero.is-reveal:not(.is-armed),
@@ -106,7 +90,6 @@
     .sbz-hero__col{max-width:none}
     .sbz-hero__logos{max-width:300px;margin-bottom:36px}
     .sbz-hero__body{gap:18px}
-    .sbz-hero__pill{font-size:14px;padding:7px 16px}
     .sbz-hero__title{font-size:32px;text-wrap:wrap}
     .sbz-hero__text{font-size:17px;line-height:26px}
     .sbz-hero__btn{width:100%;max-width:420px;margin-top:14px;padding:14px 28px;min-height:58px;font-size:16px;letter-spacing:.08em}
@@ -150,9 +133,8 @@
     </defs>
   </svg>
       <div class="sbz-hero__body">
-        <p class="sbz-hero__pill sbz-rv" style="--d:.1s"><span class="sbz-hero__dot" aria-hidden="true"></span>Pare de perder vendas por dúvida</p>
-        <h1 class="sbz-hero__title" id="sbz-hero-title">Seu cliente experimenta e acerta o tamanho: tudo na mesma experiência</h1>
-        <p class="sbz-hero__text sbz-rv" style="--d:.55s">Com a Sizebay, sua loja oferece prova virtual + recomendação de tamanho + descoberta de produtos, <strong>direto na página do produto.</strong></p>
+        <h1 class="sbz-hero__title" id="sbz-hero-title">Ative uma plataforma completa de decisão de compra em moda.</h1>
+        <p class="sbz-hero__text sbz-rv" style="--d:.55s">Aproveite as condições imperdíveis da parceria Sizebay e UOL e transforme a experiência de compra da sua loja hoje.</p>
         <a class="sbz-hero__btn sbz-rv" style="--d:.8s" href="#rd-box-mnhrcpmi" id="sbz-hero-btn">
           Quero testar grátis
           <svg class="sbz-hero__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
@@ -165,7 +147,7 @@
 <script>
   /* 1) Tela inteira: a seção ocupa a largura da janela de ponta a ponta, mesmo dentro de colunas do RD
         (para desligar, coloque data-sbz-fit="off" na <section>).
-     2) Entrada só quando a seção aparece na tela: logo e pill sobem, o título aparece palavra por palavra,
+     2) Entrada só quando a seção aparece na tela: a logo sobe, o título aparece palavra por palavra,
         o texto fecha com o destaque, o botão entra e a foto sobe.
      3) Botão: leva ao formulário da página (#rd-box-mnhrcpmi); se não existir, volta ao topo. */
   (function(){
