@@ -209,4 +209,4 @@ Padrão do bloco `rd-duvidas-uol.html`:
 
 - _Novas diretrizes passadas pela Larissa entram aqui._
 
-> Logo da hero: agora é **Sizebay | Loja Virt UOL** (SVG colorido de 318,5 x 42,3, vindo do Figma; largura máxima 319px, mobile 240px). Já aplicada em `rd-hero-texto.html`, `rd-hero-texto-botao.html` e `rd-hero-uol.html`.
+> Logo da hero: agora é **Sizebay | Loja Virt UOL** (SVG colorido de 318,5 x 42,3, vindo do Figma; largura máxima 319px, mobile 240px). Já aplicada em `rd-hero-texto.html`, `rd-hero-texto-botao.html`, `rd-hero-uol.html`, `rd-formulario-texto.html` e no rodapé `rd-rodape-uol.html` (versão branca, ao lado da etiqueta branca do Sizebay; máx. 200px, mobile 160px). A seção final antiga (`rd-final-uol.html`) ainda usa a logo Shopping UOL.
