@@ -10,6 +10,7 @@ Este arquivo é vivo: novas diretrizes entram aqui.
 | # | Arquivo | O que é |
 |---|---|---|
 | 1 | `rd-hero-uol.html` | Hero completa de tela inteira: texto, foto das quatro mulheres (PNG transparente do RD) e botão que leva ao formulário (que agora fica abaixo da hero) |
+| 1a | `rd-hero-texto.html` | Texto (logos, pill, título e texto, sem botão) ao lado do formulário, quando o formulário fica na hero (parcial) |
 | 1b | `rd-formulario-texto.html` | Texto ao lado do formulário nativo, logo abaixo da hero (parcial: logos, título e texto) |
 | 2 | `rd-logos-uol.html` | Faixa de logos de clientes |
 | 3 | `rd-plataforma-uol.html` | Plataforma: pill, título, segmentos e 3 cards com foto |
