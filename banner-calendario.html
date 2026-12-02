@@ -1,0 +1,111 @@
+<title>Banner Calendário da Moda</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Ubuntu:wght@400;500&display=swap">
+<style>
+  /* Layout: banner vertical 1134x1620, tudo escalado por largura do container */
+  :root {
+    --ink: #20232b;
+    --paper: #ffffff;
+    --muted: #8a8c92;
+    --pink: #ff99cc;
+    --cyan: #00d1ff;
+    --stage: #e9e9ee;
+    --display: "Oswald", "Arial Narrow", Impact, sans-serif;
+    --body: "Ubuntu", system-ui, sans-serif;
+  }
+  :root { color-scheme: light; }
+  body {
+    background: var(--stage);
+    color: var(--paper);
+    font-family: var(--body);
+    margin: 0;
+    padding-block: 24px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .hint {
+    max-width: 567px;
+    margin: 0 auto 12px;
+    font-size: 13px;
+    color: #55575e;
+  }
+  .banner {
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    max-width: 567px;
+    margin: 0 auto;
+    aspect-ratio: 1134 / 1620;
+    background: var(--ink);
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: 10.5cqw 11.5cqw 0;
+  }
+  .banner::before, .banner::after, .tab {
+    content: "";
+    position: absolute;
+    right: 0;
+    width: 1.2cqw;
+    background: var(--cyan);
+    border-radius: 1cqw 0 0 1cqw;
+  }
+  .banner::before { top: 0; height: 1cqw; }
+  .tab { top: 47.5%; height: 4.6cqw; }
+  .banner::after { bottom: 0; height: 0.6cqw; }
+
+  [contenteditable] { outline: none; cursor: text; }
+  [contenteditable]:focus-visible { outline: 2px dashed var(--cyan); outline-offset: 4px; }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 12.4cqw;
+    line-height: 1.02;
+    text-transform: uppercase;
+    margin: 0;
+    text-wrap: balance;
+    letter-spacing: 0;
+  }
+  .sub {
+    font-size: 4.2cqw;
+    line-height: 1.5;
+    margin: 6.2cqw 0 0;
+    font-weight: 400;
+  }
+  .field {
+    margin-top: 5.6cqw;
+    padding: 0 2.8cqw 3.4cqw;
+    border-bottom: 0.35cqw solid var(--paper);
+    font-size: 4.3cqw;
+    color: var(--muted);
+    min-height: 1.4em;
+  }
+  .field + .field { margin-top: 5.2cqw; }
+  .btn {
+    margin-top: 8.2cqw;
+    background: var(--pink);
+    color: #000;
+    border-radius: 1.1cqw;
+    height: 14.2cqw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 6.4cqw;
+    text-transform: uppercase;
+  }
+  .btn span { display: block; }
+</style>
+
+<p class="hint">Clique em qualquer texto para editar.</p>
+
+<main class="banner">
+  <h1 contenteditable="true" spellcheck="false">As datas que movimentam a moda, reunidas em um só lugar.</h1>
+  <p class="sub" contenteditable="true" spellcheck="false">Baixe gratuitamente o calendário e comece a planejar seu próximo ano.</p>
+  <div class="field" contenteditable="true" spellcheck="false">Nome</div>
+  <div class="field" contenteditable="true" spellcheck="false">Email</div>
+  <div class="btn"><span contenteditable="true" spellcheck="false">Fazer download</span></div>
+  <div class="tab"></div>
+</main>
