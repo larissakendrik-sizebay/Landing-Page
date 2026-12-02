@@ -114,6 +114,20 @@
   #rd-form-mnhr520e .iti{display:block;width:100%}
   #rd-form-mnhr520e .iti input{padding-left:56px !important}
   #rd-form-mnhr520e .iti__selected-flag{border-radius:8px 0 0 8px;background:transparent !important}
+  /* telefone: o campo "gruda" na bandeira (sem cantos arredondados do lado da bandeira, sem espaço entre os dois) */
+  #rd-form-mnhr520e input[type=tel]:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]):not([type=button]),
+  #rd-form-mnhr520e .iti input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]):not([type=button]){
+    border-top-left-radius:0 !important;border-bottom-left-radius:0 !important;
+  }
+  #rd-form-mnhr520e .iti__flag-container,
+  #rd-form-mnhr520e .iti__country-container,
+  #rd-form-mnhr520e .iti__selected-flag,
+  #rd-form-mnhr520e .iti__selected-country,
+  #rd-form-mnhr520e *:has(> input[type=tel]) > :not(input):not(script):not(style):not(label),
+  #rd-form-mnhr520e *:has(> input[type=tel]) > :not(input) > :first-child:not(input){
+    border-top-right-radius:0 !important;border-bottom-right-radius:0 !important;margin-right:0 !important;
+  }
+  #rd-form-mnhr520e *:has(> input[type=tel]){gap:0 !important;column-gap:0 !important}
   #rd-form-mnhr520e .iti__country-list{color:var(--f-text,#07385a);border-radius:12px;border:0;box-shadow:0 16px 40px rgba(4,42,68,.3)}
   /* erro */
   #rd-form-mnhr520e [aria-invalid="true"],
