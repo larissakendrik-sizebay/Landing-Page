@@ -140,7 +140,8 @@ Padrão do bloco `rd-duvidas-uol.html`:
 
 ### Botões que levam ao formulário
 - Todo botão "Quero testar grátis" dos blocos leva ao **formulário nativo da página**, de ID **`#rd-box-mnhrcpmi`** (classe `.rd-box`). O clique faz rolagem suave até ele (centralizado; se o formulário for mais alto que a tela, alinha perto do topo com 24px de folga). Se o ID não existir, o botão volta ao topo da página.
-- Blocos com botão hoje: Benefícios (`rd-beneficios-uol.html`) e Final (`rd-final-uol.html`).
+- Blocos com botão hoje: Hero (`rd-hero-uol.html`), Benefícios (`rd-beneficios-uol.html`) e Final (`rd-final-uol.html`). O botão do formulário (envio) segue o mesmo padrão visual.
+- **Padrão de todos os botões:** fundo Rosa 300 `#dfaac3`, texto Azul 900 `#07385a`, pill, Outfit 700 maiúsculo, letter-spacing .1em, seta SVG 22px; hover: sobe 3px, brilho 1,05, sombra `0 12px 28px rgba(2,22,36,.35)` e seta anda 5px.
 - O botão é um `<a href="#rd-box-mnhrcpmi">` (funciona como âncora mesmo sem JavaScript).
 
 ### Formulário nativo do RD
@@ -148,6 +149,9 @@ Padrão do bloco `rd-duvidas-uol.html`:
 - Visual do Figma: painel Azul 700 (r32, padding 44), rótulos brancos Medium 14, campos brancos de 38px (r8), checkbox branco com borda Azul 500, textos de privacidade 12px, links Ciano 100 e botão Rosa 300 pill com seta. Cores em variáveis `--f-*` no topo.
 - Foco com anel Azul 300; erro em Rosa 200; campos simples em 2 colunas (1 coluna no mobile, campos de 44px e fonte 16px para o iPhone não dar zoom).
 - Usa `!important` onde o RD aplica estilo inline, e seletores com ID para vencer o estilo global dos botões `rd-button-*`.
+- **Telefone (validado no RD):** o campo de telefone fica *colado* na bandeira. O input não tem cantos arredondados do lado esquerdo, o quadrado da bandeira não tem arredondamento do lado direito e o espaço entre os dois é zero (`gap:0`, `margin-right:0`). A regra do input repete a cadeia `:not([type=...])` do campo comum para ter especificidade maior que o estilo base; cobre `input[type=tel]` e `.iti input` (intl-tel-input).
+- **Botão de envio:** tamanho responsivo por `clamp()` na própria regra base (altura 46–66px, fonte 14,5–18px), sem depender só do `@media`, porque o elemento do botão no RD muda de formato (`a#rd-button-…`, `button`, `a` dentro de caixa). O hover usa a propriedade `translate`, para não ser anulado por nenhum `transform` do RD, e vale também se o hover cair na caixa em volta do botão.
+- **Entrada animada:** pequeno script no fim do mesmo bloco esconde a caixa só depois de armada, anima ao entrar na tela (caixa sobe, campos entram em sequência) e **remove todas as classes no fim**, para hover e foco voltarem ao normal. Espera até 10 s o RD montar o formulário. Sem JavaScript ou com "reduzir movimento", o formulário aparece normal.
 
 ### Botões do RD
 - Estilizados por seletor geral nos IDs `rd-button-*` (inclusive os criados depois), mais a classe `sbz-btn` para botões fora do RD.
