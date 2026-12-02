@@ -11,6 +11,7 @@ Este arquivo é vivo: novas diretrizes entram aqui.
 |---|---|---|
 | 1 | `rd-hero-uol.html` | Hero completa de tela inteira: texto, foto das quatro mulheres (PNG transparente do RD) e botão que leva ao formulário (que agora fica abaixo da hero) |
 | 1a | `rd-hero-texto.html` | Texto (logos, pill, título e texto, sem botão) ao lado do formulário, quando o formulário fica na hero (parcial) |
+| 1c | `rd-hero-texto-botao.html` | Hero com imagem: só o texto (logos, título, texto e botão para o formulário); a foto é outro bloco |
 | 1b | `rd-formulario-texto.html` | Texto ao lado do formulário nativo, logo abaixo da hero (parcial: logos, título e texto) |
 | 2 | `rd-logos-uol.html` | Faixa de logos de clientes |
 | 3 | `rd-plataforma-uol.html` | Plataforma: pill, título, segmentos e 3 cards com foto |
@@ -207,3 +208,5 @@ Padrão do bloco `rd-duvidas-uol.html`:
 ## 8. Diretrizes a incluir (pendentes)
 
 - _Novas diretrizes passadas pela Larissa entram aqui._
+
+> Logo da hero: agora é **Sizebay | Loja Virt UOL** (SVG colorido de 318,5 x 42,3, vindo do Figma; largura máxima 319px, mobile 240px). Já aplicada em `rd-hero-texto.html`, `rd-hero-texto-botao.html` e `rd-hero-uol.html`.
