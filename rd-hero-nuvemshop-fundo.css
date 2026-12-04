@@ -1,11 +1,11 @@
 /* ===== 1 · Hero Sizebay × Nuvemshop — FUNDO (gradiente) =====
    Colar na EDIÇÃO AVANÇADA (CSS) da seção #rd-section-mnhr3s8z do RD Station.
    Texto + animações ficam no bloco HTML (rd-hero-nuvemshop.html); o formulário é o nativo do RD.
-   Ajustes rápidos: --sbz-pad-y (respiro vertical) e --sbz-min (altura mínima no desktop). */
+   Ajustes rápidos: --sbz-pad-y (respiro vertical) e --sbz-min (altura mínima no desktop, hoje 0 = altura do formulário). */
 
 #rd-section-mnhr3s8z{
-  --sbz-pad-y:90px;
-  --sbz-min:900px;
+  --sbz-pad-y:96px;
+  --sbz-min:0px;           /* altura = conteúdo (formulário) + respiro; suba aqui se quiser um hero mais alto */
   position:relative !important;
   isolation:isolate;
   overflow:hidden;
