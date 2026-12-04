@@ -102,6 +102,7 @@ Estas regras não mudam de página para página. Aplicar **sempre**, sem o usuá
 
 ### Animações e hovers
 - Hover que **move ou dá sombra** (tag, logos, botões, cards) tem que ter **folga ao redor** e `overflow:visible` nos pais — **nunca cortar**. Se cortar, corrigir o corte, não remover o hover.
+- **Fundo em gradiente:** manchas se movem sozinhas, cada uma em ritmo/direção diferente (ciclos de 11–21 s, deslocamento de 5–8%), via variáveis `--bx/--by` animadas por script.
 - **Gradientes animados** (anel do formulário, contorno de tags): rotação via script (variável `--sbz-a`), ciclo de 3–4 s, cores contrastadas o bastante para **dar para ver o movimento**.
 - Sempre `prefers-reduced-motion`.
 

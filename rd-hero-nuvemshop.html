@@ -206,6 +206,15 @@
       var box=document.getElementById('rd-box-mnhrcpmi');
       if(box)box.style.setProperty('--sbz-a',(((t-t0)/4000)%1*360).toFixed(1)+'deg');
       if(pill)pill.style.setProperty('--sbz-a',(((t-t0)/3500)%1*360).toFixed(1)+'deg');
+      /* fundo: cada mancha anda em uma direção/ritmo diferente (deslocamento em % da seção) */
+      var sec=document.getElementById('rd-section-mnhr3s8z'),s=(t-t0)/1000;
+      if(sec){
+        var A=[[7,6,13,17],[6,8,16,12],[8,5,19,14],[7,7,15,21],[6,5,18,11]];
+        for(var i=0;i<5;i++){
+          sec.style.setProperty('--bx'+(i+1),(Math.sin(s/A[i][2]*6.283+i)*A[i][0]).toFixed(2)+'%');
+          sec.style.setProperty('--by'+(i+1),(Math.cos(s/A[i][3]*6.283+i*2)*A[i][1]).toFixed(2)+'%');
+        }
+      }
       requestAnimationFrame(spin);
     })(t0);
   }
