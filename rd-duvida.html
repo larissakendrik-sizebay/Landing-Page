@@ -213,6 +213,7 @@
       imgs=[].slice.call(root.querySelectorAll('.sbz-dv__img')),
       view=root.querySelector('.sbz-dv__view'),panel=root.querySelector('.sbz-dv__panel'),
       cur=0,timer=null,paused=false,inView=false;
+  var px=-1,py=-1;document.addEventListener('mousemove',function(e){px=e.clientX;py=e.clientY},true);
   imgs.forEach(function(im,i){im.src=IMGS[i]});
   var mq=window.matchMedia?matchMedia('(max-width:1023px)'):{matches:false};
   function place(){                                   /* mobile: a imagem fica dentro do item ativo; desktop: no quadro da direita */
@@ -227,7 +228,11 @@
   }
   items.forEach(function(it,i){
     it.addEventListener('click',function(){set(i,true)});
-    it.addEventListener('mouseenter',function(){if(!mq.matches){paused=true;set(i,false)}});
+    it.addEventListener('mouseenter',function(e){
+      var still=(e.clientX===px&&e.clientY===py);px=e.clientX;py=e.clientY;
+      if(mq.matches)return;paused=true;
+      if(!still)set(i,false);                          /* rolagem da página/roda movendo o conteúdo sob o mouse parado não troca o item */
+    });
     it.addEventListener('mouseleave',function(){paused=false});
     it.addEventListener('keydown',function(e){
       if(e.key==='Enter'||e.key===' '){e.preventDefault();set(i,true)}
@@ -235,6 +240,21 @@
       else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();var p=(i+items.length-1)%items.length;items[p].focus();set(p,true)}
     });
   });
+  /* roda do mouse sobre o painel troca o item (desktop). No primeiro/último item a rolagem segue para a página normalmente. */
+  var wheelLock=0,acc=0;
+  panel.addEventListener('wheel',function(e){
+    if(mq.matches||e.ctrlKey)return;
+    var d=e.deltaY;if(!d)return;
+    var n=cur+(d>0?1:-1);
+    if(n<0||n>=items.length){acc=0;return}          /* nas pontas: deixa a página rolar */
+    e.preventDefault();
+    var now=Date.now();
+    if(now<wheelLock)return;                         /* uma troca por "gesto" (evita pular vários itens) */
+    acc+=d;
+    if(Math.abs(acc)<30)return;
+    acc=0;wheelLock=now+650;
+    set(n,true);
+  },{passive:false});
   if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place);
   place();
   /* troca sozinho a cada 6 s no desktop, enquanto o bloco está na tela e o mouse não está em cima */

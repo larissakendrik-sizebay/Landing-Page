@@ -1540,6 +1540,7 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
       imgs=[].slice.call(root.querySelectorAll(&#x27;.sbz-dv__img&#x27;)),
       view=root.querySelector(&#x27;.sbz-dv__view&#x27;),panel=root.querySelector(&#x27;.sbz-dv__panel&#x27;),
       cur=0,timer=null,paused=false,inView=false;
+  var px=-1,py=-1;document.addEventListener(&#x27;mousemove&#x27;,function(e){px=e.clientX;py=e.clientY},true);
   imgs.forEach(function(im,i){im.src=IMGS[i]});
   var mq=window.matchMedia?matchMedia(&#x27;(max-width:1023px)&#x27;):{matches:false};
   function place(){                                   /* mobile: a imagem fica dentro do item ativo; desktop: no quadro da direita */
@@ -1554,7 +1555,11 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   }
   items.forEach(function(it,i){
     it.addEventListener(&#x27;click&#x27;,function(){set(i,true)});
-    it.addEventListener(&#x27;mouseenter&#x27;,function(){if(!mq.matches){paused=true;set(i,false)}});
+    it.addEventListener(&#x27;mouseenter&#x27;,function(e){
+      var still=(e.clientX===px&amp;&amp;e.clientY===py);px=e.clientX;py=e.clientY;
+      if(mq.matches)return;paused=true;
+      if(!still)set(i,false);                          /* rolagem da página/roda movendo o conteúdo sob o mouse parado não troca o item */
+    });
     it.addEventListener(&#x27;mouseleave&#x27;,function(){paused=false});
     it.addEventListener(&#x27;keydown&#x27;,function(e){
       if(e.key===&#x27;Enter&#x27;||e.key===&#x27; &#x27;){e.preventDefault();set(i,true)}
@@ -1562,6 +1567,21 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
       else if(e.key===&#x27;ArrowUp&#x27;||e.key===&#x27;ArrowLeft&#x27;){e.preventDefault();var p=(i+items.length-1)%items.length;items[p].focus();set(p,true)}
     });
   });
+  /* roda do mouse sobre o painel troca o item (desktop). No primeiro/último item a rolagem segue para a página normalmente. */
+  var wheelLock=0,acc=0;
+  panel.addEventListener(&#x27;wheel&#x27;,function(e){
+    if(mq.matches||e.ctrlKey)return;
+    var d=e.deltaY;if(!d)return;
+    var n=cur+(d&gt;0?1:-1);
+    if(n&lt;0||n&gt;=items.length){acc=0;return}          /* nas pontas: deixa a página rolar */
+    e.preventDefault();
+    var now=Date.now();
+    if(now&lt;wheelLock)return;                         /* uma troca por &quot;gesto&quot; (evita pular vários itens) */
+    acc+=d;
+    if(Math.abs(acc)&lt;30)return;
+    acc=0;wheelLock=now+650;
+    set(n,true);
+  },{passive:false});
   if(mq.addEventListener)mq.addEventListener(&#x27;change&#x27;,place);else if(mq.addListener)mq.addListener(place);
   place();
   /* troca sozinho a cada 6 s no desktop, enquanto o bloco está na tela e o mouse não está em cima */
