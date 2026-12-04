@@ -90,9 +90,8 @@
   box-sizing:border-box !important;
   border:16px solid transparent !important;            /* anel em gradiente */
   background:linear-gradient(#fff,#fff) padding-box,
-             linear-gradient(135deg,#F59CC0 0%,#A98BF0 25%,#4FA3EA 50%,#A98BF0 75%,#F59CC0 100%) border-box !important;
-  background-size:100% 100%,300% 300% !important;
-  animation:sbz-form-in .8s .35s cubic-bezier(.2,.7,.2,1) both, sbz-ring 8s ease-in-out infinite alternate;
+             conic-gradient(from var(--sbz-a),#F59CC0,#A98BF0,#4FA3EA,#A98BF0,#F59CC0) border-box !important;
+  animation:sbz-form-in .8s .35s cubic-bezier(.2,.7,.2,1) both, sbz-spin 7s linear infinite;
   border-radius:48px !important;
   padding:30px !important;
   box-shadow:0 24px 60px rgba(110,90,200,.18) !important;
@@ -138,23 +137,33 @@
   border-color:#4FA3EA !important;
   box-shadow:0 0 0 4px rgba(79,163,234,.18) !important;
 }
-/* telefone com bandeira (intl-tel-input): bandeira dentro do campo e alinhada com o número */
-#rd-box-mnhrcpmi .iti{position:relative !important;display:block !important;width:100% !important}
-#rd-box-mnhrcpmi .iti input,
-#rd-box-mnhrcpmi .iti input[type=tel],
-#rd-box-mnhrcpmi .iti input[type=text]{margin:0 !important;padding-left:62px !important}
+/* telefone com bandeira (intl-tel-input): o próprio .iti vira a caixa do campo e centraliza
+   bandeira + seta + número na mesma linha (alinhados ao meio) */
+#rd-box-mnhrcpmi .iti{
+  display:flex !important;align-items:center !important;
+  position:relative !important;width:100% !important;height:46px !important;box-sizing:border-box !important;
+  background:#fff !important;border:1.5px solid #ECE8F8 !important;border-radius:16px !important;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+#rd-box-mnhrcpmi .iti:focus-within{border-color:#4FA3EA !important;box-shadow:0 0 0 4px rgba(79,163,234,.18) !important}
 #rd-box-mnhrcpmi .iti__flag-container,
 #rd-box-mnhrcpmi .iti__country-container{
-  position:absolute !important;top:0 !important;bottom:0 !important;left:0 !important;right:auto !important;
-  display:flex !important;align-items:center !important;padding:0 !important;margin:0 !important;
+  position:static !important;flex:none !important;
+  display:flex !important;align-items:center !important;align-self:stretch !important;
+  height:auto !important;padding:0 !important;margin:0 !important;
 }
 #rd-box-mnhrcpmi .iti__selected-flag,
 #rd-box-mnhrcpmi .iti__selected-country{
   display:flex !important;align-items:center !important;gap:6px;
-  height:100% !important;padding:0 8px 0 16px !important;background:transparent !important;
+  height:100% !important;padding:0 6px 0 16px !important;background:transparent !important;
 }
-#rd-box-mnhrcpmi .iti__flag{margin:0 !important}
+#rd-box-mnhrcpmi .iti__flag{margin:0 !important;align-self:center !important}
 #rd-box-mnhrcpmi .iti__arrow{margin:0 !important;border-top-color:#6F7782 !important}
+#rd-box-mnhrcpmi .iti input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=hidden]){
+  flex:1 1 auto !important;min-width:0;width:auto !important;height:100% !important;
+  margin:0 !important;padding:0 16px 0 8px !important;
+  border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;
+}
 /* checkbox */
 #rd-box-mnhrcpmi input[type=checkbox]{
   width:18px;height:18px;margin-right:8px;accent-color:#2f82bc;vertical-align:middle;
@@ -185,8 +194,9 @@
 
 /* entrada suave do formulário */
 @keyframes sbz-form-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-/* o gradiente do anel se move bem de leve */
-@keyframes sbz-ring{from{background-position:0 0,0% 0%}to{background-position:0 0,100% 100%}}
+/* o gradiente do anel gira devagar ao redor do formulário */
+@property --sbz-a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes sbz-spin{to{--sbz-a:360deg}}
 @media (prefers-reduced-motion:reduce){#rd-box-mnhrcpmi{animation:none !important}}
 
 @media (max-width:640px){
