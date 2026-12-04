@@ -7,6 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
+  /* antes do JS rodar, os itens de entrada já ficam escondidos (sem "pisca"); se o JS falhar, aparecem sozinhos em 4 s */
+  @keyframes sbz-fs{to{opacity:1;transform:none}}
   .sbz-fx{
     --ink:#222222;--body:#434a50;--accent:#2f82bc;--soft:#EAF5FF;--line:#ECE8F8;
     position:relative;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
@@ -70,7 +72,7 @@
 
   /* animações: entrada em sequência (só com JS; sem JS tudo visível) */
   .sbz-fx.is-ready .sbz-rise{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease;transition-delay:calc(var(--i,0) * .1s)}
-  .sbz-fx.is-ready:not(.is-in) .sbz-rise{opacity:0;transform:translateY(26px)}
+  .sbz-fx:not(.is-in) .sbz-rise{opacity:0;transform:translateY(26px);animation:sbz-fs .01s 4s forwards}
   .sbz-fx.is-in .sbz-rise:hover{transition-delay:0s}
 
   @media (max-width:1023px){

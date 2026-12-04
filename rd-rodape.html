@@ -2,6 +2,8 @@
   O fundo #222222 é aplicado pelo próprio bloco na seção do RD.
 -->
 <style>
+  /* antes do JS rodar, os itens de entrada já ficam escondidos (sem "pisca"); se o JS falhar, aparecem sozinhos em 4 s */
+  @keyframes sbz-fs{to{opacity:1;transform:none}}
   /* fundo da seção já no carregamento (sem esperar o JS) */
   section:has(.sbz-ft){background:#222222 !important;padding-top:0 !important;padding-bottom:0 !important;margin-top:0 !important;margin-bottom:0 !important;overflow:hidden !important}
   .sbz-ft{
@@ -15,7 +17,7 @@
   .sbz-ft__nuv{width:136px !important}
   .sbz-ft__sep{width:1px;height:18px;background:rgba(255,255,255,.4);flex:none}
   .sbz-ft.is-ready .sbz-fade{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * .12s)}
-  .sbz-ft.is-ready:not(.is-in) .sbz-fade{opacity:0;transform:translateY(10px)}
+  .sbz-ft:not(.is-in) .sbz-fade{opacity:0;transform:translateY(10px);animation:sbz-fs .01s 4s forwards}
   @media (max-width:520px){
     .sbz-ft{gap:16px;padding:18px 24px}
     .sbz-ft__siz{width:62px !important}.sbz-ft__nuv{width:112px !important}

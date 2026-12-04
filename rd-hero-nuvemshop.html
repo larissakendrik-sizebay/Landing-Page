@@ -8,6 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
+  /* antes do JS rodar, os itens de entrada já ficam escondidos (sem "pisca"); se o JS falhar, aparecem sozinhos em 4 s */
+  @keyframes sbz-fs{to{opacity:1;transform:none}}
   /* formulário do RD: fica invisível até o CSS e os campos estarem prontos (evita o "pisca" desconfigurado); se algo falhar, aparece sozinho em 4 s */
   #rd-box-mnhrcpmi:not(.sbz-form-ready){opacity:0;animation:sbz-form-show .5s ease 4s forwards}
   #rd-box-mnhrcpmi.sbz-form-ready{opacity:1;transition:opacity .5s ease}
@@ -85,7 +87,7 @@
     transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);
     transition-delay:calc(var(--i,0) * .12s);
   }
-  .sbz-hero.is-ready:not(.is-in) .sbz-rise{opacity:0;transform:translateY(22px)}
+  .sbz-hero:not(.is-in) .sbz-rise{opacity:0;transform:translateY(22px);animation:sbz-fs .01s 4s forwards}
 
   /* o contorno em gradiente da tag se move devagar */
 

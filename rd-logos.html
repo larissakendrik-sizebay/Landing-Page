@@ -4,6 +4,8 @@
   no sistema, a faixa fica parada e rolável.
 -->
 <style>
+  /* antes do JS rodar, os itens de entrada já ficam escondidos (sem "pisca"); se o JS falhar, aparecem sozinhos em 4 s */
+  @keyframes sbz-fs{to{opacity:1;transform:none}}
   .sbz-logos{
     --gap:62px;
     --ink:#434a50;
@@ -54,7 +56,7 @@
 
   /* entrada: logos aparecem em sequência (só com JS; sem JS tudo visível) */
   .sbz-logos.is-ready .sbz-rise{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),color .25s ease;transition-delay:calc(var(--i,0) * .08s)}
-  .sbz-logos.is-ready:not(.is-in) .sbz-rise{opacity:0;transform:translateY(16px)}
+  .sbz-logos:not(.is-in) .sbz-rise{opacity:0;transform:translateY(16px);animation:sbz-fs .01s 4s forwards}
   .sbz-logos.is-in .sbz-rise:hover{transition-delay:0s}
 
   @media (max-width:1023px){.sbz-logos{--gap:48px;--scale:.85}}

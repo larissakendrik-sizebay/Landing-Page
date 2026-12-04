@@ -8,6 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
+  /* antes do JS rodar, os itens de entrada já ficam escondidos (sem "pisca"); se o JS falhar, aparecem sozinhos em 4 s */
+  @keyframes sbz-fs{to{opacity:1;transform:none}}
   .sbz-vd{
     --ink:#222222;--body:#434a50;--accent:#2f82bc;--soft:#EAF5FF;--line:#ECE8F8;
     position:relative;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
@@ -64,7 +66,7 @@
 
   /* animações de entrada (só com JS; sem JS tudo visível) */
   .sbz-vd.is-ready .sbz-rise{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease;transition-delay:calc(var(--i,0) * .1s)}
-  .sbz-vd.is-ready:not(.is-in) .sbz-rise{opacity:0;transform:translateY(26px)}
+  .sbz-vd:not(.is-in) .sbz-rise{opacity:0;transform:translateY(26px);animation:sbz-fs .01s 4s forwards}
   .sbz-vd.is-done .sbz-rise{transition-delay:0s !important}
 
   @media (max-width:1023px){
