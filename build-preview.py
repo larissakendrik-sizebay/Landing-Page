@@ -14,6 +14,7 @@ BLOCOS = [
   ("3 · Plataforma", "rd-section-plat", None, "rd-plataforma.html", None),
   ("4 · Plataforma faixa", "rd-section-mx9cc20d", "rd-plataforma-faixa-fundo.css", "rd-plataforma-faixa.html", None),   # sem coluna extra: bloco em largura total
   ("5 · Ciência", "rd-section-ciencia", None, "rd-ciencia.html", None),
+  ("6 · Dúvida", "rd-section-duvida", None, "rd-duvida.html", None),
 ]
 def pagina(b):
     _, sid, css, htm, extra = b
@@ -40,6 +41,7 @@ iframe{{display:block;width:100%;height:var(--h,960px);border:0}}
 .b:nth-of-type(3) iframe{{height:var(--h3,780px) !important}}
 .b:nth-of-type(4) iframe{{height:1200px !important}}
 .b:nth-of-type(5) iframe{{height:1000px !important}}
+.b:nth-of-type(6) iframe{{height:1200px !important}}
 </style></head><body>
 <div class="bar"><b>Preview</b><button id="d" class="on">Desktop</button><button id="t">Tablet</button><button id="m">Mobile</button></div>
 {frames}
