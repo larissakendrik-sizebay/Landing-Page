@@ -1584,17 +1584,25 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   });
   /* roda do mouse sobre o painel troca o item (desktop). No primeiro/último item a rolagem segue para a página normalmente.
      Escuta na janela (fase de captura) e confere se o mouse está sobre o painel: assim funciona mesmo com camadas/caixas do RD por cima. */
-  var wheelLock=0,acc=0;
+  var wheelLock=0,acc=0,snapUntil=0;
+  function zone(){                                    /* painel perto do centro da tela: &quot;prende&quot; a página enquanto os itens avançam */
+    var r=panel.getBoundingClientRect(),vh=window.innerHeight||document.documentElement.clientHeight,c=r.top+r.height/2;
+    return Math.abs(c-vh/2)&lt;vh*.34&amp;&amp;r.top&lt;vh*.65&amp;&amp;r.bottom&gt;vh*.35;
+  }
   function onWheel(e){
     if(mq.matches||e.ctrlKey)return;
-    var r=panel.getBoundingClientRect();
-    if(e.clientX&lt;r.left||e.clientX&gt;r.right||e.clientY&lt;r.top||e.clientY&gt;r.bottom){acc=0;return}
     var d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);   /* normaliza linhas/páginas para pixels */
     if(!d)return;
     var n=cur+(d&gt;0?1:-1);
     if(n&lt;0||n&gt;=items.length){acc=0;return}          /* nas pontas: deixa a página rolar */
-    e.preventDefault();
-    var now=Date.now();
+    var r=panel.getBoundingClientRect(),over=e.clientX&gt;=r.left&amp;&amp;e.clientX&lt;=r.right&amp;&amp;e.clientY&gt;=r.top&amp;&amp;e.clientY&lt;=r.bottom;
+    if(!over&amp;&amp;!zone()){acc=0;return}
+    e.preventDefault();                              /* a página fica parada enquanto os itens avançam */
+    var now=Date.now(),vh=window.innerHeight||document.documentElement.clientHeight,off=r.top+r.height/2-vh/2;
+    if(now&gt;snapUntil&amp;&amp;Math.abs(off)&gt;6){              /* centraliza o painel na tela uma vez, em suave */
+      snapUntil=now+700;
+      try{window.scrollBy({top:off,behavior:&#x27;smooth&#x27;})}catch(x){window.scrollBy(0,off)}
+    }
     if(now&lt;wheelLock)return;                         /* uma troca por &quot;gesto&quot; (evita pular vários itens) */
     acc+=d;
     if(Math.abs(acc)&lt;20)return;

@@ -256,17 +256,25 @@
   });
   /* roda do mouse sobre o painel troca o item (desktop). No primeiro/último item a rolagem segue para a página normalmente.
      Escuta na janela (fase de captura) e confere se o mouse está sobre o painel: assim funciona mesmo com camadas/caixas do RD por cima. */
-  var wheelLock=0,acc=0;
+  var wheelLock=0,acc=0,snapUntil=0;
+  function zone(){                                    /* painel perto do centro da tela: "prende" a página enquanto os itens avançam */
+    var r=panel.getBoundingClientRect(),vh=window.innerHeight||document.documentElement.clientHeight,c=r.top+r.height/2;
+    return Math.abs(c-vh/2)<vh*.34&&r.top<vh*.65&&r.bottom>vh*.35;
+  }
   function onWheel(e){
     if(mq.matches||e.ctrlKey)return;
-    var r=panel.getBoundingClientRect();
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){acc=0;return}
     var d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);   /* normaliza linhas/páginas para pixels */
     if(!d)return;
     var n=cur+(d>0?1:-1);
     if(n<0||n>=items.length){acc=0;return}          /* nas pontas: deixa a página rolar */
-    e.preventDefault();
-    var now=Date.now();
+    var r=panel.getBoundingClientRect(),over=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+    if(!over&&!zone()){acc=0;return}
+    e.preventDefault();                              /* a página fica parada enquanto os itens avançam */
+    var now=Date.now(),vh=window.innerHeight||document.documentElement.clientHeight,off=r.top+r.height/2-vh/2;
+    if(now>snapUntil&&Math.abs(off)>6){              /* centraliza o painel na tela uma vez, em suave */
+      snapUntil=now+700;
+      try{window.scrollBy({top:off,behavior:'smooth'})}catch(x){window.scrollBy(0,off)}
+    }
     if(now<wheelLock)return;                         /* uma troca por "gesto" (evita pular vários itens) */
     acc+=d;
     if(Math.abs(acc)<20)return;
