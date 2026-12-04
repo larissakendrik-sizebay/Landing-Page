@@ -364,14 +364,14 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
 
   /* ---------- tablet ---------- */
   @media (max-width:1023px){
-        .sbz-hero{padding:0 24px}                 /* respiro lateral igual ao do formulário */
+    .sbz-hero{padding:0 var(--sbz-pr,24px) 0 var(--sbz-pl,24px)}   /* respiro lateral = bordas do formulário (medido pelo script) */
     .sbz-hero__inner{max-width:640px;gap:44px}
     .sbz-hero__title{font-size:38px;max-width:none}
   }
 
   /* ---------- mobile ---------- */
   @media (max-width:640px){
-    .sbz-hero{padding:0 24px 24px}
+    .sbz-hero{padding:0 var(--sbz-pr,24px) 24px var(--sbz-pl,24px)}
     .sbz-hero__inner{gap:32px}
     .sbz-hero__logos{height:26px}
     .sbz-hero__text{gap:20px}
@@ -439,7 +439,13 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     var box=document.getElementById(&#x27;rd-box-mnhrcpmi&#x27;);
     if(!box||!inner)return;
     var r=inner.getBoundingClientRect(),f=box.getBoundingClientRect();
-    if(f.left&lt;r.right-8){off=0;h.style.transform=&#x27;&#x27;;return}          /* empilhado (tablet/mobile) */
+    if(f.left&lt;r.right-8){                                              /* empilhado (tablet/mobile): texto alinhado às bordas do formulário */
+      off=0;h.style.transform=&#x27;&#x27;;
+      var hr=h.getBoundingClientRect();
+      h.style.setProperty(&#x27;--sbz-pl&#x27;,Math.max(0,Math.round(f.left-hr.left))+&#x27;px&#x27;);
+      h.style.setProperty(&#x27;--sbz-pr&#x27;,Math.max(0,Math.round(hr.right-f.right))+&#x27;px&#x27;);
+      return}
+    h.style.removeProperty(&#x27;--sbz-pl&#x27;);h.style.removeProperty(&#x27;--sbz-pr&#x27;);
     var d=(f.top+f.height/2)-((r.top-off)+r.height/2);
     off=Math.round(d);
     h.style.transform=&#x27;translateY(&#x27;+off+&#x27;px)&#x27;;
@@ -468,7 +474,9 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     })(t0);
   }
   h.classList.add(&#x27;is-ready&#x27;);
-  requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add(&#x27;is-in&#x27;)})});
+  /* a animação de entrada começa quando o bloco aparece na tela */
+  function go(){h.classList.add(&#x27;is-in&#x27;)}
+  if(&#x27;IntersectionObserver&#x27; in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();io.disconnect()}},{threshold:.15});io.observe(h)}else go();
 })();
 &lt;/script&gt;
 
@@ -660,7 +668,8 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   if(document.fonts&amp;&amp;document.fonts.ready)document.fonts.ready.then(layout);
 
   root.classList.add(&#x27;is-ready&#x27;);
-  requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add(&#x27;is-in&#x27;)})});
+  function go(){root.classList.add(&#x27;is-in&#x27;)}
+  if(&#x27;IntersectionObserver&#x27; in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();io.disconnect()}},{threshold:.15});io.observe(root)}else go();
 })();
 &lt;/script&gt;
 &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section>

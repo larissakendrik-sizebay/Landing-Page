@@ -185,6 +185,7 @@
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 
   root.classList.add('is-ready');
-  requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('is-in')})});
+  function go(){root.classList.add('is-in')}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();io.disconnect()}},{threshold:.15});io.observe(root)}else go();
 })();
 </script>

@@ -108,3 +108,7 @@ Estas regras não mudam de página para página. Aplicar **sempre**, sem o usuá
 
 ### Entrega
 - A cada criação/alteração: gerar o preview (`python3 build-preview.py`), conferir desktop e mobile, commitar e **enviar os arquivos** (`.html` e `.css`) ao usuário.
+
+### Animação de entrada só quando aparece na tela (regra fixa)
+- Toda animação de entrada (`is-in`) dispara via `IntersectionObserver` (threshold ~.15), nunca no carregamento. Sem `IntersectionObserver`, mostra direto.
+- No mobile/tablet empilhado, o texto do hero alinha com as bordas do formulário nativo do RD: o script mede o box e define `--sbz-pl/--sbz-pr`, sem somar margens do RD.
