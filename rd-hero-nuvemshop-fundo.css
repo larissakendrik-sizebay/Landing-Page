@@ -18,6 +18,11 @@
 }
 #rd-section-mnhr3s8z > *{position:relative;z-index:1;width:100%}
 
+/* o bloco de texto (e as caixas do RD ao redor dele) ficam transparentes para o fundo aparecer,
+   e o texto é centralizado verticalmente na altura do formulário */
+#rd-section-mnhr3s8z :has(.sbz-hero){background:transparent !important;background-color:transparent !important;box-shadow:none !important}
+#rd-section-mnhr3s8z :has(> .sbz-hero){display:flex !important;flex-direction:column;justify-content:center}
+
 /* manchas pastel difusas (rosa / azul / roxo) — posições em % do desenho 1920 x 900 */
 #rd-section-mnhr3s8z::before{
   content:"";
