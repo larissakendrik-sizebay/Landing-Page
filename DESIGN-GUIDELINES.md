@@ -80,4 +80,5 @@ suaves, texto grafite. Nada de blocos chapados em azul-marinho.
 
 ## Fluxo de trabalho
 - **Sempre que um HTML for criado ou alterado, enviar o arquivo para o usuário ver** (SendUserFile com o `.html` renderizado), junto com o resumo do que mudou.
+- **Preview:** `python3 build-preview.py` gera `preview.html` (blocos montados, com alternância desktop/tablet/mobile); adicionar cada bloco novo em `BLOCOS`.
 - **Estrutura de cada bloco no RD:** o fundo (gradiente/cores) vai em um arquivo `.css` separado, colado na edição avançada da seção (pelo ID `#rd-section-...`); o bloco HTML leva só o conteúdo + animações. Hero: seção `#rd-section-mnhr3s8z` → `rd-hero-nuvemshop-fundo.css` + `rd-hero-nuvemshop.html`.
