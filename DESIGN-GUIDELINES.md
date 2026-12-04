@@ -1,0 +1,62 @@
+# Landing Page Sizebay × Nuvemshop — Diretrizes de design
+
+Decisões tomadas no Figma (arquivo "Landing-Page", página "Nuvemshop", frame "LP Nuvemshop").
+Use como referência ao passar para HTML (RD Station) e em novos blocos.
+
+## Princípio
+O **hero guia a identidade visual**: base branca, gradiente pastel difuso (rosa, azul, roxo), cards brancos
+suaves, texto grafite. Nada de blocos chapados em azul-marinho.
+
+## Cores
+| Uso | Valor |
+|---|---|
+| Títulos / texto forte (ink) | `#222222` |
+| Texto corrido | `#434a50` |
+| Placeholder de formulário | `#6F7782` |
+| Acento / links / ícones | `#2f82bc` |
+| Superfície sólida de destaque (azul clarinho) | `#EAF5FF` |
+| Card | branco, borda `#ECE8F8` 1.5px, sombra `rgba(110,90,200,.10)` 0 8 24 |
+| Gradiente da marca (bordas, tags, números) | rosa `#F59CC0` → roxo `#A98BF0`/`#B79BF5` → azul `#4FA3EA`/`#7DBBF5` |
+| Gradiente de fundo (blobs) | `#BFE0FA` `#F5B5D0` `#86C2F3` `#B9A6F3` `#F7C1D9`, blur alto (difuso) |
+| Rodapé | `#222222` |
+
+- Nem todo destaque precisa de gradiente: use **cor sólida azul clarinho** (`#EAF5FF`) em painéis (Dúvida, Ciência, faixa CTA, vídeo).
+- Gradiente de fundo só nas áreas principais (hero, plataforma, impacto, CTA final) e sempre **difuso** (blur 140–300, manchas largas).
+- Números grandes (bloco de impacto): gradiente **claro**, nunca saturado.
+- Quando uma cor sólida precisar "puxar" para algo, puxe para o azul clarinho.
+
+## Tipografia (Outfit)
+| Papel | Tamanho | Peso | Altura de linha |
+|---|---|---|---|
+| Título hero / CTA final | 44 | Medium | 120% |
+| Título de seção (H2) | 40 | Medium | 120% |
+| Título de card | 24 | Medium | 130% |
+| Título de item (lista/passos) | 20 | Medium | 130% |
+| Subtítulo de cabeçalho (ao lado do título) | 20 | Regular | 150% |
+| Texto corrido de apoio | 18 | Regular | 150% |
+| Descrição de card/lista/legenda, texto corrido abaixo do título | 16 | Regular | 150% |
+| Números de impacto | 72 | SemiBold | 110% |
+| Rótulo dos números | 18 | SemiBold | 130% |
+| Tags | 14 | Medium | 120% |
+| Chips de segmento | 15 | Medium | 120% |
+| Botão | 17 | SemiBold | 120% |
+| Formulário | 15 (notas 13–14) | — | 130–140% |
+
+- **Alturas de linha sempre em porcentagem** (nunca em pixels/auto).
+- Texto corrido de 20 px é grande demais — 20 só para o subtítulo de cabeçalho (lead). Corrido abaixo de título: 16.
+
+## Raios
+16 (campos/botões retangulares) · 24 (cards internos) · 32 (cards) · 40 (painéis grandes) · 100 (tags, chips, botões pílula).
+
+## Espaçamento
+- Seções: 110 px de respiro vertical (topo/baixo).
+- Tag → título: 24 px. Cabeçalho → conteúdo: 56 px.
+
+## Componentes
+- **Tag (pill):** fundo branco, borda 1.5px em gradiente rosa→roxo→azul, bolinha em gradiente, texto `#2f82bc` 14.
+- **Ícones:** sempre **contorno** (stroke 1.8, `#2f82bc`), nunca preenchidos. Caixa padrão: 72×72, raio 20, `#EAF5FF`, ícone 32.
+- **Botão "Quero testar":** pílula grafite `#222222`, texto branco à esquerda em minúsculas ("Quero testar agora"),
+  círculo branco com seta ↗ à direita (referência "Let's Collaborate"). No formulário ocupa a largura toda;
+  nos demais, largura do conteúdo.
+- **Cards sobre foto (legendas):** brancos opacos (sem vidro), mesma borda/sombra dos cards, ícone padrão.
+- **Formulário do hero:** vidro com anel em gradiente rosa→roxo→azul ao redor; textos em `#222222`.
