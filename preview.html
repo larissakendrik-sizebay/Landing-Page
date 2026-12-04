@@ -113,6 +113,9 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     -webkit-font-smoothing:antialiased;
   }
   .sbz-hero *{box-sizing:border-box}
+  /* zera margens/espaços que o RD aplica nos elementos: o respiro vem só dos &quot;gap&quot; abaixo (igual ao Figma) */
+  .sbz-hero__inner,.sbz-hero__text,
+  .sbz-hero__inner &gt; *,.sbz-hero__text &gt; *{margin:0 !important}
   /* sem fundo: tira qualquer cor das caixas do RD que envolvem este bloco */
   .sbz-hero,
   .sbz-clear,.sbz-clear::before,.sbz-clear::after{

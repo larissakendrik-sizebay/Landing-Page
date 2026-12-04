@@ -18,6 +18,9 @@
     -webkit-font-smoothing:antialiased;
   }
   .sbz-hero *{box-sizing:border-box}
+  /* zera margens/espaços que o RD aplica nos elementos: o respiro vem só dos "gap" abaixo (igual ao Figma) */
+  .sbz-hero__inner,.sbz-hero__text,
+  .sbz-hero__inner > *,.sbz-hero__text > *{margin:0 !important}
   /* sem fundo: tira qualquer cor das caixas do RD que envolvem este bloco */
   .sbz-hero,
   .sbz-clear,.sbz-clear::before,.sbz-clear::after{
