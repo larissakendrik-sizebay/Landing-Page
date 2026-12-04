@@ -180,13 +180,6 @@
   var A=[[7,6,13,17],[6,8,16,12],[8,5,19,14],[7,7,15,21],[6,5,18,11]];
   (function loop(t){
     pill.style.setProperty('--sbz-a',(((t-t0)/3500)%1*360).toFixed(1)+'deg');
-    if(sec){
-      var s=(t-t0)/1000;
-      for(var i=0;i<5;i++){
-        sec.style.setProperty('--bx'+(i+1),(Math.sin(s/A[i][2]*6.283+i)*A[i][0]).toFixed(2)+'%');
-        sec.style.setProperty('--by'+(i+1),(Math.cos(s/A[i][3]*6.283+i*2)*A[i][1]).toFixed(2)+'%');
-      }
-    }
     requestAnimationFrame(loop);
   })(t0);
 })();

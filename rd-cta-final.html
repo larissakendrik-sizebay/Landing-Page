@@ -274,17 +274,5 @@
   rows.forEach(function(r){r.style.setProperty('--f',PRESETS[0].f[+r.getAttribute('data-m')])});
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   sbzWatch(root,function(){if(reduce)return;setInterval(function(){pi=(pi+1)%PRESETS.length;apply(pi)},3400)});
-  /* manchas do gradiente se movendo devagar */
-  if(sec&&!reduce){
-    var A=[[7,6,13,17],[6,8,16,12],[8,5,19,14],[7,7,15,21],[6,5,18,11]],t0=performance.now();
-    (function loop(t){
-      var s=(t-t0)/1000;
-      for(var i=0;i<5;i++){
-        sec.style.setProperty('--bx'+(i+1),(Math.sin(s/A[i][2]*6.283+i)*A[i][0]).toFixed(2)+'%');
-        sec.style.setProperty('--by'+(i+1),(Math.cos(s/A[i][3]*6.283+i*2)*A[i][1]).toFixed(2)+'%');
-      }
-      requestAnimationFrame(loop);
-    })(t0);
-  }
 })();
 </script>

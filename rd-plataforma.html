@@ -158,7 +158,9 @@
         var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.15,rootMargin:'0px 0px -12% 0px'});io.observe(el);
       }else fire();
     }
-  sbzWatch(root,function(){root.classList.add('is-in');setTimeout(function(){root.classList.add('is-done')},1800)});
+  /* espera o layout da página assentar (CSS do hero + formulário) antes de animar: sem travada */
+  function sbzSettle(cb){var t0=Date.now();(function c(){var hs=document.getElementById('rd-section-mnhr3s8z'),b=document.getElementById('rd-box-mnhrcpmi');var ok=!hs||(getComputedStyle(hs).isolation==='isolate'&&(!b||b.classList.contains('sbz-form-ready')));if(ok||Date.now()-t0>2500)cb();else setTimeout(c,60)})()}
+  sbzWatch(root,function(){sbzSettle(function(){root.classList.add('is-in');setTimeout(function(){root.classList.add('is-done')},1800)})});
   /* contorno da tag girando */
   if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){
     var pill=root.querySelector('.sbz-plat__pill'),t0=performance.now();
