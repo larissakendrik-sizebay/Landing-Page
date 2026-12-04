@@ -8,6 +8,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
+  /* formulário do RD: fica invisível até o CSS e os campos estarem prontos (evita o "pisca" desconfigurado); se algo falhar, aparece sozinho em 4 s */
+  #rd-box-mnhrcpmi:not(.sbz-form-ready){opacity:0;animation:sbz-form-show .5s ease 4s forwards}
+  #rd-box-mnhrcpmi.sbz-form-ready{opacity:1;transition:opacity .5s ease}
+  @keyframes sbz-form-show{to{opacity:1}}
+
   .sbz-hero{
     box-sizing:border-box;
     --ink:#222222;
@@ -274,4 +279,18 @@
   sbzWatch(h,function(){h.classList.add('is-in');setTimeout(function(){h.classList.add('is-done')},1800)});
 })();
 </script>
+<script>
+(function(){
+  /* mostra o formulário só quando o CSS da seção já foi aplicado e o RD já montou os campos */
+  var t0=Date.now();
+  (function chk(){
+    var b=document.getElementById('rd-box-mnhrcpmi'),sec=document.getElementById('rd-section-mnhr3s8z');
+    var css=sec&&getComputedStyle(sec).isolation==='isolate';
+    var campos=b&&b.querySelector('input,select');
+    if(b&&css&&campos&&document.readyState!=='loading'){setTimeout(function(){b.classList.add('sbz-form-ready')},120);return}
+    if(Date.now()-t0<6000)setTimeout(chk,80);else if(b)b.classList.add('sbz-form-ready');
+  })();
+})();
+</script>
+
 
