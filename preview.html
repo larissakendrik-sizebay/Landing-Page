@@ -103,8 +103,8 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   box-sizing:border-box !important;
   border:16px solid transparent !important;            /* anel em gradiente */
   background:linear-gradient(#fff,#fff) padding-box,
-             conic-gradient(from var(--sbz-a),#F59CC0,#A98BF0,#4FA3EA,#A98BF0,#F59CC0) border-box !important;
-  animation:sbz-form-in .8s .35s cubic-bezier(.2,.7,.2,1) both, sbz-spin 7s linear infinite;
+             conic-gradient(from var(--sbz-a,0deg),#F59CC0,#A98BF0,#4FA3EA,#A98BF0,#F59CC0) border-box !important;
+  animation:sbz-form-in .8s .35s cubic-bezier(.2,.7,.2,1) both;
   border-radius:48px !important;
   padding:30px !important;
   box-shadow:0 24px 60px rgba(110,90,200,.18) !important;
@@ -207,9 +207,7 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
 
 /* entrada suave do formulário */
 @keyframes sbz-form-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-/* o gradiente do anel gira devagar ao redor do formulário */
-@property --sbz-a{syntax:&#x27;&lt;angle&gt;&#x27;;initial-value:0deg;inherits:false}
-@keyframes sbz-spin{to{--sbz-a:360deg}}
+/* o gradiente do anel gira devagar: a rotação (variável --sbz-a) é feita pelo script do bloco HTML do texto */
 @media (prefers-reduced-motion:reduce){#rd-box-mnhrcpmi{animation:none !important}}
 
 @media (max-width:640px){
@@ -269,8 +267,7 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     border:1.5px solid transparent;
     border-radius:100px;
     background:linear-gradient(#fff,#fff) padding-box,
-               conic-gradient(from var(--sbz-a),#F59CC0,#A98BF0,#4FA3EA,#A98BF0,#F59CC0) border-box;
-    animation:sbz-stroke 5s linear infinite;
+               conic-gradient(from var(--sbz-a,0deg),#F59CC0,#A98BF0,#4FA3EA,#A98BF0,#F59CC0) border-box;
     font-size:14px;line-height:120%;font-weight:500;color:var(--accent);
   }
   .sbz-hero__pill::before{
@@ -301,8 +298,6 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   .sbz-hero.is-ready:not(.is-in) .sbz-rise{opacity:0;transform:translateY(22px)}
 
   /* o contorno em gradiente da tag se move devagar */
-  @property --sbz-a{syntax:&#x27;&lt;angle&gt;&#x27;;initial-value:0deg;inherits:false}
-  @keyframes sbz-stroke{to{--sbz-a:360deg}}
 
   /* bolinha da tag pulsa */
   @keyframes sbz-pulse{0%{box-shadow:0 0 0 0 rgba(169,139,240,.55)}70%,100%{box-shadow:0 0 0 8px rgba(169,139,240,0)}}
@@ -316,7 +311,7 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   .sbz-hero__sub:hover strong{background-size:100% 2px}
 
   @media (prefers-reduced-motion:reduce){
-    .sbz-hero__pill::before,.sbz-hero__pill{animation:none}
+    .sbz-hero__pill::before{animation:none}
     .sbz-hero.is-ready .sbz-rise{transition:none}
     .sbz-hero.is-ready:not(.is-in) .sbz-rise{opacity:1;transform:none}
   }
@@ -391,6 +386,16 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   while(c&amp;&amp;c!==document.body&amp;&amp;!/^rd-section/.test(c.id||&#x27;&#x27;)){
     if(c.parentElement&amp;&amp;c.parentElement.children.length&gt;1){c.style.setProperty(&#x27;align-self&#x27;,&#x27;center&#x27;,&#x27;important&#x27;);break}
     c=c.parentElement;
+  }
+  /* gira o gradiente do anel do formulário e o contorno da tag (funciona em qualquer navegador) */
+  if(!(window.matchMedia&amp;&amp;matchMedia(&#x27;(prefers-reduced-motion:reduce)&#x27;).matches)){
+    var pill=h.querySelector(&#x27;.sbz-hero__pill&#x27;),t0=performance.now();
+    (function spin(t){
+      var box=document.getElementById(&#x27;rd-box-mnhrcpmi&#x27;);
+      if(box)box.style.setProperty(&#x27;--sbz-a&#x27;,(((t-t0)/7000)%1*360).toFixed(1)+&#x27;deg&#x27;);
+      if(pill)pill.style.setProperty(&#x27;--sbz-a&#x27;,(((t-t0)/5000)%1*360).toFixed(1)+&#x27;deg&#x27;);
+      requestAnimationFrame(spin);
+    })(t0);
   }
   h.classList.add(&#x27;is-ready&#x27;);
   requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add(&#x27;is-in&#x27;)})});
