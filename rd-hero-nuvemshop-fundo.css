@@ -4,19 +4,22 @@
    Ajustes rápidos: --sbz-pad-y (respiro vertical) e --sbz-min (altura mínima no desktop, hoje 0 = altura do formulário). */
 
 #rd-section-mnhr3s8z{
-  --sbz-pad-y:96px;
+  --sbz-pad-y:56px;
   --sbz-min:0px;           /* altura = conteúdo (formulário) + respiro; suba aqui se quiser um hero mais alto */
   position:relative !important;
   isolation:isolate;
   overflow:hidden;
   background:#fff !important;
-  min-height:var(--sbz-min);
+  min-height:var(--sbz-min) !important;
+  height:auto !important;
   padding-top:var(--sbz-pad-y) !important;
   padding-bottom:var(--sbz-pad-y) !important;
   display:flex;
   align-items:center;
 }
-#rd-section-mnhr3s8z > *{position:relative;z-index:1;width:100%}
+/* zera alturas e respiros internos do RD dentro da seção: quem manda no respiro é --sbz-pad-y */
+#rd-section-mnhr3s8z > *{position:relative;z-index:1;width:100%;min-height:0 !important;height:auto !important;padding-top:0 !important;padding-bottom:0 !important;margin-top:0 !important;margin-bottom:0 !important}
+#rd-section-mnhr3s8z > * > *{min-height:0 !important}
 
 /* o bloco de texto (e as caixas do RD ao redor dele) ficam transparentes para o fundo aparecer,
    e o texto é centralizado verticalmente na altura do formulário */
