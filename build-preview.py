@@ -49,3 +49,11 @@ set('d','100%','960px');set('t','768px','1300px');set('m','390px','1250px');
 </script></body></html>'''
 (R/"preview.html").write_text(out)
 print("preview.html gerado", len(out)//1024, "KB")
+
+
+# arquivos "completos": CSS do fundo + HTML do bloco juntos (colar tudo em UM bloco HTML do RD)
+for _t, _sid, _css, _htm, _ in BLOCOS:
+    if _css:
+        _out = _htm.replace(".html", "-completo.html")
+        (R/_out).write_text("<style>\n" + (R/_css).read_text() + "\n</style>\n\n" + (R/_htm).read_text())
+        print("gerado", _out)

@@ -116,3 +116,4 @@ Estas regras não mudam de página para página. Aplicar **sempre**, sem o usuá
 ### Entrega: sempre o par completo (regra fixa)
 - Toda vez que um bloco for criado ou alterado, enviar **todos** os arquivos dele, o `.html` e o `.css` do fundo (quando existir), completos, mesmo que só um deles tenha mudado. Nunca mandar só um dos dois.
 - Blocos com CSS: hero (`rd-hero-nuvemshop-fundo.css`, inclui o formulário) e faixa Plataforma (`rd-plataforma-faixa-fundo.css`).
+- Também enviar os arquivos `*-completo.html` (CSS + HTML juntos, gerados pelo `build-preview.py`): o usuário prefere receber tudo junto, num arquivo só por bloco.

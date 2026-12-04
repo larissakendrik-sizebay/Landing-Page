@@ -1,0 +1,232 @@
+<style>
+/* ===== 4 · Plataforma (faixa com chips + 3 cards de imagem) — FUNDO (gradiente) =====
+   Colar na EDIÇÃO AVANÇADA (CSS) da seção do RD Station que contém o bloco rd-plataforma-faixa.html.
+   O respiro vertical (110 px) está dentro do bloco HTML; aqui a seção fica sem padding. */
+
+#rd-section-mx9cc20d{
+  position:relative !important;
+  isolation:isolate;
+  overflow:hidden;
+  background:#fff !important;
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+  min-height:0 !important;
+  height:auto !important;
+}
+#rd-section-mx9cc20d > *{position:relative;z-index:1}
+#rd-section-mx9cc20d .bricks--row,
+#rd-section-mx9cc20d .bricks--column{padding-top:0 !important;padding-bottom:0 !important;margin-top:0 !important;margin-bottom:0 !important;min-height:0 !important}
+
+/* manchas de cor (mesmas do hero), animadas pelo script do bloco via --bx1..5 / --by1..5 */
+#rd-section-mx9cc20d::before{
+  content:"";
+  position:absolute;
+  inset:-8%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 30% 40% at calc(13% + var(--bx1,0%)) calc(7% + var(--by1,0%)),  rgba(191,224,250,.75) 0%, rgba(191,224,250,0) 100%),
+    radial-gradient(ellipse 28% 40% at calc(8% + var(--bx2,0%)) calc(84% + var(--by2,0%)),  rgba(245,181,208,.55) 0%, rgba(245,181,208,0) 100%),
+    radial-gradient(ellipse 33% 44% at calc(65% + var(--bx3,0%)) calc(3% + var(--by3,0%)),  rgba(134,194,243,.50) 0%, rgba(134,194,243,0) 100%),
+    radial-gradient(ellipse 26% 40% at calc(85% + var(--bx4,0%)) calc(74% + var(--by4,0%)), rgba(185,166,243,.50) 0%, rgba(185,166,243,0) 100%),
+    radial-gradient(ellipse 18% 28% at calc(94% + var(--bx5,0%)) calc(1% + var(--by5,0%)),  rgba(247,193,217,.50) 0%, rgba(247,193,217,0) 100%);
+}
+/* fades superior e inferior para o branco (160 px no Figma) */
+#rd-section-mx9cc20d::after{
+  content:"";
+  position:absolute;inset:0;
+  z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 160px),
+    linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 160px);
+}
+
+@media (max-width:1023px){
+  #rd-section-mx9cc20d::before{
+    background:
+      radial-gradient(ellipse 70% 12% at calc(15% + var(--bx1,0%)) calc(4% + var(--by1,0%)),  rgba(191,224,250,.80) 0%, rgba(191,224,250,0) 100%),
+      radial-gradient(ellipse 60% 12% at calc(0% + var(--bx2,0%)) calc(40% + var(--by2,0%)),  rgba(245,181,208,.55) 0%, rgba(245,181,208,0) 100%),
+      radial-gradient(ellipse 70% 12% at calc(90% + var(--bx3,0%)) calc(14% + var(--by3,0%)), rgba(134,194,243,.50) 0%, rgba(134,194,243,0) 100%),
+      radial-gradient(ellipse 60% 14% at calc(100% + var(--bx4,0%)) calc(64% + var(--by4,0%)), rgba(185,166,243,.50) 0%, rgba(185,166,243,0) 100%),
+      radial-gradient(ellipse 60% 12% at calc(20% + var(--bx4,0%)) calc(92% + var(--by4,0%)), rgba(247,193,217,.50) 0%, rgba(247,193,217,0) 100%);
+  }
+  #rd-section-mx9cc20d::after{
+    background:
+      linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 80px),
+      linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 80px);
+  }
+}
+
+</style>
+
+<!-- ===== 4 · Plataforma (faixa: tag + título + chips + 3 cards de imagem) – colar em um bloco HTML do RD Station =====
+  O fundo (gradiente) vai na edição avançada da seção: rd-plataforma-faixa-fundo.css (seção #rd-section-mx9cc20d).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  .sbz-fx{
+    --ink:#222222;--body:#434a50;--accent:#2f82bc;--soft:#EAF5FF;--line:#ECE8F8;
+    position:relative;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+    padding:110px 24px;
+    font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;overflow:visible;
+  }
+  .sbz-fx *{box-sizing:border-box}
+  .sbz-fx__wrap{max-width:1370px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:36px}
+  .sbz-fx h2,.sbz-fx p,.sbz-fx ul{margin:0 !important;padding:0}
+  .sbz-fx__head{display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+
+  .sbz-fx__pill{
+    --sbz-a:0deg;
+    display:inline-flex;align-items:center;gap:8px;padding:8px 18px;
+    border:1.5px solid transparent;border-radius:100px;
+    background:linear-gradient(#fff,#fff) padding-box,
+               conic-gradient(from var(--sbz-a,0deg),#F59CC0 0%,#A98BF0 25%,#4FA3EA 50%,#A98BF0 75%,#F59CC0 100%) border-box;
+    font-size:14px;line-height:120%;font-weight:500;color:var(--accent) !important;
+  }
+  .sbz-fx__pill::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;background:linear-gradient(135deg,#F59CC0,#A98BF0);animation:sbz-fx-pulse 2.4s ease-out infinite}
+  @keyframes sbz-fx-pulse{0%{box-shadow:0 0 0 0 rgba(169,139,240,.55)}70%,100%{box-shadow:0 0 0 8px rgba(169,139,240,0)}}
+  .sbz-fx h2{font-size:40px;line-height:120%;font-weight:500;color:var(--ink) !important;max-width:1000px}
+
+  /* chips de segmento */
+  .sbz-fx__chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:10px !important;margin:-10px !important}
+  .sbz-fx__chip{list-style:none;margin:0;padding:0}
+  .sbz-fx__chip span{
+    display:flex;align-items:center;justify-content:center;height:40px;padding:8px 22px;
+    border:1.5px solid transparent;border-radius:100px;
+    background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#F59CC0,#A98BF0 50%,#4FA3EA) border-box;
+    font-size:15px;line-height:120%;font-weight:500;color:var(--ink);white-space:nowrap;cursor:default;
+    transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,color .25s ease;
+  }
+  .sbz-fx__chip:hover span{transform:translateY(-3px);box-shadow:0 8px 18px rgba(110,90,200,.16);color:var(--accent)}
+
+  /* cards de imagem: o do meio é mais alto; os laterais ficam centralizados (alinhados pelo meio) */
+  .sbz-fx__cards{width:calc(100% + 48px);max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:center;padding:24px;margin:-24px}
+  .sbz-fx__card{
+    position:relative;overflow:hidden;border-radius:32px;background:#dfe3ea;
+    aspect-ratio:443/560;isolation:isolate;
+    transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease;
+  }
+  .sbz-fx__card--mid{aspect-ratio:443/660}
+  .sbz-fx__card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .sbz-fx__card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(60,50,120,.18)}
+  .sbz-fx__card:hover img{transform:scale(1.04)}
+  .sbz-fx__info{
+    position:absolute;left:26px;right:26px;bottom:28px;z-index:1;
+    display:flex;align-items:center;gap:16px;padding:20px;
+    background:#fff;border:1.5px solid var(--line);border-radius:18px;
+    box-shadow:0 8px 24px rgba(110,90,200,.10);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .sbz-fx__card:hover .sbz-fx__info{transform:translateY(-4px)}
+  .sbz-fx__ic{flex:none;width:52px;height:52px;border-radius:14px;background:var(--soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+  .sbz-fx__ic svg{width:32px;height:32px;display:block;overflow:visible}
+  .sbz-fx__info p{font-size:16px;line-height:150%;font-weight:400;color:var(--ink) !important}
+
+  /* animações: entrada em sequência (só com JS; sem JS tudo visível) */
+  .sbz-fx.is-ready .sbz-rise{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease;transition-delay:calc(var(--i,0) * .1s)}
+  .sbz-fx.is-ready:not(.is-in) .sbz-rise{opacity:0;transform:translateY(26px)}
+  .sbz-fx.is-in .sbz-rise:hover{transition-delay:0s}
+
+  @media (max-width:1023px){
+    .sbz-fx{padding:80px 24px}
+    .sbz-fx h2{font-size:34px}
+    .sbz-fx__cards{grid-template-columns:minmax(0,443px);justify-content:center}
+  }
+  @media (max-width:640px){
+    .sbz-fx{padding:56px 24px}
+    .sbz-fx__wrap{gap:28px}
+    .sbz-fx__head{gap:20px}
+    .sbz-fx h2{font-size:28px}
+    .sbz-fx__chips{gap:8px}
+    .sbz-fx__chip span{height:38px;padding:8px 18px;font-size:14px}
+    .sbz-fx__card,.sbz-fx__card--mid{aspect-ratio:4/5;border-radius:28px}
+    .sbz-fx__info{left:16px;right:16px;bottom:16px;padding:14px;gap:12px}
+    .sbz-fx__ic{width:44px;height:44px;border-radius:12px}
+    .sbz-fx__ic svg{width:26px;height:26px}
+    .sbz-fx__info p{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sbz-fx__pill::before{animation:none}
+    .sbz-fx.is-ready .sbz-rise{transition:none}
+    .sbz-fx.is-ready:not(.is-in) .sbz-rise{opacity:1;transform:none}
+  }
+</style>
+
+<section class="sbz-fx" aria-label="Plataforma completa para decisão de compra em moda">
+  <div class="sbz-fx__wrap">
+    <header class="sbz-fx__head">
+      <span class="sbz-fx__pill sbz-rise" style="--i:0">Integre na sua Nuvemshop</span>
+      <h2 class="sbz-rise" style="--i:1">Uma plataforma completa<br>para decisão de compra em moda</h2>
+    </header>
+    <ul class="sbz-fx__chips">
+        <li class="sbz-fx__chip sbz-rise" style="--i:2"><span>Vestuário</span></li>
+        <li class="sbz-fx__chip sbz-rise" style="--i:3"><span>Calçados</span></li>
+        <li class="sbz-fx__chip sbz-rise" style="--i:4"><span>Moda Masculina</span></li>
+        <li class="sbz-fx__chip sbz-rise" style="--i:5"><span>Moda Feminina</span></li>
+        <li class="sbz-fx__chip sbz-rise" style="--i:6"><span>Moda Íntima</span></li>
+        <li class="sbz-fx__chip sbz-rise" style="--i:7"><span>Moda infantil</span></li>
+        <li class="sbz-fx__chip sbz-rise" style="--i:8"><span>Óculos</span></li>
+    </ul>
+    <div class="sbz-fx__cards">
+      <article class="sbz-fx__card sbz-fx__card--side sbz-rise" style="--i:5">
+        <img src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796408504/$3ocamsmq22u" alt="Look em provador com casaco cinza" width="443" height="560" loading="lazy" decoding="async">
+        <div class="sbz-fx__info"><span class="sbz-fx__ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28.4 20.4002C28.6983 20.6975 28.935 21.0508 29.0966 21.4397C29.2581 21.8287 29.3412 22.2457 29.3412 22.6669C29.3412 23.0881 29.2581 23.5051 29.0966 23.894C28.935 24.283 28.6983 24.6363 28.4 24.9336L24.9333 28.4002C24.6361 28.6985 24.2828 28.9353 23.8938 29.0968C23.5049 29.2583 23.0878 29.3414 22.6667 29.3414C22.2455 29.3414 21.8285 29.2583 21.4395 29.0968C21.0506 28.9353 20.6973 28.6985 20.4 28.4002L3.60001 11.6002C3.00075 10.9981 2.66434 10.1831 2.66434 9.33356C2.66434 8.48402 3.00075 7.66906 3.60001 7.06689L7.06668 3.60022C7.66884 3.00097 8.48381 2.66455 9.33334 2.66455C10.1829 2.66455 10.9978 3.00097 11.6 3.60022L28.4 20.4002Z"/><path d="M19.3333 16.6667L22 14"/><path d="M15.3333 12.6667L18 10"/><path d="M11.3333 8.66667L14 6"/><path d="M23.3333 20.6667L26 18"/></svg></span><p>Prova Virtual integrada com Recomendação de tamanho</p></div>
+      </article>
+      <article class="sbz-fx__card sbz-fx__card--mid sbz-rise" style="--i:6">
+        <img src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796408504/$l8fzn9owjn" alt="Modelo com jaqueta de couro e saia xadrez" width="443" height="660" loading="lazy" decoding="async">
+        <div class="sbz-fx__info"><span class="sbz-fx__ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4V28H28"/><path d="M24 22.6667V12"/><path d="M17.3333 22.6665V6.6665"/><path d="M10.6667 22.6665V18.6665"/></svg></span><p>Dashboards em tempo real, integrados ao Google Analytics</p></div>
+      </article>
+      <article class="sbz-fx__card sbz-fx__card--side sbz-rise" style="--i:7">
+        <img src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796408504/$ru1o6k66h" alt="Modelo com jaqueta escura e camisa branca" width="443" height="560" loading="lazy" decoding="async">
+        <div class="sbz-fx__info"><span class="sbz-fx__ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27.1734 4.61317L21.3334 2.6665C21.3334 4.08099 20.7715 5.43755 19.7713 6.43774C18.7711 7.43793 17.4145 7.99984 16.0001 7.99984C14.5856 7.99984 13.229 7.43793 12.2288 6.43774C11.2286 5.43755 10.6667 4.08099 10.6667 2.6665L4.82672 4.61317C4.22323 4.81423 3.71149 5.22439 3.38386 5.76963C3.05623 6.31486 2.93429 6.95926 3.04005 7.5865L3.81339 12.2132C3.86415 12.5264 4.02496 12.8112 4.26691 13.0165C4.50886 13.2218 4.81608 13.3341 5.13339 13.3332H8.00005V26.6665C8.00005 28.1332 9.20005 29.3332 10.6667 29.3332H21.3334C22.0406 29.3332 22.7189 29.0522 23.219 28.5521C23.7191 28.052 24.0001 27.3737 24.0001 26.6665V13.3332H26.8667C27.184 13.3341 27.4913 13.2218 27.7332 13.0165C27.9751 12.8112 28.136 12.5264 28.1867 12.2132L28.9601 7.5865C29.0658 6.95926 28.9439 6.31486 28.6162 5.76963C28.2886 5.22439 27.7769 4.81423 27.1734 4.61317Z"/></svg></span><p>Vitrine Virtual com descoberta e Recomendação de Produtos</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.currentScript.previousElementSibling;
+  if(!root||!root.classList.contains('sbz-fx'))return;
+  /* caixas do RD ao redor: sem fundo, sem espaço vertical e sem cortar hover/sombra */
+  var a=root.parentElement,sec=null;
+  while(a&&a!==document.body){
+    if(/^rd-section/.test(a.id||'')){sec=a;break}
+    a.style.setProperty('background','transparent','important');
+    a.style.setProperty('overflow','visible','important');
+    a.style.setProperty('min-width','0','important');a.style.setProperty('max-width','100%','important');
+    ['padding-top','padding-bottom','margin-top','margin-bottom','min-height'].forEach(function(p){a.style.setProperty(p,'0','important')});
+    a=a.parentElement;
+  }
+  root.classList.add('is-ready');
+  function sbzWatch(el,cb){
+      var done=false,tm,P,fe=null;
+      function fire(){if(done)return;done=true;clearInterval(tm);cb()}
+      try{fe=window.frameElement;P=window.parent;if(fe)void P.innerHeight}catch(e){fe=null}
+      if(fe){  /* prévia do RD dentro de iframe: mede pela janela de fora, senão tudo "já está visível" */
+        tm=setInterval(function(){try{var r=el.getBoundingClientRect(),f=fe.getBoundingClientRect(),t=f.top+r.top,b=f.top+r.bottom;if(b>0&&t<P.innerHeight*.85)fire()}catch(e){fire()}},200);
+      }else if('IntersectionObserver' in window){
+        var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.15,rootMargin:'0px 0px -12% 0px'});io.observe(el);
+      }else fire();
+    }
+  sbzWatch(root,function(){root.classList.add('is-in')});
+  /* tag girando + manchas do fundo da seção se movendo devagar */
+  var pill=root.querySelector('.sbz-fx__pill'),t0=performance.now();
+  var A=[[7,6,13,17],[6,8,16,12],[8,5,19,14],[7,7,15,21],[6,5,18,11]];
+  (function loop(t){
+    pill.style.setProperty('--sbz-a',(((t-t0)/3500)%1*360).toFixed(1)+'deg');
+    if(sec){
+      var s=(t-t0)/1000;
+      for(var i=0;i<5;i++){
+        sec.style.setProperty('--bx'+(i+1),(Math.sin(s/A[i][2]*6.283+i)*A[i][0]).toFixed(2)+'%');
+        sec.style.setProperty('--by'+(i+1),(Math.cos(s/A[i][3]*6.283+i*2)*A[i][1]).toFixed(2)+'%');
+      }
+    }
+    requestAnimationFrame(loop);
+  })(t0);
+})();
+</script>
