@@ -8,13 +8,12 @@
 
 <style>
   .sbz-hero{
+    box-sizing:border-box;
     --ink:#222222;
     --body:#434a50;
     --accent:#2f82bc;
     position:relative;
-    width:auto;
-    padding:28px;
-    margin:-28px;
+    width:100%;
     overflow:visible;
     font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
     color:var(--ink);
@@ -52,7 +51,7 @@
     border:1.5px solid transparent;
     border-radius:100px;
     background:linear-gradient(#fff,#fff) padding-box,
-               conic-gradient(from var(--sbz-a,0deg),#F59CC0,#A98BF0,#4FA3EA,#A98BF0,#F59CC0) border-box;
+               conic-gradient(from var(--sbz-a,0deg),#F59CC0 0%,#A98BF0 25%,#4FA3EA 50%,#A98BF0 75%,#F59CC0 100%) border-box;
     font-size:14px;line-height:120%;font-weight:500;color:var(--accent);
   }
   .sbz-hero__pill::before{
@@ -89,7 +88,7 @@
   .sbz-hero__pill::before{animation:sbz-pulse 2.4s ease-out infinite}
 
   /* hover */
-  /* hover: tag e logos sobem de leve (há folga ao redor para nada ser cortado) */
+  /* hover: tag e logos sobem de leve (o JS libera o overflow das caixas do RD para nada ser cortado) */
   .sbz-hero__pill{transition:transform .25s ease,box-shadow .25s ease}
   .sbz-hero__pill:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(110,90,200,.16)}
   .sbz-hero__logos{transition:transform .25s ease,opacity .25s ease}
@@ -116,12 +115,14 @@
 
   /* ---------- tablet ---------- */
   @media (max-width:1023px){
-        .sbz-hero__inner{max-width:640px;gap:44px}
+        .sbz-hero{padding:0 24px}                 /* respiro lateral igual ao do formulário */
+    .sbz-hero__inner{max-width:640px;gap:44px}
     .sbz-hero__title{font-size:38px;max-width:none}
   }
 
   /* ---------- mobile ---------- */
   @media (max-width:640px){
+    .sbz-hero{padding:0 24px 24px}
     .sbz-hero__inner{gap:32px}
     .sbz-hero__logos{height:26px}
     .sbz-hero__text{gap:20px}
@@ -172,19 +173,28 @@
     a.style.setProperty('overflow','visible','important');
     a=a.parentElement;
   }
-  /* centraliza o texto na vertical em relação ao formulário: só a coluna do texto se alinha ao centro da linha */
-  var c=h.parentElement;
-  while(c&&c!==document.body&&!/^rd-section/.test(c.id||'')){
-    if(c.parentElement&&c.parentElement.children.length>1){c.style.setProperty('align-self','center','important');break}
-    c=c.parentElement;
+  /* centraliza o texto na vertical com o formulário: mede os dois e compensa a diferença (só quando estão lado a lado) */
+  var off=0,inner=h.querySelector('.sbz-hero__inner');
+  function center(){
+    var box=document.getElementById('rd-box-mnhrcpmi');
+    if(!box||!inner)return;
+    var r=inner.getBoundingClientRect(),f=box.getBoundingClientRect();
+    if(f.left<r.right-8){off=0;h.style.transform='';return}          /* empilhado (tablet/mobile) */
+    var d=(f.top+f.height/2)-((r.top-off)+r.height/2);
+    off=Math.round(d);
+    h.style.transform='translateY('+off+'px)';
   }
+  center();addEventListener('load',center);addEventListener('resize',center);
+  [300,900,2000].forEach(function(ms){setTimeout(center,ms)});
+  if(window.ResizeObserver){var bx=document.getElementById('rd-box-mnhrcpmi');if(bx)new ResizeObserver(center).observe(bx);new ResizeObserver(center).observe(inner)}
+
   /* gira o gradiente do anel do formulário e o contorno da tag (funciona em qualquer navegador) */
   if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){
     var pill=h.querySelector('.sbz-hero__pill'),t0=performance.now();
     (function spin(t){
       var box=document.getElementById('rd-box-mnhrcpmi');
-      if(box)box.style.setProperty('--sbz-a',(((t-t0)/7000)%1*360).toFixed(1)+'deg');
-      if(pill)pill.style.setProperty('--sbz-a',(((t-t0)/5000)%1*360).toFixed(1)+'deg');
+      if(box)box.style.setProperty('--sbz-a',(((t-t0)/4000)%1*360).toFixed(1)+'deg');
+      if(pill)pill.style.setProperty('--sbz-a',(((t-t0)/3500)%1*360).toFixed(1)+'deg');
       requestAnimationFrame(spin);
     })(t0);
   }

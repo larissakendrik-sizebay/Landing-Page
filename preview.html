@@ -152,27 +152,34 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
 }
 /* telefone com bandeira (intl-tel-input): o próprio .iti vira a caixa do campo e centraliza
    bandeira + seta + número na mesma linha (alinhados ao meio) */
+#rd-box-mnhrcpmi .iti,
 #rd-box-mnhrcpmi .iti{
   display:flex !important;align-items:center !important;
   position:relative !important;width:100% !important;height:46px !important;box-sizing:border-box !important;
   background:#fff !important;border:1.5px solid #ECE8F8 !important;border-radius:16px !important;
   transition:border-color .2s ease,box-shadow .2s ease;
 }
-#rd-box-mnhrcpmi .iti:focus-within{border-color:#4FA3EA !important;box-shadow:0 0 0 4px rgba(79,163,234,.18) !important}
+#rd-box-mnhrcpmi .iti:focus-within,
+#rd-box-mnhrcpmi .intl-tel-input:focus-within{border-color:#4FA3EA !important;box-shadow:0 0 0 4px rgba(79,163,234,.18) !important}
 #rd-box-mnhrcpmi .iti__flag-container,
-#rd-box-mnhrcpmi .iti__country-container{
+#rd-box-mnhrcpmi .iti__country-container,
+#rd-box-mnhrcpmi .flag-container{
   position:static !important;flex:none !important;
   display:flex !important;align-items:center !important;align-self:stretch !important;
   height:auto !important;padding:0 !important;margin:0 !important;
 }
 #rd-box-mnhrcpmi .iti__selected-flag,
-#rd-box-mnhrcpmi .iti__selected-country{
+#rd-box-mnhrcpmi .iti__selected-country,
+#rd-box-mnhrcpmi .selected-flag{
   display:flex !important;align-items:center !important;gap:6px;
   height:100% !important;padding:0 6px 0 16px !important;background:transparent !important;
 }
-#rd-box-mnhrcpmi .iti__flag{margin:0 !important;align-self:center !important}
-#rd-box-mnhrcpmi .iti__arrow{margin:0 !important;border-top-color:#6F7782 !important}
-#rd-box-mnhrcpmi .iti input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=hidden]){
+#rd-box-mnhrcpmi .iti__flag,
+#rd-box-mnhrcpmi .iti-flag{margin:0 !important;align-self:center !important}
+#rd-box-mnhrcpmi .iti__arrow,
+#rd-box-mnhrcpmi .iti-arrow{margin:0 !important;border-top-color:#6F7782 !important}
+#rd-box-mnhrcpmi .iti input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=hidden]),
+#rd-box-mnhrcpmi .intl-tel-input input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=hidden]){
   flex:1 1 auto !important;min-width:0;width:auto !important;height:100% !important;
   margin:0 !important;padding:0 16px 0 8px !important;
   border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;
@@ -226,13 +233,12 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
 
 &lt;style&gt;
   .sbz-hero{
+    box-sizing:border-box;
     --ink:#222222;
     --body:#434a50;
     --accent:#2f82bc;
     position:relative;
-    width:auto;
-    padding:28px;
-    margin:-28px;
+    width:100%;
     overflow:visible;
     font-family:&#x27;Outfit&#x27;,system-ui,-apple-system,&#x27;Segoe UI&#x27;,Roboto,Arial,sans-serif;
     color:var(--ink);
@@ -270,7 +276,7 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     border:1.5px solid transparent;
     border-radius:100px;
     background:linear-gradient(#fff,#fff) padding-box,
-               conic-gradient(from var(--sbz-a,0deg),#F59CC0,#A98BF0,#4FA3EA,#A98BF0,#F59CC0) border-box;
+               conic-gradient(from var(--sbz-a,0deg),#F59CC0 0%,#A98BF0 25%,#4FA3EA 50%,#A98BF0 75%,#F59CC0 100%) border-box;
     font-size:14px;line-height:120%;font-weight:500;color:var(--accent);
   }
   .sbz-hero__pill::before{
@@ -307,7 +313,7 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   .sbz-hero__pill::before{animation:sbz-pulse 2.4s ease-out infinite}
 
   /* hover */
-  /* hover: tag e logos sobem de leve (há folga ao redor para nada ser cortado) */
+  /* hover: tag e logos sobem de leve (o JS libera o overflow das caixas do RD para nada ser cortado) */
   .sbz-hero__pill{transition:transform .25s ease,box-shadow .25s ease}
   .sbz-hero__pill:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(110,90,200,.16)}
   .sbz-hero__logos{transition:transform .25s ease,opacity .25s ease}
@@ -334,12 +340,14 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
 
   /* ---------- tablet ---------- */
   @media (max-width:1023px){
-        .sbz-hero__inner{max-width:640px;gap:44px}
+        .sbz-hero{padding:0 24px}                 /* respiro lateral igual ao do formulário */
+    .sbz-hero__inner{max-width:640px;gap:44px}
     .sbz-hero__title{font-size:38px;max-width:none}
   }
 
   /* ---------- mobile ---------- */
   @media (max-width:640px){
+    .sbz-hero{padding:0 24px 24px}
     .sbz-hero__inner{gap:32px}
     .sbz-hero__logos{height:26px}
     .sbz-hero__text{gap:20px}
@@ -390,19 +398,28 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     a.style.setProperty(&#x27;overflow&#x27;,&#x27;visible&#x27;,&#x27;important&#x27;);
     a=a.parentElement;
   }
-  /* centraliza o texto na vertical em relação ao formulário: só a coluna do texto se alinha ao centro da linha */
-  var c=h.parentElement;
-  while(c&amp;&amp;c!==document.body&amp;&amp;!/^rd-section/.test(c.id||&#x27;&#x27;)){
-    if(c.parentElement&amp;&amp;c.parentElement.children.length&gt;1){c.style.setProperty(&#x27;align-self&#x27;,&#x27;center&#x27;,&#x27;important&#x27;);break}
-    c=c.parentElement;
+  /* centraliza o texto na vertical com o formulário: mede os dois e compensa a diferença (só quando estão lado a lado) */
+  var off=0,inner=h.querySelector(&#x27;.sbz-hero__inner&#x27;);
+  function center(){
+    var box=document.getElementById(&#x27;rd-box-mnhrcpmi&#x27;);
+    if(!box||!inner)return;
+    var r=inner.getBoundingClientRect(),f=box.getBoundingClientRect();
+    if(f.left&lt;r.right-8){off=0;h.style.transform=&#x27;&#x27;;return}          /* empilhado (tablet/mobile) */
+    var d=(f.top+f.height/2)-((r.top-off)+r.height/2);
+    off=Math.round(d);
+    h.style.transform=&#x27;translateY(&#x27;+off+&#x27;px)&#x27;;
   }
+  center();addEventListener(&#x27;load&#x27;,center);addEventListener(&#x27;resize&#x27;,center);
+  [300,900,2000].forEach(function(ms){setTimeout(center,ms)});
+  if(window.ResizeObserver){var bx=document.getElementById(&#x27;rd-box-mnhrcpmi&#x27;);if(bx)new ResizeObserver(center).observe(bx);new ResizeObserver(center).observe(inner)}
+
   /* gira o gradiente do anel do formulário e o contorno da tag (funciona em qualquer navegador) */
   if(!(window.matchMedia&amp;&amp;matchMedia(&#x27;(prefers-reduced-motion:reduce)&#x27;).matches)){
     var pill=h.querySelector(&#x27;.sbz-hero__pill&#x27;),t0=performance.now();
     (function spin(t){
       var box=document.getElementById(&#x27;rd-box-mnhrcpmi&#x27;);
-      if(box)box.style.setProperty(&#x27;--sbz-a&#x27;,(((t-t0)/7000)%1*360).toFixed(1)+&#x27;deg&#x27;);
-      if(pill)pill.style.setProperty(&#x27;--sbz-a&#x27;,(((t-t0)/5000)%1*360).toFixed(1)+&#x27;deg&#x27;);
+      if(box)box.style.setProperty(&#x27;--sbz-a&#x27;,(((t-t0)/4000)%1*360).toFixed(1)+&#x27;deg&#x27;);
+      if(pill)pill.style.setProperty(&#x27;--sbz-a&#x27;,(((t-t0)/3500)%1*360).toFixed(1)+&#x27;deg&#x27;);
       requestAnimationFrame(spin);
     })(t0);
   }
