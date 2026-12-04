@@ -77,3 +77,6 @@ suaves, texto grafite. Nada de blocos chapados em azul-marinho.
 - **Acessibilidade:** sempre respeitar `prefers-reduced-motion` (desliga animações e deixa tudo visível).
 - Só animar `transform` e `opacity` (performance); CSS puro + poucas linhas de JS, sem bibliotecas.
 - Mobile: mesmas animações, sem efeitos de hover dependentes de mouse.
+
+## Fluxo de trabalho
+- **Sempre que um HTML for criado ou alterado, enviar o arquivo para o usuário ver** (SendUserFile com o `.html` renderizado), junto com o resumo do que mudou.
