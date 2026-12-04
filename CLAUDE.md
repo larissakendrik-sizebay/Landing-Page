@@ -8,5 +8,5 @@ gradientes animados, convivência com o RD). Aplique-as sempre, sem o usuário p
 - Altura de linha sempre em %.
 - Cada bloco: `.css` do fundo (seção) + `.html` só com conteúdo e animações; adicionar ao `build-preview.py`.
 - Toda alteração em HTML/CSS: conferir desktop e mobile, commitar, enviar os arquivos ao usuário.
-- Ao enviar, mandar sempre o par completo do bloco (`.html` + `.css` do fundo, quando existir), mesmo que só um tenha mudado.
+- CSS sempre junto num arquivo só (`rd-css-completo.css`); HTML separado, um por bloco. Nunca enviar HTML e CSS juntos no mesmo arquivo; enviar só o que mudou.
 - Animação de entrada só dispara quando o bloco aparece na tela (ver DESIGN-GUIDELINES.md).
