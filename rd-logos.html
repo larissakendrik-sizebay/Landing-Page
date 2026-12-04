@@ -1,7 +1,7 @@
 <!-- ===== 2 · Faixa de logos – colar em um bloco HTML do RD Station =====
   Fundo branco (padrão da seção do RD, não precisa de CSS extra).
-  Desktop: logos em uma linha centralizada (igual ao Figma). Quando não cabem (tablet/mobile) a faixa
-  vira um carrossel contínuo que pausa no hover.
+  Faixa de logos em carrossel contínuo (sempre em movimento), pausa no hover. Para quem usa "reduzir movimento"
+  no sistema, a faixa fica parada e rolável.
 -->
 <style>
   .sbz-logos{
@@ -48,7 +48,7 @@
     will-change:transform;
   }
   .sbz-logos.is-marquee:hover .sbz-logos__track{animation-play-state:paused}
-  @keyframes sbz-logos-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes sbz-logos-scroll{from{transform:translateX(0)}to{transform:translateX(calc(var(--shift,50%) * -1))}}
 
   /* entrada: logos aparecem em sequência (só com JS; sem JS tudo visível) */
   .sbz-logos.is-ready .sbz-rise{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),color .25s ease;transition-delay:calc(var(--i,0) * .08s)}
@@ -168,10 +168,11 @@
   function layout(){
     [].slice.call(track.querySelectorAll('[data-clone]')).forEach(function(n){n.remove()});
     root.classList.remove('is-marquee');
-    if(track.offsetWidth<=vp.clientWidth+1)return;                 /* cabe: linha centralizada */
-    root.classList.add('is-marquee');
+    root.classList.add('is-marquee');                              /* sempre em movimento, mesmo quando cabem na tela */
     var setW=track.offsetWidth;
-    originals.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('data-clone','');c.setAttribute('aria-hidden','true');c.classList.remove('sbz-rise');track.appendChild(c)});
+    var copies=Math.ceil(vp.clientWidth/setW)+1;                   /* repete até cobrir a tela + 1 volta */
+    for(var k=0;k<copies;k++)originals.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('data-clone','');c.setAttribute('aria-hidden','true');c.classList.remove('sbz-rise');track.appendChild(c)});
+    track.style.setProperty('--shift',setW+'px');
     var speed=parseFloat(getComputedStyle(root).getPropertyValue('--speed'))||60;
     track.style.setProperty('--dur',(setW/speed).toFixed(1)+'s');
   }

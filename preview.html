@@ -471,8 +471,8 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
 &lt;/div&gt;&lt;div style=&quot;flex:1;min-width:300px;display:flex;align-items:center;padding:16px&quot;&gt;&lt;div id=&quot;rd-box-mnhrcpmi&quot; class=&quot;rd-box&quot; style=&quot;width:100%&quot;&gt;&lt;form&gt;&lt;div style=&quot;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px&quot;&gt;&lt;div&gt;&lt;label&gt;Nome*&lt;/label&gt;&lt;input placeholder=&quot;Nome *&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Email*&lt;/label&gt;&lt;input placeholder=&quot;Email *&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Telefone*&lt;/label&gt;&lt;div class=&quot;iti&quot;&gt;&lt;div class=&quot;iti__flag-container&quot;&gt;&lt;div class=&quot;iti__selected-flag&quot;&gt;&lt;div class=&quot;iti__flag&quot; style=&quot;width:20px;height:14px;background:linear-gradient(#009c3b 33%,#ffdf00 33% 66%,#009c3b 66%)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;iti__arrow&quot; style=&quot;border:4px solid transparent;border-top:5px solid #6F7782&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;input type=&quot;tel&quot; placeholder=&quot;+55 (47) 99729-6209&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Empresa*&lt;/label&gt;&lt;input placeholder=&quot;Empresa *&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Website*&lt;/label&gt;&lt;input placeholder=&quot;Website *&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Operação*&lt;/label&gt;&lt;select&gt;&lt;option&gt;Selecione&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:14px&quot;&gt;&lt;label&gt;Qual é o principal segmento de produtos da sua loja?&lt;/label&gt;&lt;select&gt;&lt;option&gt;Selecione&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;p style=&quot;margin:16px 0&quot;&gt;&lt;input type=&quot;checkbox&quot;&gt; Eu concordo em receber comunicações.&lt;/p&gt;&lt;p&gt;A nossa empresa está comprometida a proteger e respeitar sua privacidade. Este site é protegido por reCAPTCHA e a &lt;a href=&quot;#&quot;&gt;Política de Privacidade&lt;/a&gt;.&lt;/p&gt;&lt;button type=&quot;button&quot; style=&quot;margin-top:20px&quot;&gt;Quero testar agora&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section>
 <section class="b"><h2>2 · Logos</h2><div class="fr"><iframe srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;pt-BR&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;body{margin:0;background:#fff}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section id=&quot;rd-section-logos&quot; style=&quot;padding:0 24px&quot;&gt;&lt;!-- ===== 2 · Faixa de logos – colar em um bloco HTML do RD Station =====
   Fundo branco (padrão da seção do RD, não precisa de CSS extra).
-  Desktop: logos em uma linha centralizada (igual ao Figma). Quando não cabem (tablet/mobile) a faixa
-  vira um carrossel contínuo que pausa no hover.
+  Faixa de logos em carrossel contínuo (sempre em movimento), pausa no hover. Para quem usa &quot;reduzir movimento&quot;
+  no sistema, a faixa fica parada e rolável.
 --&gt;
 &lt;style&gt;
   .sbz-logos{
@@ -519,7 +519,7 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     will-change:transform;
   }
   .sbz-logos.is-marquee:hover .sbz-logos__track{animation-play-state:paused}
-  @keyframes sbz-logos-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes sbz-logos-scroll{from{transform:translateX(0)}to{transform:translateX(calc(var(--shift,50%) * -1))}}
 
   /* entrada: logos aparecem em sequência (só com JS; sem JS tudo visível) */
   .sbz-logos.is-ready .sbz-rise{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),color .25s ease;transition-delay:calc(var(--i,0) * .08s)}
@@ -639,10 +639,11 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   function layout(){
     [].slice.call(track.querySelectorAll(&#x27;[data-clone]&#x27;)).forEach(function(n){n.remove()});
     root.classList.remove(&#x27;is-marquee&#x27;);
-    if(track.offsetWidth&lt;=vp.clientWidth+1)return;                 /* cabe: linha centralizada */
-    root.classList.add(&#x27;is-marquee&#x27;);
+    root.classList.add(&#x27;is-marquee&#x27;);                              /* sempre em movimento, mesmo quando cabem na tela */
     var setW=track.offsetWidth;
-    originals.forEach(function(n){var c=n.cloneNode(true);c.setAttribute(&#x27;data-clone&#x27;,&#x27;&#x27;);c.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;);c.classList.remove(&#x27;sbz-rise&#x27;);track.appendChild(c)});
+    var copies=Math.ceil(vp.clientWidth/setW)+1;                   /* repete até cobrir a tela + 1 volta */
+    for(var k=0;k&lt;copies;k++)originals.forEach(function(n){var c=n.cloneNode(true);c.setAttribute(&#x27;data-clone&#x27;,&#x27;&#x27;);c.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;);c.classList.remove(&#x27;sbz-rise&#x27;);track.appendChild(c)});
+    track.style.setProperty(&#x27;--shift&#x27;,setW+&#x27;px&#x27;);
     var speed=parseFloat(getComputedStyle(root).getPropertyValue(&#x27;--speed&#x27;))||60;
     track.style.setProperty(&#x27;--dur&#x27;,(setW/speed).toFixed(1)+&#x27;s&#x27;);
   }
