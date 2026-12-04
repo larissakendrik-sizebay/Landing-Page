@@ -98,7 +98,6 @@
   border:16px solid transparent !important;            /* anel em gradiente */
   background:linear-gradient(#fff,#fff) padding-box,
              conic-gradient(from var(--sbz-a,0deg),#F59CC0,#A98BF0,#4FA3EA,#A98BF0,#F59CC0) border-box !important;
-  animation:sbz-form-in .8s .35s cubic-bezier(.2,.7,.2,1) both;
   border-radius:48px !important;
   padding:30px !important;
   box-shadow:0 24px 60px rgba(110,90,200,.18) !important;
@@ -221,9 +220,8 @@
 #rd-box-mnhrcpmi button:active,#rd-box-mnhrcpmi [type=submit]:active{transform:translateY(0)}
 
 /* entrada suave do formulário */
-@keyframes sbz-form-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-/* o gradiente do anel gira devagar: a rotação (variável --sbz-a) é feita pelo script do bloco HTML do texto */
-@media (prefers-reduced-motion:reduce){#rd-box-mnhrcpmi{animation:none !important}}
+/* o anel do formulário é estático (sem movimento, para a página ficar leve); a entrada do formulário (fade) é feita pelo bloco HTML do hero */
+
 
 @media (max-width:640px){
   #rd-box-mnhrcpmi{border-width:12px !important;border-radius:40px !important;padding:22px !important}
