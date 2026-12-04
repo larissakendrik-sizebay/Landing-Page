@@ -97,6 +97,7 @@ Estas regras não mudam de página para página. Aplicar **sempre**, sem o usuá
 - Caixas do RD ao redor do bloco ficam **sem fundo** (script limpa `background` e libera `overflow`) — senão aparece azul atrás do texto e hover/sombra são cortados.
 - **Zerar margens** dos elementos do bloco (`margin:0 !important`) e controlar o respiro só por `gap`.
 - **Forçar com `!important`** cor, fonte e peso de títulos/textos (o RD pinta h1 de azul-marinho).
+- Formulário: campo de telefone **sem bandeira** (esconder o seletor de país).
 - Fundo/gradiente vai em **CSS separado** na seção (`#rd-section-…`); formulário nativo estilizado por `#rd-box-…`. Campo de telefone: tratar tanto `.iti__*` quanto `.intl-tel-input/.flag-container/.selected-flag`.
 
 ### Animações e hovers

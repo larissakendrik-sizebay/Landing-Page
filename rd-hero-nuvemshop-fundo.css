@@ -185,6 +185,20 @@
   margin:0 !important;padding:0 16px 0 8px !important;
   border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;
 }
+/* sem bandeira no telefone: esconde o seletor de país e devolve o espaço do campo */
+#rd-box-mnhrcpmi .iti__flag-container,
+#rd-box-mnhrcpmi .iti__country-container,
+#rd-box-mnhrcpmi .flag-container,
+#rd-box-mnhrcpmi .iti__selected-flag,
+#rd-box-mnhrcpmi .selected-flag,
+#rd-box-mnhrcpmi .iti__flag,
+#rd-box-mnhrcpmi .iti-flag,
+#rd-box-mnhrcpmi .iti__country-list,
+#rd-box-mnhrcpmi .country-list{display:none !important}
+#rd-box-mnhrcpmi input[type=tel],
+#rd-box-mnhrcpmi .iti input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=hidden]),
+#rd-box-mnhrcpmi .intl-tel-input input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=hidden]){padding-left:16px !important}
+
 /* checkbox */
 #rd-box-mnhrcpmi input[type=checkbox]{
   width:18px;height:18px;margin-right:8px;accent-color:#2f82bc;vertical-align:middle;
