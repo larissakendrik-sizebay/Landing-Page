@@ -20,9 +20,10 @@
   .sbz-hero *{box-sizing:border-box}
   /* sem fundo: tira qualquer cor das caixas do RD que envolvem este bloco */
   .sbz-hero,
-  :has(.sbz-hero):not(html):not(body){
+  .sbz-clear,.sbz-clear::before,.sbz-clear::after{
     background:transparent !important;
     background-color:transparent !important;
+    background-image:none !important;
     box-shadow:none !important;
   }
 
@@ -144,6 +145,13 @@
 (function(){
   var h=document.currentScript.parentNode.querySelector('.sbz-hero');
   if(!h)return;
+  /* limpa o fundo de todas as caixas do RD entre este bloco e a seção (não mexe na seção) */
+  var a=h.parentElement;
+  while(a&&a!==document.body&&!/^rd-section/.test(a.id||'')){
+    a.classList.add('sbz-clear');
+    a.style.setProperty('background','transparent','important');
+    a=a.parentElement;
+  }
   h.classList.add('is-ready');
   requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add('is-in')})});
 })();
