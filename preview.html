@@ -44,7 +44,9 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   margin-top:0 !important;margin-bottom:0 !important;
   min-height:0 !important;height:auto !important;
 }
-#rd-section-mnhr3s8z .bricks--row{align-items:center !important}
+/* centraliza as colunas na vertical só no desktop (lado a lado); no mobile elas empilham normalmente */
+@media (min-width:1024px){#rd-section-mnhr3s8z .bricks--row{align-items:center !important}}
+@media (max-width:1023px){#rd-section-mnhr3s8z .bricks--row,#rd-section-mnhr3s8z .bricks--column{align-items:stretch !important;width:100% !important;max-width:100% !important}}
 
 /* o bloco de texto (e as caixas do RD ao redor dele) ficam transparentes para o fundo aparecer,
    e o texto é centralizado verticalmente na altura do formulário */
