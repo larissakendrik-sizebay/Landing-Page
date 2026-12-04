@@ -67,3 +67,13 @@ suaves, texto grafite. Nada de blocos chapados em azul-marinho.
   nos demais, largura do conteúdo.
 - **Cards sobre foto (legendas):** brancos opacos (sem vidro), mesma borda/sombra dos cards, ícone padrão.
 - **Formulário do hero:** vidro com anel em gradiente rosa→roxo→azul ao redor; textos em `#222222`.
+
+## HTML (RD Station) — animações e interações
+**Regra:** ao criar o HTML de qualquer bloco, já incluir animações e interações nos elementos (não deixar para depois).
+- **Entrada:** elementos sobem 22 px + fade (0,8 s, `cubic-bezier(.2,.7,.2,1)`) em sequência (delay 0,12 s por item, via `--i`). Só ativa se o JS rodar (`.is-ready` / `.is-in`); sem JS tudo fica visível.
+- **Fundo em gradiente:** manchas flutuam muito devagar (22–30 s, translate + scale 1.06).
+- **Hover:** cards/tags sobem 2–6 px com sombra maior; botões com seta animam a seta; links/ênfases ganham sublinhado em gradiente.
+- **Detalhes vivos:** bolinha das tags pulsa; contadores (números de impacto) contam ao entrar na tela; carrosséis/marquees pausam no hover.
+- **Acessibilidade:** sempre respeitar `prefers-reduced-motion` (desliga animações e deixa tudo visível).
+- Só animar `transform` e `opacity` (performance); CSS puro + poucas linhas de JS, sem bibliotecas.
+- Mobile: mesmas animações, sem efeitos de hover dependentes de mouse.
