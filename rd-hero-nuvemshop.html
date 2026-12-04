@@ -49,7 +49,9 @@
     border:1.5px solid transparent;
     border-radius:100px;
     background:linear-gradient(#fff,#fff) padding-box,
-               linear-gradient(90deg,#F59CC0 0%,#A98BF0 50%,#4FA3EA 100%) border-box;
+               linear-gradient(90deg,#F59CC0 0%,#A98BF0 25%,#4FA3EA 50%,#A98BF0 75%,#F59CC0 100%) border-box;
+    background-size:100% 100%,300% 100%;
+    animation:sbz-stroke 6s ease-in-out infinite alternate;
     font-size:14px;line-height:120%;font-weight:500;color:var(--accent);
   }
   .sbz-hero__pill::before{
@@ -58,7 +60,7 @@
   }
 
   .sbz-hero__title{
-    margin:0;
+    margin:0;color:#222222 !important;
     max-width:520px;
     font-size:44px;line-height:120%;font-weight:500;letter-spacing:0;color:var(--ink);
   }
@@ -66,7 +68,10 @@
     margin:0;
     font-size:18px;line-height:150%;font-weight:400;color:var(--body);
   }
-  .sbz-hero__sub strong{font-weight:600}
+  .sbz-hero__sub strong{font-weight:600;color:#434a50 !important}
+  .sbz-hero__sub{color:#434a50 !important}
+  .sbz-hero__title{color:#222222 !important}
+  .sbz-hero__pill{color:#2f82bc !important}
 
   /* ---------- animações e interações ---------- */
   /* entrada em sequência (só ativa se o JavaScript rodar; sem JS tudo fica visível) */
@@ -75,6 +80,9 @@
     transition-delay:calc(var(--i,0) * .12s);
   }
   .sbz-hero.is-ready:not(.is-in) .sbz-rise{opacity:0;transform:translateY(22px)}
+
+  /* o contorno em gradiente da tag se move devagar */
+  @keyframes sbz-stroke{from{background-position:0 0,0% 0}to{background-position:0 0,100% 0}}
 
   /* bolinha da tag pulsa */
   @keyframes sbz-pulse{0%{box-shadow:0 0 0 0 rgba(169,139,240,.55)}70%,100%{box-shadow:0 0 0 8px rgba(169,139,240,0)}}
@@ -92,7 +100,7 @@
   .sbz-hero__sub:hover strong{background-size:100% 2px}
 
   @media (prefers-reduced-motion:reduce){
-    .sbz-hero__pill::before{animation:none}
+    .sbz-hero__pill::before,.sbz-hero__pill{animation:none}
     .sbz-hero.is-ready .sbz-rise{transition:none}
     .sbz-hero.is-ready:not(.is-in) .sbz-rise{opacity:1;transform:none}
   }
@@ -162,6 +170,12 @@
     a.classList.add('sbz-clear');
     a.style.setProperty('background','transparent','important');
     a=a.parentElement;
+  }
+  /* centraliza o texto na vertical em relação ao formulário: só a coluna do texto se alinha ao centro da linha */
+  var c=h.parentElement;
+  while(c&&c!==document.body&&!/^rd-section/.test(c.id||'')){
+    if(c.parentElement&&c.parentElement.children.length>1){c.style.setProperty('align-self','center','important');break}
+    c=c.parentElement;
   }
   h.classList.add('is-ready');
   requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add('is-in')})});

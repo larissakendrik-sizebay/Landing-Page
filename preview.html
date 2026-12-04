@@ -103,7 +103,9 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   box-sizing:border-box !important;
   border:16px solid transparent !important;            /* anel em gradiente */
   background:linear-gradient(#fff,#fff) padding-box,
-             linear-gradient(135deg,#F59CC0 0%,#A98BF0 50%,#4FA3EA 100%) border-box !important;
+             linear-gradient(135deg,#F59CC0 0%,#A98BF0 25%,#4FA3EA 50%,#A98BF0 75%,#F59CC0 100%) border-box !important;
+  background-size:100% 100%,300% 300% !important;
+  animation:sbz-form-in .8s .35s cubic-bezier(.2,.7,.2,1) both, sbz-ring 8s ease-in-out infinite alternate;
   border-radius:48px !important;
   padding:30px !important;
   box-shadow:0 24px 60px rgba(110,90,200,.18) !important;
@@ -149,9 +151,23 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   border-color:#4FA3EA !important;
   box-shadow:0 0 0 4px rgba(79,163,234,.18) !important;
 }
-/* telefone com bandeira (intl-tel-input) */
-#rd-box-mnhrcpmi .iti{width:100%}
-#rd-box-mnhrcpmi .iti input{padding-left:58px !important}
+/* telefone com bandeira (intl-tel-input): bandeira dentro do campo e alinhada com o número */
+#rd-box-mnhrcpmi .iti{position:relative !important;display:block !important;width:100% !important}
+#rd-box-mnhrcpmi .iti input,
+#rd-box-mnhrcpmi .iti input[type=tel],
+#rd-box-mnhrcpmi .iti input[type=text]{margin:0 !important;padding-left:62px !important}
+#rd-box-mnhrcpmi .iti__flag-container,
+#rd-box-mnhrcpmi .iti__country-container{
+  position:absolute !important;top:0 !important;bottom:0 !important;left:0 !important;right:auto !important;
+  display:flex !important;align-items:center !important;padding:0 !important;margin:0 !important;
+}
+#rd-box-mnhrcpmi .iti__selected-flag,
+#rd-box-mnhrcpmi .iti__selected-country{
+  display:flex !important;align-items:center !important;gap:6px;
+  height:100% !important;padding:0 8px 0 16px !important;background:transparent !important;
+}
+#rd-box-mnhrcpmi .iti__flag{margin:0 !important}
+#rd-box-mnhrcpmi .iti__arrow{margin:0 !important;border-top-color:#6F7782 !important}
 /* checkbox */
 #rd-box-mnhrcpmi input[type=checkbox]{
   width:18px;height:18px;margin-right:8px;accent-color:#2f82bc;vertical-align:middle;
@@ -182,8 +198,9 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
 
 /* entrada suave do formulário */
 @keyframes sbz-form-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-#rd-box-mnhrcpmi{animation:sbz-form-in .8s .35s cubic-bezier(.2,.7,.2,1) both}
-@media (prefers-reduced-motion:reduce){#rd-box-mnhrcpmi{animation:none}}
+/* o gradiente do anel se move bem de leve */
+@keyframes sbz-ring{from{background-position:0 0,0% 0%}to{background-position:0 0,100% 100%}}
+@media (prefers-reduced-motion:reduce){#rd-box-mnhrcpmi{animation:none !important}}
 
 @media (max-width:640px){
   #rd-box-mnhrcpmi{border-width:12px !important;border-radius:40px !important;padding:22px !important}
@@ -242,7 +259,9 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     border:1.5px solid transparent;
     border-radius:100px;
     background:linear-gradient(#fff,#fff) padding-box,
-               linear-gradient(90deg,#F59CC0 0%,#A98BF0 50%,#4FA3EA 100%) border-box;
+               linear-gradient(90deg,#F59CC0 0%,#A98BF0 25%,#4FA3EA 50%,#A98BF0 75%,#F59CC0 100%) border-box;
+    background-size:100% 100%,300% 100%;
+    animation:sbz-stroke 6s ease-in-out infinite alternate;
     font-size:14px;line-height:120%;font-weight:500;color:var(--accent);
   }
   .sbz-hero__pill::before{
@@ -251,7 +270,7 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   }
 
   .sbz-hero__title{
-    margin:0;
+    margin:0;color:#222222 !important;
     max-width:520px;
     font-size:44px;line-height:120%;font-weight:500;letter-spacing:0;color:var(--ink);
   }
@@ -259,7 +278,10 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     margin:0;
     font-size:18px;line-height:150%;font-weight:400;color:var(--body);
   }
-  .sbz-hero__sub strong{font-weight:600}
+  .sbz-hero__sub strong{font-weight:600;color:#434a50 !important}
+  .sbz-hero__sub{color:#434a50 !important}
+  .sbz-hero__title{color:#222222 !important}
+  .sbz-hero__pill{color:#2f82bc !important}
 
   /* ---------- animações e interações ---------- */
   /* entrada em sequência (só ativa se o JavaScript rodar; sem JS tudo fica visível) */
@@ -268,6 +290,9 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     transition-delay:calc(var(--i,0) * .12s);
   }
   .sbz-hero.is-ready:not(.is-in) .sbz-rise{opacity:0;transform:translateY(22px)}
+
+  /* o contorno em gradiente da tag se move devagar */
+  @keyframes sbz-stroke{from{background-position:0 0,0% 0}to{background-position:0 0,100% 0}}
 
   /* bolinha da tag pulsa */
   @keyframes sbz-pulse{0%{box-shadow:0 0 0 0 rgba(169,139,240,.55)}70%,100%{box-shadow:0 0 0 8px rgba(169,139,240,0)}}
@@ -285,7 +310,7 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   .sbz-hero__sub:hover strong{background-size:100% 2px}
 
   @media (prefers-reduced-motion:reduce){
-    .sbz-hero__pill::before{animation:none}
+    .sbz-hero__pill::before,.sbz-hero__pill{animation:none}
     .sbz-hero.is-ready .sbz-rise{transition:none}
     .sbz-hero.is-ready:not(.is-in) .sbz-rise{opacity:1;transform:none}
   }
@@ -355,6 +380,12 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     a.classList.add(&#x27;sbz-clear&#x27;);
     a.style.setProperty(&#x27;background&#x27;,&#x27;transparent&#x27;,&#x27;important&#x27;);
     a=a.parentElement;
+  }
+  /* centraliza o texto na vertical em relação ao formulário: só a coluna do texto se alinha ao centro da linha */
+  var c=h.parentElement;
+  while(c&amp;&amp;c!==document.body&amp;&amp;!/^rd-section/.test(c.id||&#x27;&#x27;)){
+    if(c.parentElement&amp;&amp;c.parentElement.children.length&gt;1){c.style.setProperty(&#x27;align-self&#x27;,&#x27;center&#x27;,&#x27;important&#x27;);break}
+    c=c.parentElement;
   }
   h.classList.add(&#x27;is-ready&#x27;);
   requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add(&#x27;is-in&#x27;)})});
