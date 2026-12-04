@@ -13,6 +13,7 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
 .b:nth-of-type(4) iframe{height:1200px !important}
 .b:nth-of-type(5) iframe{height:1000px !important}
 .b:nth-of-type(6) iframe{height:1200px !important}
+.b:nth-of-type(7) iframe{height:620px !important}
 </style></head><body>
 <div class="bar"><b>Preview</b><button id="d" class="on">Desktop</button><button id="t">Tablet</button><button id="m">Mobile</button></div>
 <section class="b"><h2>1 · Hero</h2><div class="fr"><iframe srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;pt-BR&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
@@ -1608,6 +1609,175 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   /* contorno da tag girando */
   var pill=root.querySelector(&#x27;.sbz-dv__pill&#x27;),t0=performance.now();
   (function spin(t){pill.style.setProperty(&#x27;--sbz-a&#x27;,(((t-t0)/3500)%1*360).toFixed(1)+&#x27;deg&#x27;);requestAnimationFrame(spin)})(t0);
+})();
+&lt;/script&gt;
+&lt;/section&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section>
+<section class="b"><h2>7 · Benefícios</h2><div class="fr"><iframe srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;pt-BR&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;body{margin:0;background:#fff}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section id=&quot;rd-section-benef&quot; style=&quot;padding:0 24px&quot;&gt;&lt;!-- ===== 7 · Benefícios (título + 4 números + botão) – colar em um bloco HTML do RD Station =====
+  O fundo azul claro da seção (#EAF5FF) é aplicado pelo próprio bloco (script), sem precisar do ID da seção.
+  O botão rola até o formulário do hero (#rd-box-mnhrcpmi).
+--&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+&lt;style&gt;
+  .sbz-bn{
+    --ink:#222222;--accent:#2f82bc;--line:#ECE8F8;
+    position:relative;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+    padding:80px 24px;
+    font-family:&#x27;Outfit&#x27;,system-ui,-apple-system,&#x27;Segoe UI&#x27;,Roboto,Arial,sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;overflow:visible;
+  }
+  .sbz-bn *{box-sizing:border-box}
+  .sbz-bn__wrap{max-width:1344px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:36px}
+  .sbz-bn h2,.sbz-bn h3,.sbz-bn p,.sbz-bn ul{margin:0 !important;padding:0}
+  .sbz-bn h2{font-size:40px;line-height:120%;font-weight:500;text-align:center;color:var(--ink) !important}
+
+  /* números */
+  .sbz-bn__stage{width:calc(100% + 48px);padding:24px;margin:-24px}          /* folga para sombra e hover */
+  .sbz-bn__grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+  .sbz-bn__stat{
+    list-style:none;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+    min-height:260px;padding:48px 24px 44px;text-align:center;
+    background:#fff;border:1.5px solid var(--line);border-radius:32px;
+    box-shadow:0 8px 24px rgba(110,90,200,.10);
+    transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease;
+  }
+  .sbz-bn__stat:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(110,90,200,.18);border-color:#d9d1f5}
+  .sbz-bn__num{
+    font-size:90px;line-height:110%;font-weight:600;letter-spacing:0;white-space:nowrap;
+    background:linear-gradient(90deg,#F59CC0 0%,#B79BF5 50%,#7DBBF5 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    background-size:100% 100%;transition:background-position .6s ease;
+  }
+  .sbz-bn__stat:hover .sbz-bn__num{background-size:140% 100%;background-position:100% 0}
+  .sbz-bn h3{font-size:20px;line-height:130%;font-weight:500;color:var(--ink) !important}
+
+  /* botão (leva ao formulário do hero) */
+  .sbz-bn__btn{
+    display:inline-flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:8px 8px 8px 32px;border-radius:100px;background:var(--accent);
+    color:#fff !important;font-size:17px;line-height:120%;font-weight:600;text-decoration:none !important;
+    box-shadow:0 10px 24px rgba(47,130,188,.30);
+    transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,background-color .25s ease;
+  }
+  .sbz-bn__btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(47,130,188,.38);background:#2874ab}
+  .sbz-bn__arrow{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+  .sbz-bn__arrow svg{width:18px;height:18px;display:block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .sbz-bn__btn:hover .sbz-bn__arrow svg{transform:translate(2px,-2px)}
+
+  /* animações de entrada (só com JS; sem JS tudo visível); os números contam até o valor */
+  .sbz-bn.is-ready .sbz-rise{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease;transition-delay:calc(var(--i,0) * .1s)}
+  .sbz-bn.is-ready:not(.is-in) .sbz-rise{opacity:0;transform:translateY(26px)}
+  .sbz-bn.is-done .sbz-rise{transition-delay:0s !important}
+
+  @media (max-width:1279px){
+    .sbz-bn__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:1023px){
+    .sbz-bn h2{font-size:34px}
+  }
+  @media (max-width:640px){
+    .sbz-bn{padding:56px 24px}
+    .sbz-bn__wrap{gap:28px}
+    .sbz-bn h2{font-size:28px}
+    .sbz-bn__grid{gap:12px}
+    .sbz-bn__stat{min-height:164px;padding:28px 12px 26px;gap:8px;border-radius:24px}
+    .sbz-bn__num{font-size:46px}
+    .sbz-bn h3{font-size:15px}
+    .sbz-bn__btn{align-self:stretch}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sbz-bn.is-ready .sbz-rise{transition:none}
+    .sbz-bn.is-ready:not(.is-in) .sbz-rise{opacity:1;transform:none}
+  }
+&lt;/style&gt;
+
+&lt;section class=&quot;sbz-bn&quot; aria-label=&quot;O impacto direto no seu e-commerce&quot;&gt;
+  &lt;div class=&quot;sbz-bn__wrap&quot;&gt;
+    &lt;h2 class=&quot;sbz-rise&quot; style=&quot;--i:0&quot;&gt;O impacto direto no seu e&amp;#8209;commerce&lt;/h2&gt;
+    &lt;div class=&quot;sbz-bn__stage&quot;&gt;
+      &lt;ul class=&quot;sbz-bn__grid&quot;&gt;
+        &lt;li class=&quot;sbz-bn__stat sbz-rise&quot; style=&quot;--i:1&quot;&gt;&lt;span class=&quot;sbz-bn__num&quot; data-to=&quot;5&quot; data-suf=&quot;X&quot;&gt;5X&lt;/span&gt;&lt;h3&gt;Mais conversão&lt;/h3&gt;&lt;/li&gt;
+        &lt;li class=&quot;sbz-bn__stat sbz-rise&quot; style=&quot;--i:2&quot;&gt;&lt;span class=&quot;sbz-bn__num&quot; data-to=&quot;50&quot; data-suf=&quot;%&quot;&gt;50%&lt;/span&gt;&lt;h3&gt;Menos trocas e devoluções&lt;/h3&gt;&lt;/li&gt;
+        &lt;li class=&quot;sbz-bn__stat sbz-rise&quot; style=&quot;--i:3&quot;&gt;&lt;span class=&quot;sbz-bn__num&quot; data-to=&quot;12&quot; data-pre=&quot;+&quot; data-suf=&quot;%&quot;&gt;+12%&lt;/span&gt;&lt;h3&gt;Aumento do ticket médio&lt;/h3&gt;&lt;/li&gt;
+        &lt;li class=&quot;sbz-bn__stat sbz-rise&quot; style=&quot;--i:4&quot;&gt;&lt;span class=&quot;sbz-bn__num&quot; data-to=&quot;40&quot; data-pre=&quot;+&quot; data-suf=&quot;%&quot;&gt;+40%&lt;/span&gt;&lt;h3&gt;Chance de recompra&lt;/h3&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;a class=&quot;sbz-bn__btn sbz-rise&quot; style=&quot;--i:5&quot; href=&quot;#rd-box-mnhrcpmi&quot; data-sbz-form&gt;
+      Quero testar agora
+      &lt;span class=&quot;sbz-bn__arrow&quot;&gt;&lt;svg viewBox=&quot;0 0 18 18&quot; fill=&quot;none&quot; stroke=&quot;#2F82BC&quot; stroke-width=&quot;1.65&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7.5 13.5L13.5 7.5&quot;/&gt;&lt;path d=&quot;M8.25 7.5H13.5V12.75&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;/a&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;script&gt;
+(function(){
+  var root=document.currentScript.previousElementSibling;
+  if(!root||!root.classList.contains(&#x27;sbz-bn&#x27;))return;
+  /* caixas do RD ao redor: sem fundo, sem espaço vertical e sem cortar hover/sombra; seção com o azul claro do Figma */
+  var a=root.parentElement,sec=null;
+  while(a&amp;&amp;a!==document.body){
+    if(/^rd-section/.test(a.id||&#x27;&#x27;)){sec=a;break}
+    a.style.setProperty(&#x27;background&#x27;,&#x27;transparent&#x27;,&#x27;important&#x27;);
+    a.style.setProperty(&#x27;overflow&#x27;,&#x27;visible&#x27;,&#x27;important&#x27;);
+    a.style.setProperty(&#x27;min-width&#x27;,&#x27;0&#x27;,&#x27;important&#x27;);a.style.setProperty(&#x27;max-width&#x27;,&#x27;100%&#x27;,&#x27;important&#x27;);
+    [&#x27;padding-top&#x27;,&#x27;padding-bottom&#x27;,&#x27;margin-top&#x27;,&#x27;margin-bottom&#x27;].forEach(function(p){a.style.setProperty(p,&#x27;0&#x27;,&#x27;important&#x27;)});
+    a=a.parentElement;
+  }
+  if(sec){sec.style.setProperty(&#x27;background-color&#x27;,&#x27;#EAF5FF&#x27;,&#x27;important&#x27;);sec.style.setProperty(&#x27;background-image&#x27;,&#x27;none&#x27;,&#x27;important&#x27;)}
+  /* o RD fixa altura em px nas caixas (principalmente no mobile): solta as alturas até a seção */
+  (function(el){
+    function unfix(){
+      var e=el;
+      while(e&amp;&amp;e!==document.body){
+        e.style.setProperty(&#x27;height&#x27;,&#x27;auto&#x27;,&#x27;important&#x27;);e.style.setProperty(&#x27;max-height&#x27;,&#x27;none&#x27;,&#x27;important&#x27;);e.style.setProperty(&#x27;min-height&#x27;,&#x27;0&#x27;,&#x27;important&#x27;);
+        if(/^rd-section/.test(e.id||&#x27;&#x27;))break;
+        e=e.parentElement;
+      }
+    }
+    unfix();addEventListener(&#x27;load&#x27;,unfix);addEventListener(&#x27;resize&#x27;,unfix);[300,900,2000].forEach(function(ms){setTimeout(unfix,ms)});
+  })(root);
+  root.classList.add(&#x27;is-ready&#x27;);
+
+  function sbzWatch(el,cb){
+    var done=false,tm,P,fe=null;
+    function fire(){if(done)return;done=true;clearInterval(tm);cb()}
+    try{fe=window.frameElement;P=window.parent;if(fe)void P.innerHeight}catch(e){fe=null}
+    if(fe){
+      tm=setInterval(function(){try{var r=el.getBoundingClientRect(),f=fe.getBoundingClientRect(),t=f.top+r.top,b=f.top+r.bottom;if(b&gt;0&amp;&amp;t&lt;P.innerHeight*.85)fire()}catch(e){fire()}},200);
+    }else if(&#x27;IntersectionObserver&#x27; in window){
+      var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.15,rootMargin:&#x27;0px 0px -12% 0px&#x27;});io.observe(el);
+    }else fire();
+  }
+  var reduce=window.matchMedia&amp;&amp;matchMedia(&#x27;(prefers-reduced-motion:reduce)&#x27;).matches;
+  var nums=[].slice.call(root.querySelectorAll(&#x27;.sbz-bn__num&#x27;));
+  function fmt(el,v){el.textContent=(el.getAttribute(&#x27;data-pre&#x27;)||&#x27;&#x27;)+Math.round(v)+(el.getAttribute(&#x27;data-suf&#x27;)||&#x27;&#x27;)}
+  function count(){                                   /* números contam de 0 até o valor */
+    if(reduce)return;
+    nums.forEach(function(el,k){
+      var to=+el.getAttribute(&#x27;data-to&#x27;),t0=null,delay=300+k*120,dur=1400;
+      fmt(el,0);
+      (function step(t){
+        if(t0===null)t0=t;
+        var p=Math.min(1,Math.max(0,(t-t0-delay)/dur)),e=1-Math.pow(1-p,3);
+        fmt(el,to*e);
+        if(p&lt;1)requestAnimationFrame(step);else fmt(el,to);
+      })(performance.now());
+    });
+  }
+  if(!reduce)nums.forEach(function(el){fmt(el,0)});
+  sbzWatch(root,function(){root.classList.add(&#x27;is-in&#x27;);count();setTimeout(function(){root.classList.add(&#x27;is-done&#x27;)},1800)});
+
+  /* botão: rola suave até o formulário do hero e foca o primeiro campo */
+  root.querySelector(&#x27;[data-sbz-form]&#x27;).addEventListener(&#x27;click&#x27;,function(ev){
+    var box=document.getElementById(&#x27;rd-box-mnhrcpmi&#x27;)||document.getElementById(&#x27;rd-section-mnhr3s8z&#x27;);
+    if(!box)return;
+    ev.preventDefault();
+    var y=box.getBoundingClientRect().top+(window.pageYOffset||0)-24;
+    window.scrollTo({top:Math.max(0,y),behavior:&#x27;smooth&#x27;});
+    setTimeout(function(){var i=box.querySelector(&#x27;input:not([type=hidden]),select,textarea&#x27;);if(i)try{i.focus({preventScroll:true})}catch(e){}},700);
+  });
 })();
 &lt;/script&gt;
 &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section>
