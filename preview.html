@@ -401,6 +401,17 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     a.style.setProperty(&#x27;overflow&#x27;,&#x27;visible&#x27;,&#x27;important&#x27;);
     a=a.parentElement;
   }
+  /* tira o espaço vertical (padding/margem/altura mínima) das caixas do RD ao redor do texto e do formulário:
+     quem define o respiro da seção é o CSS da seção (--sbz-pad-y) */
+  function tight(el){
+    while(el&amp;&amp;el!==document.body&amp;&amp;!/^rd-section/.test(el.id||&#x27;&#x27;)){
+      [&#x27;padding-top&#x27;,&#x27;padding-bottom&#x27;,&#x27;margin-top&#x27;,&#x27;margin-bottom&#x27;,&#x27;min-height&#x27;].forEach(function(p){el.style.setProperty(p,&#x27;0&#x27;,&#x27;important&#x27;)});
+      el=el.parentElement;
+    }
+  }
+  tight(h.parentElement);
+  (function waitBox(n){var b=document.getElementById(&#x27;rd-box-mnhrcpmi&#x27;);if(b)tight(b.parentElement);else if(n&lt;20)setTimeout(function(){waitBox(n+1)},250)})(0);
+
   /* centraliza o texto na vertical com o formulário: mede os dois e compensa a diferença (só quando estão lado a lado) */
   var off=0,inner=h.querySelector(&#x27;.sbz-hero__inner&#x27;);
   function center(){

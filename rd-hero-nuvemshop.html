@@ -173,6 +173,17 @@
     a.style.setProperty('overflow','visible','important');
     a=a.parentElement;
   }
+  /* tira o espaço vertical (padding/margem/altura mínima) das caixas do RD ao redor do texto e do formulário:
+     quem define o respiro da seção é o CSS da seção (--sbz-pad-y) */
+  function tight(el){
+    while(el&&el!==document.body&&!/^rd-section/.test(el.id||'')){
+      ['padding-top','padding-bottom','margin-top','margin-bottom','min-height'].forEach(function(p){el.style.setProperty(p,'0','important')});
+      el=el.parentElement;
+    }
+  }
+  tight(h.parentElement);
+  (function waitBox(n){var b=document.getElementById('rd-box-mnhrcpmi');if(b)tight(b.parentElement);else if(n<20)setTimeout(function(){waitBox(n+1)},250)})(0);
+
   /* centraliza o texto na vertical com o formulário: mede os dois e compensa a diferença (só quando estão lado a lado) */
   var off=0,inner=h.querySelector('.sbz-hero__inner');
   function center(){
