@@ -21,6 +21,17 @@
 #rd-section-mnhr3s8z > *{position:relative;z-index:1;width:100%;min-height:0 !important;height:auto !important;padding-top:0 !important;padding-bottom:0 !important;margin-top:0 !important;margin-bottom:0 !important}
 #rd-section-mnhr3s8z > * > *{min-height:0 !important}
 
+/* linha e colunas do RD (ids vistos no editor): sem padding/margem/altura vertical — o respiro é só o --sbz-pad-y */
+#rd-section-mnhr3s8z .bricks--row,
+#rd-section-mnhr3s8z .bricks--column,
+#rd-section-mnhr3s8z .bricks--column > div:not(#rd-box-mnhrcpmi),
+#rd-section-mnhr3s8z .bricks--column > div:not(#rd-box-mnhrcpmi) > div:not(#rd-box-mnhrcpmi):not(.sbz-hero){
+  padding-top:0 !important;padding-bottom:0 !important;
+  margin-top:0 !important;margin-bottom:0 !important;
+  min-height:0 !important;height:auto !important;
+}
+#rd-section-mnhr3s8z .bricks--row{align-items:center !important}
+
 /* o bloco de texto (e as caixas do RD ao redor dele) ficam transparentes para o fundo aparecer,
    e o texto é centralizado verticalmente na altura do formulário */
 #rd-section-mnhr3s8z :has(.sbz-hero){background:transparent !important;background-color:transparent !important;box-shadow:none !important}
