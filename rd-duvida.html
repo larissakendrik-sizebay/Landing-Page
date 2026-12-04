@@ -4,9 +4,12 @@
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
+  /* fundo da seção já no carregamento (sem esperar o JS) */
+  section:has(.sbz-dv){background-color:#EAF5FF !important;background-image:none !important}
   .sbz-dv{
     --ink:#222222;--body:#434a50;--accent:#2f82bc;--soft:#EAF5FF;--line:#ECE8F8;
     position:relative;width:100%;max-width:100%;min-width:0;box-sizing:border-box;

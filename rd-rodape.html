@@ -2,6 +2,8 @@
   O fundo #222222 é aplicado pelo próprio bloco na seção do RD.
 -->
 <style>
+  /* fundo da seção já no carregamento (sem esperar o JS) */
+  section:has(.sbz-ft){background:#222222 !important;padding-top:0 !important;padding-bottom:0 !important;margin-top:0 !important;margin-bottom:0 !important;overflow:hidden !important}
   .sbz-ft{
     position:relative;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
     min-height:0;padding:20px 24px;display:flex;align-items:center;justify-content:center;gap:24px;
