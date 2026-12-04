@@ -1,0 +1,10 @@
+# Landing Page Sizebay × Nuvemshop
+
+Leia `DESIGN-GUIDELINES.md` antes de qualquer trabalho. Ele contém a identidade visual (Figma) e as
+**regras fixas para blocos HTML no RD Station** (alinhamento, margem no mobile, hovers sem corte,
+gradientes animados, convivência com o RD). Aplique-as sempre, sem o usuário precisar pedir.
+
+- Responder em português do Brasil.
+- Altura de linha sempre em %.
+- Cada bloco: `.css` do fundo (seção) + `.html` só com conteúdo e animações; adicionar ao `build-preview.py`.
+- Toda alteração em HTML/CSS: conferir desktop e mobile, commitar, enviar os arquivos ao usuário.

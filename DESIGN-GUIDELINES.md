@@ -82,3 +82,27 @@ suaves, texto grafite. Nada de blocos chapados em azul-marinho.
 - **Sempre que um HTML for criado ou alterado, enviar o arquivo para o usuário ver** (SendUserFile com o `.html` renderizado), junto com o resumo do que mudou.
 - **Preview:** `python3 build-preview.py` gera `preview.html` (blocos montados, com alternância desktop/tablet/mobile); adicionar cada bloco novo em `BLOCOS`.
 - **Estrutura de cada bloco no RD:** o fundo (gradiente/cores) vai em um arquivo `.css` separado, colado na edição avançada da seção (pelo ID `#rd-section-...`); o bloco HTML leva só o conteúdo + animações. Hero: seção `#rd-section-mnhr3s8z` → `rd-hero-nuvemshop-fundo.css` + `rd-hero-nuvemshop.html`.
+
+## Regras fixas para todo bloco HTML no RD Station (valem para qualquer página)
+Estas regras não mudam de página para página. Aplicar **sempre**, sem o usuário precisar pedir, e conferir antes de enviar.
+
+### Layout e alinhamento
+- **Alinhamento vertical:** conteúdo ao lado de formulário/imagem fica **centralizado na vertical** com o vizinho (medir e compensar por script, não depender do layout do RD). Empilhado (tablet/mobile): sem compensação.
+- **Alinhamento interno:** ícones, bandeiras, setas e textos na mesma linha ficam **centralizados no eixo** (ex.: bandeira do telefone alinhada ao número).
+- **Margem lateral no mobile/tablet:** mínimo de **24 px** nas laterais (texto e formulário na mesma linha de borda); 24 px de respiro embaixo antes do próximo elemento. Nunca texto colado na borda da tela.
+- **Mobile é entregue junto com o desktop** em todo bloco: títulos menores (32/16), colunas empilhadas, espaçamentos reduzidos, sem rolagem horizontal. Testar em 390 px antes de enviar.
+- Quebra de título: manter o número de linhas do Figma (ex.: título do hero em 3 linhas no desktop).
+
+### Convivência com o RD (ele sobrescreve estilos)
+- Caixas do RD ao redor do bloco ficam **sem fundo** (script limpa `background` e libera `overflow`) — senão aparece azul atrás do texto e hover/sombra são cortados.
+- **Zerar margens** dos elementos do bloco (`margin:0 !important`) e controlar o respiro só por `gap`.
+- **Forçar com `!important`** cor, fonte e peso de títulos/textos (o RD pinta h1 de azul-marinho).
+- Fundo/gradiente vai em **CSS separado** na seção (`#rd-section-…`); formulário nativo estilizado por `#rd-box-…`. Campo de telefone: tratar tanto `.iti__*` quanto `.intl-tel-input/.flag-container/.selected-flag`.
+
+### Animações e hovers
+- Hover que **move ou dá sombra** (tag, logos, botões, cards) tem que ter **folga ao redor** e `overflow:visible` nos pais — **nunca cortar**. Se cortar, corrigir o corte, não remover o hover.
+- **Gradientes animados** (anel do formulário, contorno de tags): rotação via script (variável `--sbz-a`), ciclo de 3–4 s, cores contrastadas o bastante para **dar para ver o movimento**.
+- Sempre `prefers-reduced-motion`.
+
+### Entrega
+- A cada criação/alteração: gerar o preview (`python3 build-preview.py`), conferir desktop e mobile, commitar e **enviar os arquivos** (`.html` e `.css`) ao usuário.
