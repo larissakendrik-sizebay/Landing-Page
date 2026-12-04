@@ -105,7 +105,7 @@
     .sbz-cta h2{font-size:32px}
     .sbz-cta__copy p{font-size:17px}
     .sbz-cta__btn{align-self:stretch}
-    .sbz-cta__view{align-self:auto;max-width:640px;margin:0 auto;width:100%}
+    .sbz-cta__view{align-self:auto;max-width:640px;margin:0 auto;width:calc(100% - 48px)}
   }
   @media (max-width:520px){
     .sbz-cta__logos{width:250px}
@@ -230,11 +230,11 @@
   var view=root.querySelector('.sbz-cta__view'),scene=root.querySelector('.sbz-cta__scene');
   function fit(){
     var w=view.clientWidth,mob=innerWidth<=900;
-    var span=mob?600:663,ox=mob?-48:0;
+    var span=663,ox=0;
     root.style.setProperty('--k',(w/span).toFixed(4));
     scene.style.setProperty('--ox',(ox*w/span).toFixed(2));
-    root.style.setProperty('--ds',mob?1.1:1);
-    view.style.height=(800*w/span*(mob?.9:1)).toFixed(0)+'px';
+    root.style.setProperty('--ds',mob?1.15:1);
+    view.style.height=(800*w/span*1).toFixed(0)+'px';
   }
   fit();addEventListener('resize',fit);addEventListener('load',fit);
   if(window.ResizeObserver)new ResizeObserver(fit).observe(view);

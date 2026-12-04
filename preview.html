@@ -2145,7 +2145,7 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     .sbz-cta h2{font-size:32px}
     .sbz-cta__copy p{font-size:17px}
     .sbz-cta__btn{align-self:stretch}
-    .sbz-cta__view{align-self:auto;max-width:640px;margin:0 auto;width:100%}
+    .sbz-cta__view{align-self:auto;max-width:640px;margin:0 auto;width:calc(100% - 48px)}
   }
   @media (max-width:520px){
     .sbz-cta__logos{width:250px}
@@ -2270,11 +2270,11 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   var view=root.querySelector(&#x27;.sbz-cta__view&#x27;),scene=root.querySelector(&#x27;.sbz-cta__scene&#x27;);
   function fit(){
     var w=view.clientWidth,mob=innerWidth&lt;=900;
-    var span=mob?600:663,ox=mob?-48:0;
+    var span=663,ox=0;
     root.style.setProperty(&#x27;--k&#x27;,(w/span).toFixed(4));
     scene.style.setProperty(&#x27;--ox&#x27;,(ox*w/span).toFixed(2));
-    root.style.setProperty(&#x27;--ds&#x27;,mob?1.1:1);
-    view.style.height=(800*w/span*(mob?.9:1)).toFixed(0)+&#x27;px&#x27;;
+    root.style.setProperty(&#x27;--ds&#x27;,mob?1.15:1);
+    view.style.height=(800*w/span*1).toFixed(0)+&#x27;px&#x27;;
   }
   fit();addEventListener(&#x27;resize&#x27;,fit);addEventListener(&#x27;load&#x27;,fit);
   if(window.ResizeObserver)new ResizeObserver(fit).observe(view);
