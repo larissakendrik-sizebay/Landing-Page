@@ -51,7 +51,12 @@ suaves, texto grafite. Nada de blocos chapados em azul-marinho.
 ## Espaçamento
 - Seções: 110 px de respiro vertical (topo/baixo).
 - Tag → título: 24 px. Cabeçalho → conteúdo: 56 px.
-- Título → descrição dentro de cards, passos e itens de lista: 12 px (6 px era apertado demais).
+- Título → descrição dentro de cards, passos e itens de lista: 12 px (6 px era apertado demais). Estrutura: ícone → 20 px → frame [título + 12 px + descrição] (igual em Cards e Passos).
+
+## Alinhamento vertical
+- Cabeçalhos de seção (título à esquerda, subtítulo à direita): `space-between` na horizontal e alinhamento **inferior** (base) na vertical — vale para todos os blocos, incluindo Ciência.
+- Linhas de cards/passos: alinhadas ao topo; números de impacto e hero: centralizados.
+- Altura de linha sempre em % também nos textos com trechos em negrito (estilo misto).
 
 ## Componentes
 - **Tag (pill):** fundo branco, borda 1.5px em gradiente rosa→roxo→azul, bolinha em gradiente, texto `#2f82bc` 14.
