@@ -1601,7 +1601,15 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     acc=0;wheelLock=now+600;
     set(n,true);
   }
-  window.addEventListener(&#x27;wheel&#x27;,onWheel,{passive:false,capture:true});
+  var seen=null;
+  function onceWheel(e){if(e===seen)return;seen=e;onWheel(e)}        /* o mesmo gesto pode chegar por mais de um caminho */
+  [window,document,root,panel].forEach(function(t){t.addEventListener(&#x27;wheel&#x27;,onceWheel,{passive:false,capture:true})});
+  /* reserva para páginas que bloqueiam o evento &quot;wheel&quot; por outra rotina */
+  window.addEventListener(&#x27;mousewheel&#x27;,function(e){
+    if(e===seen)return;
+    if(e.wheelDelta&amp;&amp;!e.deltaY)e.deltaY=-e.wheelDelta;
+    onWheel({clientX:e.clientX,clientY:e.clientY,deltaY:-(e.wheelDelta||0),deltaMode:0,ctrlKey:e.ctrlKey,preventDefault:function(){e.preventDefault()}});
+  },{passive:false,capture:true});
   if(mq.addEventListener)mq.addEventListener(&#x27;change&#x27;,place);else if(mq.addListener)mq.addListener(place);
   place();
   /* troca sozinho a cada 6 s no desktop, enquanto o bloco está na tela e o mouse não está em cima */
