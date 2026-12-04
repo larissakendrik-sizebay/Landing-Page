@@ -18,6 +18,13 @@
     -webkit-font-smoothing:antialiased;
   }
   .sbz-hero *{box-sizing:border-box}
+  /* sem fundo: tira qualquer cor das caixas do RD que envolvem este bloco */
+  .sbz-hero,
+  :has(.sbz-hero):not(html):not(body){
+    background:transparent !important;
+    background-color:transparent !important;
+    box-shadow:none !important;
+  }
 
   /* ---------- conteúdo ---------- */
   .sbz-hero__inner{
