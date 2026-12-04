@@ -116,3 +116,6 @@ Estas regras não mudam de página para página. Aplicar **sempre**, sem o usuá
 ### Entrega dos arquivos (regra fixa)
 - O **CSS** vai todo junto num arquivo só: `rd-css-completo.css` (gerado pelo `build-preview.py`, com o trecho de cada seção separado por comentário). Enviar esse arquivo quando qualquer CSS mudar.
 - O **HTML** de cada bloco vai separado, em arquivo próprio. **Nunca** juntar HTML e CSS no mesmo arquivo, nem reenviar um só porque o outro mudou: mandar apenas o que de fato foi alterado.
+
+### Botões (regra fixa)
+- Todo botão de CTA ("Quero testar agora" etc.) leva ao formulário do hero: rola suave até `#rd-box-mnhrcpmi` (fallback `#rd-section-mnhr3s8z`) e foca o primeiro campo; `href="#rd-box-mnhrcpmi"` como reserva.

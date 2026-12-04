@@ -11,6 +11,7 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
 .b:nth-of-type(2) iframe{height:140px !important}
 .b:nth-of-type(3) iframe{height:var(--h3,780px) !important}
 .b:nth-of-type(4) iframe{height:1200px !important}
+.b:nth-of-type(5) iframe{height:1000px !important}
 </style></head><body>
 <div class="bar"><b>Preview</b><button id="d" class="on">Desktop</button><button id="t">Tablet</button><button id="m">Mobile</button></div>
 <section class="b"><h2>1 · Hero</h2><div class="fr"><iframe srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;pt-BR&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
@@ -1060,6 +1061,195 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
         sec.style.setProperty(&#x27;--bx&#x27;+(i+1),(Math.sin(s/A[i][2]*6.283+i)*A[i][0]).toFixed(2)+&#x27;%&#x27;);
         sec.style.setProperty(&#x27;--by&#x27;+(i+1),(Math.cos(s/A[i][3]*6.283+i*2)*A[i][1]).toFixed(2)+&#x27;%&#x27;);
       }
+    }
+    requestAnimationFrame(loop);
+  })(t0);
+})();
+&lt;/script&gt;
+&lt;/section&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section>
+<section class="b"><h2>5 · Ciência</h2><div class="fr"><iframe srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;pt-BR&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;body{margin:0;background:#fff}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section id=&quot;rd-section-ciencia&quot; style=&quot;padding:0 24px&quot;&gt;&lt;!-- ===== 5 · Ciência (subtítulo + pílulas + card com imagem, título, texto e botão) – colar em um bloco HTML do RD Station =====
+  Não precisa de CSS de seção: o fundo branco é o da seção e o gradiente fica dentro do card (já neste bloco).
+  O botão rola até o formulário do hero (#rd-box-mnhrcpmi).
+--&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+&lt;style&gt;
+  .sbz-ci{
+    --ink:#222222;--body:#434a50;--accent:#2f82bc;
+    position:relative;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+    padding:110px 24px;
+    font-family:&#x27;Outfit&#x27;,system-ui,-apple-system,&#x27;Segoe UI&#x27;,Roboto,Arial,sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;overflow:visible;
+  }
+  .sbz-ci *{box-sizing:border-box}
+  .sbz-ci__wrap{max-width:1370px;margin:0 auto;display:flex;flex-direction:column;gap:54px}
+  .sbz-ci h2,.sbz-ci p,.sbz-ci ul{margin:0 !important;padding:0}
+
+  /* cabeçalho: subtítulo à esquerda, pílulas à direita (alinhadas pela base) */
+  .sbz-ci__head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+  .sbz-ci__lead{max-width:572px;font-size:20px;line-height:150%;font-weight:400;color:var(--body) !important}
+  .sbz-ci__lead strong{font-weight:600;color:var(--body)}
+  .sbz-ci__pills{list-style:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:14px;padding:10px !important;margin:-10px !important}
+  .sbz-ci__pills li{list-style:none;margin:0;padding:0}
+  .sbz-ci__pill{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 18px;white-space:nowrap;
+    border:1.5px solid transparent;border-radius:100px;
+    background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#F59CC0,#A98BF0 50%,#4FA3EA) border-box;
+    font-size:14px;line-height:120%;font-weight:500;color:var(--accent) !important;
+    transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease;cursor:default;
+  }
+  .sbz-ci__pill::before{content:&quot;&quot;;width:8px;height:8px;border-radius:50%;flex:none;background:linear-gradient(135deg,#F59CC0,#A98BF0)}
+  .sbz-ci__pills li:hover .sbz-ci__pill{transform:translateY(-3px);box-shadow:0 8px 18px rgba(110,90,200,.16)}
+
+  /* card: gradiente suave dentro, imagem à esquerda, texto à direita */
+  .sbz-ci__stage{padding:24px;margin:-24px}                       /* folga para a sombra do hover */
+  .sbz-ci__card{
+    position:relative;overflow:hidden;isolation:isolate;border-radius:40px;background:#fff;
+    min-height:555px;display:grid;grid-template-columns:756px minmax(0,1fr);align-items:center;
+    box-shadow:0 8px 24px rgba(110,90,200,.08);
+    transition:box-shadow .4s ease;
+  }
+  .sbz-ci__card:hover{box-shadow:0 20px 48px rgba(110,90,200,.16)}
+  .sbz-ci__card::before{
+    content:&quot;&quot;;position:absolute;inset:-6%;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(ellipse 34% 60% at calc(14% + var(--bx1,0%)) calc(0% + var(--by1,0%)),   rgba(191,224,250,.85) 0%,rgba(191,224,250,0) 100%),
+      radial-gradient(ellipse 30% 55% at calc(60% + var(--bx3,0%)) calc(0% + var(--by3,0%)),   rgba(134,194,243,.45) 0%,rgba(134,194,243,0) 100%),
+      radial-gradient(ellipse 34% 70% at calc(92% + var(--bx4,0%)) calc(55% + var(--by4,0%)),  rgba(185,166,243,.55) 0%,rgba(185,166,243,0) 100%),
+      radial-gradient(ellipse 22% 40% at calc(100% + var(--bx5,0%)) calc(0% + var(--by5,0%)),  rgba(247,193,217,.55) 0%,rgba(247,193,217,0) 100%),
+      radial-gradient(ellipse 30% 50% at calc(30% + var(--bx2,0%)) calc(105% + var(--by2,0%)), rgba(245,181,208,.40) 0%,rgba(245,181,208,0) 100%);
+  }
+  .sbz-ci__img{align-self:end;width:756px;max-width:100%;height:auto;aspect-ratio:756/556;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-origin:50% 100%}
+  .sbz-ci__card:hover .sbz-ci__img{transform:scale(1.03)}
+  .sbz-ci__txt{display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:473px;padding:40px 24px 40px 71px;margin:0}
+  .sbz-ci h2{font-size:40px;line-height:120%;font-weight:500;color:var(--ink) !important}
+  .sbz-ci__txt p{font-size:16px;line-height:150%;font-weight:400;color:var(--body) !important}
+  .sbz-ci__txt p strong{font-weight:600}
+
+  /* botão (leva ao formulário do hero) */
+  .sbz-ci__btn{
+    display:inline-flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:8px 8px 8px 32px;border-radius:100px;background:var(--accent);
+    color:#fff !important;font-size:17px;line-height:120%;font-weight:600;text-decoration:none !important;
+    box-shadow:0 10px 24px rgba(47,130,188,.30);
+    transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,background-color .25s ease;
+  }
+  .sbz-ci__btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(47,130,188,.38);background:#2874ab}
+  .sbz-ci__arrow{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+  .sbz-ci__arrow svg{width:18px;height:18px;display:block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .sbz-ci__btn:hover .sbz-ci__arrow svg{transform:translate(2px,-2px)}
+
+  /* animações: entrada quando o bloco aparece na tela (só com JS; sem JS tudo visível) */
+  .sbz-ci.is-ready .sbz-rise{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease;transition-delay:calc(var(--i,0) * .1s)}
+  .sbz-ci.is-ready:not(.is-in) .sbz-rise{opacity:0;transform:translateY(26px)}
+  .sbz-ci.is-ready .sbz-ci__img.sbz-rise{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:.35s}
+  .sbz-ci.is-ready:not(.is-in) .sbz-ci__img.sbz-rise{transform:translateX(-28px)}
+
+  @media (max-width:1279px){
+    .sbz-ci__card{grid-template-columns:minmax(0,.95fr) minmax(0,1fr)}
+    .sbz-ci__img{width:100%}
+    .sbz-ci__txt{padding-left:32px}
+    .sbz-ci h2{font-size:34px}
+  }
+  @media (max-width:1023px){
+    .sbz-ci{padding:80px 24px}
+    .sbz-ci__head{flex-direction:column;align-items:flex-start;gap:24px}
+    .sbz-ci__pills{justify-content:flex-start}
+    .sbz-ci__lead{font-size:18px}
+    .sbz-ci__card{grid-template-columns:1fr;min-height:0;align-items:start}
+    .sbz-ci__img{width:min(100%,560px);margin:24px auto 0}
+    .sbz-ci__txt{max-width:none;padding:32px 32px 40px}
+    .sbz-ci h2{font-size:32px}
+  }
+  @media (max-width:640px){
+    .sbz-ci{padding:56px 24px}
+    .sbz-ci__wrap{gap:28px}
+    .sbz-ci__lead{font-size:16px}
+    .sbz-ci__pills{gap:10px}
+    .sbz-ci__card{border-radius:28px}
+    .sbz-ci__img{margin-top:16px}
+    .sbz-ci__txt{padding:28px 24px 32px;gap:20px}
+    .sbz-ci h2{font-size:28px}
+    .sbz-ci__btn{align-self:stretch}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sbz-ci.is-ready .sbz-rise,.sbz-ci.is-ready .sbz-ci__img.sbz-rise{transition:none}
+    .sbz-ci.is-ready:not(.is-in) .sbz-rise,.sbz-ci.is-ready:not(.is-in) .sbz-ci__img.sbz-rise{opacity:1;transform:none}
+  }
+&lt;/style&gt;
+
+&lt;section class=&quot;sbz-ci&quot; aria-label=&quot;Ciência aplicada à moda&quot;&gt;
+  &lt;div class=&quot;sbz-ci__wrap&quot;&gt;
+    &lt;header class=&quot;sbz-ci__head&quot;&gt;
+      &lt;p class=&quot;sbz-ci__lead sbz-rise&quot; style=&quot;--i:0&quot;&gt;Combinamos &lt;strong&gt;antropometria, estatística, ciência de dados e expertise&lt;/strong&gt; em moda para entender as particularidades de cada corpo e de cada peça.&lt;/p&gt;
+      &lt;ul class=&quot;sbz-ci__pills&quot;&gt;
+        &lt;li class=&quot;sbz-rise&quot; style=&quot;--i:1&quot;&gt;&lt;span class=&quot;sbz-ci__pill&quot;&gt;Tecnologia inteligente&lt;/span&gt;&lt;/li&gt;
+        &lt;li class=&quot;sbz-rise&quot; style=&quot;--i:2&quot;&gt;&lt;span class=&quot;sbz-ci__pill&quot;&gt;Expertise humana&lt;/span&gt;&lt;/li&gt;
+        &lt;li class=&quot;sbz-rise&quot; style=&quot;--i:3&quot;&gt;&lt;span class=&quot;sbz-ci__pill&quot;&gt;Ciência aplicada à moda&lt;/span&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/header&gt;
+    &lt;div class=&quot;sbz-ci__stage&quot;&gt;
+      &lt;div class=&quot;sbz-ci__card sbz-rise&quot; style=&quot;--i:4&quot;&gt;
+        &lt;img class=&quot;sbz-ci__img sbz-rise&quot; style=&quot;--i:5&quot; src=&quot;https://d335luupugsy2.cloudfront.net/cms/files/933366/1796408504/$u5kxd62r4yf&quot; alt=&quot;Mãos medindo o ombro de um blazer cinza em um manequim com fita métrica&quot; width=&quot;756&quot; height=&quot;556&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
+        &lt;div class=&quot;sbz-ci__txt&quot;&gt;
+          &lt;h2 class=&quot;sbz-rise&quot; style=&quot;--i:6&quot;&gt;As recomendações da Sizebay vão além do algoritmo.&lt;/h2&gt;
+          &lt;p class=&quot;sbz-rise&quot; style=&quot;--i:7&quot;&gt;Nosso time de &lt;strong&gt;modelagem e catálogo&lt;/strong&gt; trabalha continuamente para transformar conhecimento técnico sobre corpos, medidas, modelagens e características dos produtos em dados confiáveis e recomendações mais precisas.&lt;/p&gt;
+          &lt;a class=&quot;sbz-ci__btn sbz-rise&quot; style=&quot;--i:8&quot; href=&quot;#rd-box-mnhrcpmi&quot; data-sbz-form&gt;
+            Quero testar agora
+            &lt;span class=&quot;sbz-ci__arrow&quot;&gt;&lt;svg viewBox=&quot;0 0 18 18&quot; fill=&quot;none&quot; stroke=&quot;#2F82BC&quot; stroke-width=&quot;1.65&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7.5 13.5L13.5 7.5&quot;/&gt;&lt;path d=&quot;M8.25 7.5H13.5V12.75&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+          &lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;script&gt;
+(function(){
+  var root=document.currentScript.previousElementSibling;
+  if(!root||!root.classList.contains(&#x27;sbz-ci&#x27;))return;
+  /* caixas do RD ao redor: sem fundo, sem espaço vertical e sem cortar hover/sombra */
+  var a=root.parentElement;
+  while(a&amp;&amp;a!==document.body&amp;&amp;!/^rd-section/.test(a.id||&#x27;&#x27;)){
+    a.style.setProperty(&#x27;background&#x27;,&#x27;transparent&#x27;,&#x27;important&#x27;);
+    a.style.setProperty(&#x27;overflow&#x27;,&#x27;visible&#x27;,&#x27;important&#x27;);
+    a.style.setProperty(&#x27;min-width&#x27;,&#x27;0&#x27;,&#x27;important&#x27;);a.style.setProperty(&#x27;max-width&#x27;,&#x27;100%&#x27;,&#x27;important&#x27;);
+    [&#x27;padding-top&#x27;,&#x27;padding-bottom&#x27;,&#x27;margin-top&#x27;,&#x27;margin-bottom&#x27;,&#x27;min-height&#x27;].forEach(function(p){a.style.setProperty(p,&#x27;0&#x27;,&#x27;important&#x27;)});
+    a=a.parentElement;
+  }
+  root.classList.add(&#x27;is-ready&#x27;);
+  /* entrada quando aparece na tela (mede pela janela de fora se o RD mostrar a página em iframe) */
+  function sbzWatch(el,cb){
+    var done=false,tm,P,fe=null;
+    function fire(){if(done)return;done=true;clearInterval(tm);cb()}
+    try{fe=window.frameElement;P=window.parent;if(fe)void P.innerHeight}catch(e){fe=null}
+    if(fe){
+      tm=setInterval(function(){try{var r=el.getBoundingClientRect(),f=fe.getBoundingClientRect(),t=f.top+r.top,b=f.top+r.bottom;if(b&gt;0&amp;&amp;t&lt;P.innerHeight*.85)fire()}catch(e){fire()}},200);
+    }else if(&#x27;IntersectionObserver&#x27; in window){
+      var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.15,rootMargin:&#x27;0px 0px -12% 0px&#x27;});io.observe(el);
+    }else fire();
+  }
+  sbzWatch(root,function(){root.classList.add(&#x27;is-in&#x27;)});
+  /* botão: rola suave até o formulário do hero e foca o primeiro campo */
+  var btn=root.querySelector(&#x27;[data-sbz-form]&#x27;);
+  btn.addEventListener(&#x27;click&#x27;,function(ev){
+    var box=document.getElementById(&#x27;rd-box-mnhrcpmi&#x27;)||document.getElementById(&#x27;rd-section-mnhr3s8z&#x27;);
+    if(!box)return;                                   /* sem o formulário na página: segue o link normal */
+    ev.preventDefault();
+    var y=box.getBoundingClientRect().top+(window.pageYOffset||0)-24;
+    window.scrollTo({top:Math.max(0,y),behavior:&#x27;smooth&#x27;});
+    setTimeout(function(){var i=box.querySelector(&#x27;input:not([type=hidden]),select,textarea&#x27;);if(i)try{i.focus({preventScroll:true})}catch(e){}},700);
+  });
+  /* manchas do gradiente do card se movendo devagar */
+  var card=root.querySelector(&#x27;.sbz-ci__card&#x27;),t0=performance.now();
+  var A=[[7,6,13,17],[6,8,16,12],[8,5,19,14],[7,7,15,21],[6,5,18,11]];
+  (function loop(t){
+    var s=(t-t0)/1000;
+    for(var i=0;i&lt;5;i++){
+      card.style.setProperty(&#x27;--bx&#x27;+(i+1),(Math.sin(s/A[i][2]*6.283+i)*A[i][0]).toFixed(2)+&#x27;%&#x27;);
+      card.style.setProperty(&#x27;--by&#x27;+(i+1),(Math.cos(s/A[i][3]*6.283+i*2)*A[i][1]).toFixed(2)+&#x27;%&#x27;);
     }
     requestAnimationFrame(loop);
   })(t0);
