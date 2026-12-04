@@ -2335,14 +2335,14 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   }
   .sbz-ft *{box-sizing:border-box}
   .sbz-ft svg{display:block;height:auto;flex:none}
-  .sbz-ft__siz{width:97px}
-  .sbz-ft__nuv{width:173px}
+  .sbz-ft__siz{width:97px !important}
+  .sbz-ft__nuv{width:173px !important}
   .sbz-ft__sep{width:1px;height:23px;background:rgba(255,255,255,.4);flex:none}
   .sbz-ft.is-ready .sbz-fade{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * .12s)}
   .sbz-ft.is-ready:not(.is-in) .sbz-fade{opacity:0;transform:translateY(10px)}
   @media (max-width:520px){
     .sbz-ft{gap:20px;padding:32px 24px}
-    .sbz-ft__siz{width:80px}.sbz-ft__nuv{width:142px}
+    .sbz-ft__siz{width:80px !important}.sbz-ft__nuv{width:142px !important}
   }
   @media (prefers-reduced-motion:reduce){
     .sbz-ft.is-ready .sbz-fade{transition:none}
@@ -2415,8 +2415,12 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   if(sec){
     sec.style.setProperty(&#x27;background&#x27;,&#x27;#222222&#x27;,&#x27;important&#x27;);
     sec.style.setProperty(&#x27;overflow&#x27;,&#x27;hidden&#x27;,&#x27;important&#x27;);
+    [&#x27;padding-top&#x27;,&#x27;padding-bottom&#x27;,&#x27;margin-top&#x27;,&#x27;margin-bottom&#x27;].forEach(function(p){sec.style.setProperty(p,&#x27;0&#x27;,&#x27;important&#x27;)});
+    sec.style.setProperty(&#x27;min-height&#x27;,&#x27;0&#x27;,&#x27;important&#x27;);sec.style.setProperty(&#x27;height&#x27;,&#x27;auto&#x27;,&#x27;important&#x27;);
   }
-  sbzWatch(root,function(){root.classList.add(&#x27;is-in&#x27;);setTimeout(function(){root.classList.add(&#x27;is-done&#x27;)},1800)});
+  /* rodapé: entra quando aparece; se o observador falhar, aparece sozinho após 2,5 s (nunca fica escondido) */
+  var shown=false;function show(){if(shown)return;shown=true;root.classList.add(&#x27;is-in&#x27;)}
+  sbzWatch(root,show);setTimeout(show,2500);
 })();
 &lt;/script&gt;
 &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section>
