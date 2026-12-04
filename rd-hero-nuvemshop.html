@@ -1,10 +1,6 @@
-<!-- ===== 1 · Hero Sizebay × Nuvemshop (fundo + texto) – colar em um bloco HTML do RD Station =====
-  COMO MONTAR NO RD:
-  1) Seção com 2 colunas. Coluna ESQUERDA = este bloco HTML. Coluna DIREITA = formulário nativo do RD.
-  2) O fundo em gradiente é desenhado por este bloco e ocupa a largura toda da tela, atrás das duas colunas.
-  3) Deixe o fundo da seção do RD transparente/branco e sem padding vertical (o respiro já está aqui).
-  4) No celular as colunas empilham (texto em cima, formulário embaixo). Se o gradiente não alcançar o
-     formulário, aumente --sbz-bg-extra (bloco @media mobile) até cobrir a altura do formulário.
+<!-- ===== 1 · Hero Sizebay × Nuvemshop — SÓ TEXTO + ANIMAÇÕES – colar em um bloco HTML do RD Station =====
+  O fundo (gradiente) NÃO está aqui: use o arquivo rd-hero-nuvemshop-fundo.css na edição avançada
+  da seção #rd-section-mnhr3s8z. Este bloco vai na coluna da esquerda; o formulário nativo na direita.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,49 +11,13 @@
     --ink:#222222;
     --body:#434a50;
     --accent:#2f82bc;
-    --sbz-min:900px;          /* altura mínima do hero no desktop (igual ao Figma) */
-    --sbz-bg-extra:0px;       /* quanto o fundo desce além deste bloco (usado no mobile) */
     position:relative;
-    isolation:isolate;
-    display:flex;
-    align-items:center;
-    min-height:var(--sbz-min);
-    padding:90px 0;
+    width:100%;
     font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
     color:var(--ink);
     -webkit-font-smoothing:antialiased;
   }
   .sbz-hero *{box-sizing:border-box}
-
-  /* ---------- fundo: branco + manchas pastel difusas (rosa / azul / roxo) ---------- */
-  .sbz-hero__bg{
-    position:absolute;
-    z-index:-1;
-    top:0;
-    bottom:calc(var(--sbz-bg-extra) * -1);
-    left:var(--sbz-x,calc(50% - 50vw));   /* o script abaixo ajusta para colar na borda da tela */
-    width:100vw;
-    overflow:hidden;
-    background:#fff;
-    pointer-events:none;
-  }
-  .sbz-hero__bg i{
-    position:absolute;
-    display:block;
-    border-radius:50%;
-    background:radial-gradient(closest-side,var(--c) 0%,rgba(255,255,255,0) 100%);
-    opacity:var(--o);
-  }
-  /* posições em % do desenho 1920 x 900 */
-  .sbz-hero__bg .b1{--c:#BFE0FA;--o:.75;left:-17%;top:-40%;width:61%;height:92%}   /* azul claro  */
-  .sbz-hero__bg .b2{--c:#F5B5D0;--o:.55;left:-20%;top:36%;width:55%;height:92%}    /* rosa        */
-  .sbz-hero__bg .b3{--c:#86C2F3;--o:.50;left:32%;top:-47%;width:66%;height:100%}   /* azul        */
-  .sbz-hero__bg .b4{--c:#B9A6F3;--o:.50;left:60%;top:26%;width:51%;height:92%}     /* roxo        */
-  .sbz-hero__bg .b5{--c:#F7C1D9;--o:.50;left:74%;top:-29%;width:35%;height:60%}    /* rosa topo   */
-  .sbz-hero__bg::after{                         /* fade inferior para o branco */
-    content:"";position:absolute;left:0;right:0;bottom:0;height:22%;
-    background:linear-gradient(180deg,rgba(255,255,255,0),#fff);
-  }
 
   /* ---------- conteúdo ---------- */
   .sbz-hero__inner{
@@ -98,15 +58,6 @@
   .sbz-hero__sub strong{font-weight:600}
 
   /* ---------- animações e interações ---------- */
-  /* manchas do fundo flutuam bem devagar */
-  @keyframes sbz-drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(var(--dx,2%),var(--dy,3%),0) scale(1.06)}}
-  .sbz-hero__bg i{animation:sbz-drift var(--t,22s) ease-in-out infinite;will-change:transform}
-  .sbz-hero__bg .b1{--dx:4%;--dy:5%;--t:24s}
-  .sbz-hero__bg .b2{--dx:-3%;--dy:-4%;--t:28s}
-  .sbz-hero__bg .b3{--dx:-4%;--dy:6%;--t:26s}
-  .sbz-hero__bg .b4{--dx:3%;--dy:-5%;--t:30s}
-  .sbz-hero__bg .b5{--dx:-3%;--dy:4%;--t:22s}
-
   /* entrada em sequência (só ativa se o JavaScript rodar; sem JS tudo fica visível) */
   .sbz-hero.is-ready .sbz-rise{
     transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);
@@ -130,24 +81,19 @@
   .sbz-hero__sub:hover strong{background-size:100% 2px}
 
   @media (prefers-reduced-motion:reduce){
-    .sbz-hero__bg i,.sbz-hero__pill::before{animation:none}
+    .sbz-hero__pill::before{animation:none}
     .sbz-hero.is-ready .sbz-rise{transition:none}
     .sbz-hero.is-ready:not(.is-in) .sbz-rise{opacity:1;transform:none}
   }
 
   /* ---------- tablet ---------- */
   @media (max-width:1023px){
-    .sbz-hero{--sbz-min:0px;padding:72px 0 40px}
-    .sbz-hero__inner{max-width:640px;gap:44px}
+        .sbz-hero__inner{max-width:640px;gap:44px}
     .sbz-hero__title{font-size:38px;max-width:none}
   }
 
   /* ---------- mobile ---------- */
   @media (max-width:640px){
-    .sbz-hero{
-      padding:48px 0 24px;
-      --sbz-bg-extra:760px;   /* cobre a área do formulário que fica abaixo do texto */
-    }
     .sbz-hero__inner{gap:32px}
     .sbz-hero__logos{height:26px}
     .sbz-hero__text{gap:20px}
@@ -157,11 +103,7 @@
   }
 </style>
 
-<section class="sbz-hero" aria-label="Sizebay para Nuvemshop">
-  <div class="sbz-hero__bg" aria-hidden="true">
-    <i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i>
-  </div>
-
+<div class="sbz-hero" aria-label="Sizebay para Nuvemshop">
   <div class="sbz-hero__inner">
     <!-- logos Sizebay | Nuvemshop -->
     <svg class="sbz-hero__logos sbz-rise" style="--i:0" viewBox="0 0 364 34" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sizebay e Nuvemshop">
@@ -188,21 +130,15 @@
       <p class="sbz-hero__sub sbz-rise" style="--i:3">Com a Sizebay, sua loja oferece prova virtual + recomendação de tamanho + descoberta de produtos, <strong>direto na página do produto.</strong></p>
     </div>
   </div>
-</section>
+</div>
 
 <script>
-/* cola o fundo na borda esquerda da tela (coluna do RD) e dispara a animação de entrada */
+/* dispara a animação de entrada */
 (function(){
-  var h=document.currentScript.parentNode.querySelector('.sbz-hero')||document.querySelector('.sbz-hero');
+  var h=document.currentScript.parentNode.querySelector('.sbz-hero');
   if(!h)return;
-  var bg=h.querySelector('.sbz-hero__bg');
-  function fit(){bg.style.setProperty('--sbz-x',(-h.getBoundingClientRect().left)+'px')}
   h.classList.add('is-ready');
   requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add('is-in')})});
-  fit();addEventListener('resize',fit);addEventListener('load',fit);
-  if(window.ResizeObserver)new ResizeObserver(fit).observe(document.documentElement);
 })();
 </script>
 
-<!-- evita barra de rolagem horizontal causada pelo fundo de largura total (100vw) -->
-<style>html,body{overflow-x:clip}</style>

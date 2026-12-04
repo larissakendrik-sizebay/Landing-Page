@@ -1,0 +1,75 @@
+/* ===== 1 · Hero Sizebay × Nuvemshop — FUNDO (gradiente) =====
+   Colar na EDIÇÃO AVANÇADA (CSS) da seção #rd-section-mnhr3s8z do RD Station.
+   Texto + animações ficam no bloco HTML (rd-hero-nuvemshop.html); o formulário é o nativo do RD.
+   Ajustes rápidos: --sbz-pad-y (respiro vertical) e --sbz-min (altura mínima no desktop). */
+
+#rd-section-mnhr3s8z{
+  --sbz-pad-y:90px;
+  --sbz-min:900px;
+  position:relative !important;
+  isolation:isolate;
+  overflow:hidden;
+  background:#fff !important;
+  min-height:var(--sbz-min);
+  padding-top:var(--sbz-pad-y) !important;
+  padding-bottom:var(--sbz-pad-y) !important;
+  display:flex;
+  align-items:center;
+}
+#rd-section-mnhr3s8z > *{position:relative;z-index:1;width:100%}
+
+/* manchas pastel difusas (rosa / azul / roxo) — posições em % do desenho 1920 x 900 */
+#rd-section-mnhr3s8z::before{
+  content:"";
+  position:absolute;
+  inset:-8%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 30% 46% at 13% 7%,  rgba(191,224,250,.75) 0%, rgba(191,224,250,0) 100%),  /* azul claro */
+    radial-gradient(ellipse 28% 46% at 8% 82%,  rgba(245,181,208,.55) 0%, rgba(245,181,208,0) 100%),  /* rosa       */
+    radial-gradient(ellipse 33% 50% at 65% 3%,  rgba(134,194,243,.50) 0%, rgba(134,194,243,0) 100%),  /* azul       */
+    radial-gradient(ellipse 26% 46% at 85% 72%, rgba(185,166,243,.50) 0%, rgba(185,166,243,0) 100%),  /* roxo       */
+    radial-gradient(ellipse 18% 30% at 92% 1%,  rgba(247,193,217,.50) 0%, rgba(247,193,217,0) 100%);  /* rosa topo  */
+  animation:sbz-bg-drift 26s ease-in-out infinite;
+  will-change:transform;
+}
+/* fade inferior para o branco */
+#rd-section-mnhr3s8z::after{
+  content:"";
+  position:absolute;left:0;right:0;bottom:0;height:22%;
+  z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,0),#fff);
+}
+
+/* o fundo flutua bem devagar */
+@keyframes sbz-bg-drift{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(1.5%,2%,0) scale(1.05)}
+}
+@media (prefers-reduced-motion:reduce){
+  #rd-section-mnhr3s8z::before{animation:none}
+}
+
+/* tablet: colunas empilham, altura livre */
+@media (max-width:1023px){
+  #rd-section-mnhr3s8z{
+    --sbz-min:0px;
+    --sbz-pad-y:64px;
+  }
+}
+
+/* mobile: seção alta (texto + formulário), manchas maiores e mais próximas das bordas */
+@media (max-width:640px){
+  #rd-section-mnhr3s8z{--sbz-pad-y:40px}
+  #rd-section-mnhr3s8z::before{
+    inset:-4%;
+    background:
+      radial-gradient(ellipse 70% 14% at 15% 4%,  rgba(191,224,250,.80) 0%, rgba(191,224,250,0) 100%),
+      radial-gradient(ellipse 60% 14% at 0% 38%,  rgba(245,181,208,.55) 0%, rgba(245,181,208,0) 100%),
+      radial-gradient(ellipse 70% 14% at 90% 12%, rgba(134,194,243,.50) 0%, rgba(134,194,243,0) 100%),
+      radial-gradient(ellipse 60% 16% at 100% 62%,rgba(185,166,243,.50) 0%, rgba(185,166,243,0) 100%),
+      radial-gradient(ellipse 60% 14% at 20% 92%, rgba(247,193,217,.50) 0%, rgba(247,193,217,0) 100%);
+  }
+  #rd-section-mnhr3s8z::after{height:14%}
+}
