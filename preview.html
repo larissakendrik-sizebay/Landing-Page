@@ -474,9 +474,17 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     })(t0);
   }
   h.classList.add(&#x27;is-ready&#x27;);
-  /* a animação de entrada começa quando o bloco aparece na tela */
-  function go(){h.classList.add(&#x27;is-in&#x27;)}
-  if(&#x27;IntersectionObserver&#x27; in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();io.disconnect()}},{threshold:.15});io.observe(h)}else go();
+  function sbzWatch(el,cb){
+      var done=false,tm,P,fe=null;
+      function fire(){if(done)return;done=true;clearInterval(tm);cb()}
+      try{fe=window.frameElement;P=window.parent;if(fe)void P.innerHeight}catch(e){fe=null}
+      if(fe){  /* prévia do RD dentro de iframe: mede pela janela de fora, senão tudo &quot;já está visível&quot; */
+        tm=setInterval(function(){try{var r=el.getBoundingClientRect(),f=fe.getBoundingClientRect(),t=f.top+r.top,b=f.top+r.bottom;if(b&gt;0&amp;&amp;t&lt;P.innerHeight*.85)fire()}catch(e){fire()}},200);
+      }else if(&#x27;IntersectionObserver&#x27; in window){
+        var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.15,rootMargin:&#x27;0px 0px -12% 0px&#x27;});io.observe(el);
+      }else fire();
+    }
+  sbzWatch(h,function(){h.classList.add(&#x27;is-in&#x27;)});
 })();
 &lt;/script&gt;
 
@@ -668,8 +676,17 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   if(document.fonts&amp;&amp;document.fonts.ready)document.fonts.ready.then(layout);
 
   root.classList.add(&#x27;is-ready&#x27;);
-  function go(){root.classList.add(&#x27;is-in&#x27;)}
-  if(&#x27;IntersectionObserver&#x27; in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();io.disconnect()}},{threshold:.15});io.observe(root)}else go();
+  function sbzWatch(el,cb){
+      var done=false,tm,P,fe=null;
+      function fire(){if(done)return;done=true;clearInterval(tm);cb()}
+      try{fe=window.frameElement;P=window.parent;if(fe)void P.innerHeight}catch(e){fe=null}
+      if(fe){  /* prévia do RD dentro de iframe: mede pela janela de fora, senão tudo &quot;já está visível&quot; */
+        tm=setInterval(function(){try{var r=el.getBoundingClientRect(),f=fe.getBoundingClientRect(),t=f.top+r.top,b=f.top+r.bottom;if(b&gt;0&amp;&amp;t&lt;P.innerHeight*.85)fire()}catch(e){fire()}},200);
+      }else if(&#x27;IntersectionObserver&#x27; in window){
+        var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.15,rootMargin:&#x27;0px 0px -12% 0px&#x27;});io.observe(el);
+      }else fire();
+    }
+  sbzWatch(root,function(){root.classList.add(&#x27;is-in&#x27;)});
 })();
 &lt;/script&gt;
 &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div></section>
@@ -801,11 +818,17 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     a=a.parentElement;
   }
   root.classList.add(&#x27;is-ready&#x27;);
-  /* a animação de entrada dispara quando o bloco aparece na tela */
-  function go(){root.classList.add(&#x27;is-in&#x27;)}
-  if(&#x27;IntersectionObserver&#x27; in window){
-    var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();io.disconnect()}},{threshold:.15});io.observe(root);
-  }else go();
+  function sbzWatch(el,cb){
+      var done=false,tm,P,fe=null;
+      function fire(){if(done)return;done=true;clearInterval(tm);cb()}
+      try{fe=window.frameElement;P=window.parent;if(fe)void P.innerHeight}catch(e){fe=null}
+      if(fe){  /* prévia do RD dentro de iframe: mede pela janela de fora, senão tudo &quot;já está visível&quot; */
+        tm=setInterval(function(){try{var r=el.getBoundingClientRect(),f=fe.getBoundingClientRect(),t=f.top+r.top,b=f.top+r.bottom;if(b&gt;0&amp;&amp;t&lt;P.innerHeight*.85)fire()}catch(e){fire()}},200);
+      }else if(&#x27;IntersectionObserver&#x27; in window){
+        var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.15,rootMargin:&#x27;0px 0px -12% 0px&#x27;});io.observe(el);
+      }else fire();
+    }
+  sbzWatch(root,function(){root.classList.add(&#x27;is-in&#x27;)});
   /* contorno da tag girando */
   if(!(window.matchMedia&amp;&amp;matchMedia(&#x27;(prefers-reduced-motion:reduce)&#x27;).matches)){
     var pill=root.querySelector(&#x27;.sbz-plat__pill&#x27;),t0=performance.now();
@@ -1015,10 +1038,17 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     a=a.parentElement;
   }
   root.classList.add(&#x27;is-ready&#x27;);
-  function go(){root.classList.add(&#x27;is-in&#x27;)}
-  if(&#x27;IntersectionObserver&#x27; in window){
-    var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();io.disconnect()}},{threshold:.1});io.observe(root);
-  }else go();
+  function sbzWatch(el,cb){
+      var done=false,tm,P,fe=null;
+      function fire(){if(done)return;done=true;clearInterval(tm);cb()}
+      try{fe=window.frameElement;P=window.parent;if(fe)void P.innerHeight}catch(e){fe=null}
+      if(fe){  /* prévia do RD dentro de iframe: mede pela janela de fora, senão tudo &quot;já está visível&quot; */
+        tm=setInterval(function(){try{var r=el.getBoundingClientRect(),f=fe.getBoundingClientRect(),t=f.top+r.top,b=f.top+r.bottom;if(b&gt;0&amp;&amp;t&lt;P.innerHeight*.85)fire()}catch(e){fire()}},200);
+      }else if(&#x27;IntersectionObserver&#x27; in window){
+        var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.15,rootMargin:&#x27;0px 0px -12% 0px&#x27;});io.observe(el);
+      }else fire();
+    }
+  sbzWatch(root,function(){root.classList.add(&#x27;is-in&#x27;)});
   /* tag girando + manchas do fundo da seção se movendo devagar */
   var pill=root.querySelector(&#x27;.sbz-fx__pill&#x27;),t0=performance.now();
   var A=[[7,6,13,17],[6,8,16,12],[8,5,19,14],[7,7,15,21],[6,5,18,11]];
