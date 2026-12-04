@@ -49,7 +49,7 @@ iframe{{display:block;width:100%;height:var(--h,960px);border:0}}
 .b:nth-of-type(7) iframe{{height:620px !important}}
 .b:nth-of-type(8) iframe{{height:1300px !important}}
 .b:nth-of-type(9) iframe{{height:800px !important}}
-.b:nth-of-type(10) iframe{{height:96px !important}}
+.b:nth-of-type(10) iframe{{height:66px !important}}
 </style></head><body>
 <div class="bar"><b>Preview</b><button id="d" class="on">Desktop</button><button id="t">Tablet</button><button id="m">Mobile</button></div>
 {frames}
