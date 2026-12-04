@@ -17,6 +17,8 @@ BLOCOS = [
   ("6 · Dúvida", "rd-section-duvida", None, "rd-duvida.html", None),
   ("7 · Benefícios", "rd-section-benef", None, "rd-beneficios.html", None),
   ("8 · Vídeo", "rd-section-video", None, "rd-video.html", None),
+  ("9 · CTA final", "rd-section-cta", None, "rd-cta-final.html", None),
+  ("10 · Rodapé", "rd-section-rodape", None, "rd-rodape.html", None),
 ]
 def pagina(b):
     _, sid, css, htm, extra = b
@@ -46,6 +48,8 @@ iframe{{display:block;width:100%;height:var(--h,960px);border:0}}
 .b:nth-of-type(6) iframe{{height:1200px !important}}
 .b:nth-of-type(7) iframe{{height:620px !important}}
 .b:nth-of-type(8) iframe{{height:1300px !important}}
+.b:nth-of-type(9) iframe{{height:800px !important}}
+.b:nth-of-type(10) iframe{{height:96px !important}}
 </style></head><body>
 <div class="bar"><b>Preview</b><button id="d" class="on">Desktop</button><button id="t">Tablet</button><button id="m">Mobile</button></div>
 {frames}
