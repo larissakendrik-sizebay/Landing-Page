@@ -193,6 +193,10 @@
       var e=el;
       while(e&&e!==document.body){
         e.style.setProperty('height','auto','important');e.style.setProperty('max-height','none','important');e.style.setProperty('min-height','0','important');
+        /* no mobile o RD empilha as colunas (flex em coluna) com flex-basis 0: sem altura própria a coluna colapsa a 0 e os blocos se sobrepõem */
+        var pe=e.parentElement,ps=pe&&getComputedStyle(pe);
+        if(ps&&/flex/.test(ps.display)&&/column/.test(ps.flexDirection)){e.style.setProperty('flex','0 0 auto','important');e.setAttribute('data-sbz-fx','1')}
+        else if(e.getAttribute('data-sbz-fx')){e.style.removeProperty('flex');e.removeAttribute('data-sbz-fx')}
         if(/^rd-section/.test(e.id||''))break;
         e=e.parentElement;
       }

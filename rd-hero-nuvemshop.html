@@ -231,12 +231,34 @@
       var e=el;
       while(e&&e!==document.body){
         e.style.setProperty('height','auto','important');e.style.setProperty('max-height','none','important');e.style.setProperty('min-height','0','important');
+        /* no mobile o RD empilha as colunas (flex em coluna) com flex-basis 0: sem altura própria a coluna colapsa a 0 e os blocos se sobrepõem */
+        var pe=e.parentElement,ps=pe&&getComputedStyle(pe);
+        if(ps&&/flex/.test(ps.display)&&/column/.test(ps.flexDirection)){e.style.setProperty('flex','0 0 auto','important');e.setAttribute('data-sbz-fx','1')}
+        else if(e.getAttribute('data-sbz-fx')){e.style.removeProperty('flex');e.removeAttribute('data-sbz-fx')}
         if(/^rd-section/.test(e.id||''))break;
         e=e.parentElement;
       }
     }
     unfix();addEventListener('load',unfix);addEventListener('resize',unfix);[300,900,2000].forEach(function(ms){setTimeout(unfix,ms)});
   })(h);
+  /* o mesmo para a coluna do formulário nativo do RD */
+  (function waitB(n){var b=document.getElementById('rd-box-mnhrcpmi');if(!b){if(n<20)setTimeout(function(){waitB(n+1)},250);return}
+  (function(el){
+    function unfix(){
+      var e=el;
+      while(e&&e!==document.body){
+        e.style.setProperty('height','auto','important');e.style.setProperty('max-height','none','important');e.style.setProperty('min-height','0','important');
+        /* no mobile o RD empilha as colunas (flex em coluna) com flex-basis 0: sem altura própria a coluna colapsa a 0 e os blocos se sobrepõem */
+        var pe=e.parentElement,ps=pe&&getComputedStyle(pe);
+        if(ps&&/flex/.test(ps.display)&&/column/.test(ps.flexDirection)){e.style.setProperty('flex','0 0 auto','important');e.setAttribute('data-sbz-fx','1')}
+        else if(e.getAttribute('data-sbz-fx')){e.style.removeProperty('flex');e.removeAttribute('data-sbz-fx')}
+        if(/^rd-section/.test(e.id||''))break;
+        e=e.parentElement;
+      }
+    }
+    unfix();addEventListener('load',unfix);addEventListener('resize',unfix);[300,900,2000].forEach(function(ms){setTimeout(unfix,ms)});
+  })(b);
+  })(0);
   h.classList.add('is-ready');
   function sbzWatch(el,cb){
       var done=false,tm,P,fe=null;
