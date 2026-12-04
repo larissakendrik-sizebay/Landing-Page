@@ -10,11 +10,14 @@ FORM = '<div style="flex:1;min-width:300px;display:flex;align-items:center;paddi
 BLOCOS = [
   # (título, id da seção, arquivo css (ou None), arquivo html, html extra ao lado)
   ("1 · Hero", "rd-section-mnhr3s8z", "rd-hero-nuvemshop-fundo.css", "rd-hero-nuvemshop.html", FORM),
+  ("2 · Logos", "rd-section-logos", None, "rd-logos.html", None),   # sem coluna extra: bloco em largura total
 ]
 def pagina(b):
     _, sid, css, htm, extra = b
     c = (R/css).read_text() if css else ""
     h = (R/htm).read_text()
+    if extra is None:
+        return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{{margin:0;background:#fff}}</style></head><body><section id="{sid}" style="padding:0 24px">{h}</section></body></html>'''
     return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{{margin:0}}{c}</style></head><body>
 <section id="{sid}" style="padding-left:24px;padding-right:24px"><div style="max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;width:100%">
@@ -30,6 +33,7 @@ body{{margin:0;background:#eef0f4;font-family:system-ui,sans-serif;color:#222}}
 .b h2{{margin:18px 16px 8px;font-size:14px;font-weight:600;color:#555}}
 .fr{{margin:0 auto 24px;width:var(--w,100%);max-width:100%;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.12);transition:width .3s}}
 iframe{{display:block;width:100%;height:var(--h,960px);border:0}}
+.b:nth-of-type(2) iframe{{height:140px !important}}
 </style></head><body>
 <div class="bar"><b>Preview</b><button id="d" class="on">Desktop</button><button id="t">Tablet</button><button id="m">Mobile</button></div>
 {frames}
