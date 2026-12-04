@@ -10,7 +10,8 @@ FORM = '<div style="flex:1;min-width:300px;display:flex;align-items:center;paddi
 BLOCOS = [
   # (título, id da seção, arquivo css (ou None), arquivo html, html extra ao lado)
   ("1 · Hero", "rd-section-mnhr3s8z", "rd-hero-nuvemshop-fundo.css", "rd-hero-nuvemshop.html", FORM),
-  ("2 · Logos", "rd-section-logos", None, "rd-logos.html", None),   # sem coluna extra: bloco em largura total
+  ("2 · Logos", "rd-section-logos", None, "rd-logos.html", None),
+  ("3 · Plataforma", "rd-section-plat", None, "rd-plataforma.html", None),   # sem coluna extra: bloco em largura total
 ]
 def pagina(b):
     _, sid, css, htm, extra = b
@@ -34,6 +35,7 @@ body{{margin:0;background:#eef0f4;font-family:system-ui,sans-serif;color:#222}}
 .fr{{margin:0 auto 24px;width:var(--w,100%);max-width:100%;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.12);transition:width .3s}}
 iframe{{display:block;width:100%;height:var(--h,960px);border:0}}
 .b:nth-of-type(2) iframe{{height:140px !important}}
+.b:nth-of-type(3) iframe{{height:var(--h3,780px) !important}}
 </style></head><body>
 <div class="bar"><b>Preview</b><button id="d" class="on">Desktop</button><button id="t">Tablet</button><button id="m">Mobile</button></div>
 {frames}
