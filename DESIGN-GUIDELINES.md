@@ -51,9 +51,11 @@ suaves, texto grafite. Nada de blocos chapados em azul-marinho.
 ## Espaçamento
 - Seções: 110 px de respiro vertical (topo/baixo).
 - Tag → título: 24 px. Cabeçalho → conteúdo: 56 px.
+- Título → descrição dentro de cards, passos e itens de lista: 12 px (6 px era apertado demais).
 
 ## Componentes
 - **Tag (pill):** fundo branco, borda 1.5px em gradiente rosa→roxo→azul, bolinha em gradiente, texto `#2f82bc` 14.
+- **Passos ("Como instalar")**: ícone de contorno na caixa padrão no lugar do número.
 - **Ícones:** sempre **contorno** (stroke 1.8, `#2f82bc`), nunca preenchidos. Caixa padrão: 72×72, raio 20, `#EAF5FF`, ícone 32.
 - **Botão "Quero testar":** pílula grafite `#222222`, texto branco à esquerda em minúsculas ("Quero testar agora"),
   círculo branco com seta ↗ à direita (referência "Let's Collaborate"). No formulário ocupa a largura toda;
