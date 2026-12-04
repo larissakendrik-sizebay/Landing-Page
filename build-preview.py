@@ -12,7 +12,7 @@ BLOCOS = [
   ("1 · Hero", "rd-section-mnhr3s8z", "rd-hero-nuvemshop-fundo.css", "rd-hero-nuvemshop.html", FORM),
   ("2 · Logos", "rd-section-logos", None, "rd-logos.html", None),
   ("3 · Plataforma", "rd-section-plat", None, "rd-plataforma.html", None),
-  ("4 · Plataforma faixa", "rd-section-XXXXXXXX", "rd-plataforma-faixa-fundo.css", "rd-plataforma-faixa.html", None),   # sem coluna extra: bloco em largura total
+  ("4 · Plataforma faixa", "rd-section-mx9cc20d", "rd-plataforma-faixa-fundo.css", "rd-plataforma-faixa.html", None),   # sem coluna extra: bloco em largura total
 ]
 def pagina(b):
     _, sid, css, htm, extra = b

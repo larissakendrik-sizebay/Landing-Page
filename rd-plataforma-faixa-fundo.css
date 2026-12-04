@@ -1,9 +1,8 @@
 /* ===== 4 · Plataforma (faixa com chips + 3 cards de imagem) — FUNDO (gradiente) =====
    Colar na EDIÇÃO AVANÇADA (CSS) da seção do RD Station que contém o bloco rd-plataforma-faixa.html.
-   >>> Troque #rd-section-XXXXXXXX pelo ID real da seção (aparece no editor, como #rd-section-mnhr3s8z no hero). <<<
    O respiro vertical (110 px) está dentro do bloco HTML; aqui a seção fica sem padding. */
 
-#rd-section-XXXXXXXX{
+#rd-section-mx9cc20d{
   position:relative !important;
   isolation:isolate;
   overflow:hidden;
@@ -13,12 +12,12 @@
   min-height:0 !important;
   height:auto !important;
 }
-#rd-section-XXXXXXXX > *{position:relative;z-index:1}
-#rd-section-XXXXXXXX .bricks--row,
-#rd-section-XXXXXXXX .bricks--column{padding-top:0 !important;padding-bottom:0 !important;margin-top:0 !important;margin-bottom:0 !important;min-height:0 !important}
+#rd-section-mx9cc20d > *{position:relative;z-index:1}
+#rd-section-mx9cc20d .bricks--row,
+#rd-section-mx9cc20d .bricks--column{padding-top:0 !important;padding-bottom:0 !important;margin-top:0 !important;margin-bottom:0 !important;min-height:0 !important}
 
 /* manchas de cor (mesmas do hero), animadas pelo script do bloco via --bx1..5 / --by1..5 */
-#rd-section-XXXXXXXX::before{
+#rd-section-mx9cc20d::before{
   content:"";
   position:absolute;
   inset:-8%;
@@ -32,7 +31,7 @@
     radial-gradient(ellipse 18% 28% at calc(94% + var(--bx5,0%)) calc(1% + var(--by5,0%)),  rgba(247,193,217,.50) 0%, rgba(247,193,217,0) 100%);
 }
 /* fades superior e inferior para o branco (160 px no Figma) */
-#rd-section-XXXXXXXX::after{
+#rd-section-mx9cc20d::after{
   content:"";
   position:absolute;inset:0;
   z-index:0;pointer-events:none;
@@ -42,7 +41,7 @@
 }
 
 @media (max-width:1023px){
-  #rd-section-XXXXXXXX::before{
+  #rd-section-mx9cc20d::before{
     background:
       radial-gradient(ellipse 70% 12% at calc(15% + var(--bx1,0%)) calc(4% + var(--by1,0%)),  rgba(191,224,250,.80) 0%, rgba(191,224,250,0) 100%),
       radial-gradient(ellipse 60% 12% at calc(0% + var(--bx2,0%)) calc(40% + var(--by2,0%)),  rgba(245,181,208,.55) 0%, rgba(245,181,208,0) 100%),
@@ -50,7 +49,7 @@
       radial-gradient(ellipse 60% 14% at calc(100% + var(--bx4,0%)) calc(64% + var(--by4,0%)), rgba(185,166,243,.50) 0%, rgba(185,166,243,0) 100%),
       radial-gradient(ellipse 60% 12% at calc(20% + var(--bx4,0%)) calc(92% + var(--by4,0%)), rgba(247,193,217,.50) 0%, rgba(247,193,217,0) 100%);
   }
-  #rd-section-XXXXXXXX::after{
+  #rd-section-mx9cc20d::after{
     background:
       linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 80px),
       linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 80px);
