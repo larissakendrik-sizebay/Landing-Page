@@ -151,7 +151,7 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
 
   .sbz-hero__title{
     margin:0;
-    max-width:500px;
+    max-width:520px;
     font-size:44px;line-height:120%;font-weight:500;letter-spacing:0;color:var(--ink);
   }
   .sbz-hero__sub{
@@ -187,6 +187,14 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     .sbz-hero__pill::before{animation:none}
     .sbz-hero.is-ready .sbz-rise{transition:none}
     .sbz-hero.is-ready:not(.is-in) .sbz-rise{opacity:1;transform:none}
+  }
+
+  /* desktop: deixa o texto passar um pouco da coluna do RD para o título fechar em 3 linhas */
+  @media (min-width:1280px){
+    .sbz-hero__inner{width:560px;max-width:none}
+  }
+  @media (min-width:1024px) and (max-width:1279px){
+    .sbz-hero__title{font-size:40px}
   }
 
   /* ---------- tablet ---------- */
