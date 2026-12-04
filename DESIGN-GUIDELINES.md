@@ -112,3 +112,7 @@ Estas regras não mudam de página para página. Aplicar **sempre**, sem o usuá
 ### Animação de entrada só quando aparece na tela (regra fixa)
 - Toda animação de entrada (`is-in`) dispara via `IntersectionObserver` (threshold ~.15), nunca no carregamento. Sem `IntersectionObserver`, mostra direto.
 - No mobile/tablet empilhado, o texto do hero alinha com as bordas do formulário nativo do RD: o script mede o box e define `--sbz-pl/--sbz-pr`, sem somar margens do RD.
+
+### Entrega: sempre o par completo (regra fixa)
+- Toda vez que um bloco for criado ou alterado, enviar **todos** os arquivos dele, o `.html` e o `.css` do fundo (quando existir), completos, mesmo que só um deles tenha mudado. Nunca mandar só um dos dois.
+- Blocos com CSS: hero (`rd-hero-nuvemshop-fundo.css`, inclui o formulário) e faixa Plataforma (`rd-plataforma-faixa-fundo.css`).
