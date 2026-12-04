@@ -1,0 +1,294 @@
+/* ===== CSS COMPLETO — LP Sizebay × Nuvemshop =====
+   Todos os CSS de fundo juntos. Cada trecho vale só para o ID da sua seção. */
+
+/* ################ 1 · Hero  (#rd-section-mnhr3s8z) ################ */
+/* ===== 1 · Hero Sizebay × Nuvemshop — FUNDO (gradiente) =====
+   Colar na EDIÇÃO AVANÇADA (CSS) da seção #rd-section-mnhr3s8z do RD Station.
+   Texto + animações ficam no bloco HTML (rd-hero-nuvemshop.html); o formulário é o nativo do RD.
+   Ajustes rápidos: --sbz-pad-y (respiro vertical) e --sbz-min (altura mínima no desktop, hoje 0 = altura do formulário). */
+
+#rd-section-mnhr3s8z{
+  --sbz-pad-y:56px;
+  --sbz-min:0px;           /* altura = conteúdo (formulário) + respiro; suba aqui se quiser um hero mais alto */
+  position:relative !important;
+  isolation:isolate;
+  overflow:hidden;
+  background:#fff !important;
+  min-height:var(--sbz-min) !important;
+  height:auto !important;
+  padding-top:var(--sbz-pad-y) !important;
+  padding-bottom:var(--sbz-pad-y) !important;
+  display:flex;
+  align-items:center;
+}
+/* zera alturas e respiros internos do RD dentro da seção: quem manda no respiro é --sbz-pad-y */
+#rd-section-mnhr3s8z > *{position:relative;z-index:1;width:100%;min-height:0 !important;height:auto !important;padding-top:0 !important;padding-bottom:0 !important;margin-top:0 !important;margin-bottom:0 !important}
+#rd-section-mnhr3s8z > * > *{min-height:0 !important}
+
+/* linha e colunas do RD (ids vistos no editor): sem padding/margem/altura vertical — o respiro é só o --sbz-pad-y */
+#rd-section-mnhr3s8z .bricks--row,
+#rd-section-mnhr3s8z .bricks--column,
+#rd-section-mnhr3s8z .bricks--column > div:not(#rd-box-mnhrcpmi),
+#rd-section-mnhr3s8z .bricks--column > div:not(#rd-box-mnhrcpmi) > div:not(#rd-box-mnhrcpmi):not(.sbz-hero){
+  padding-top:0 !important;padding-bottom:0 !important;
+  margin-top:0 !important;margin-bottom:0 !important;
+  min-height:0 !important;height:auto !important;
+}
+/* centraliza as colunas na vertical só no desktop (lado a lado); no mobile elas empilham normalmente */
+@media (min-width:1024px){#rd-section-mnhr3s8z .bricks--row{align-items:center !important}}
+@media (max-width:1023px){#rd-section-mnhr3s8z .bricks--row,#rd-section-mnhr3s8z .bricks--column{align-items:stretch !important;width:100% !important;max-width:100% !important}}
+
+/* o bloco de texto (e as caixas do RD ao redor dele) ficam transparentes para o fundo aparecer,
+   e o texto é centralizado verticalmente na altura do formulário */
+#rd-section-mnhr3s8z :has(.sbz-hero){background:transparent !important;background-color:transparent !important;box-shadow:none !important}
+#rd-section-mnhr3s8z :has(> .sbz-hero){display:flex !important;flex-direction:column;justify-content:center}
+
+/* manchas pastel difusas (rosa / azul / roxo) — posições em % do desenho 1920 x 900 */
+#rd-section-mnhr3s8z::before{
+  content:"";
+  position:absolute;
+  inset:-8%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 30% 46% at calc(13% + var(--bx1,0%)) calc(7% + var(--by1,0%)),  rgba(191,224,250,.75) 0%, rgba(191,224,250,0) 100%),  /* azul claro */
+    radial-gradient(ellipse 28% 46% at calc(8% + var(--bx2,0%)) calc(82% + var(--by2,0%)),  rgba(245,181,208,.55) 0%, rgba(245,181,208,0) 100%),  /* rosa       */
+    radial-gradient(ellipse 33% 50% at calc(65% + var(--bx3,0%)) calc(3% + var(--by3,0%)),  rgba(134,194,243,.50) 0%, rgba(134,194,243,0) 100%),  /* azul       */
+    radial-gradient(ellipse 26% 46% at calc(85% + var(--bx4,0%)) calc(72% + var(--by4,0%)), rgba(185,166,243,.50) 0%, rgba(185,166,243,0) 100%),  /* roxo       */
+    radial-gradient(ellipse 18% 30% at calc(92% + var(--bx5,0%)) calc(1% + var(--by5,0%)),  rgba(247,193,217,.50) 0%, rgba(247,193,217,0) 100%);  /* rosa topo  */
+}
+/* fade inferior para o branco */
+#rd-section-mnhr3s8z::after{
+  content:"";
+  position:absolute;left:0;right:0;bottom:0;height:22%;
+  z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,0),#fff);
+}
+
+/* as manchas do fundo se movem devagar: o deslocamento (--bx1..5 / --by1..5) é animado pelo script do bloco HTML do texto */
+
+/* tablet: colunas empilham, altura livre */
+@media (max-width:1023px){
+  #rd-section-mnhr3s8z{
+    --sbz-min:0px;
+    --sbz-pad-y:64px;
+  }
+}
+
+/* mobile: seção alta (texto + formulário), manchas maiores e mais próximas das bordas */
+@media (max-width:640px){
+  #rd-section-mnhr3s8z{--sbz-pad-y:40px}
+  #rd-section-mnhr3s8z::before{
+    inset:-4%;
+    background:
+      radial-gradient(ellipse 70% 14% at calc(15% + var(--bx1,0%)) calc(4% + var(--by1,0%)),  rgba(191,224,250,.80) 0%, rgba(191,224,250,0) 100%),
+      radial-gradient(ellipse 60% 14% at calc(0% + var(--bx2,0%)) calc(38% + var(--by2,0%)),  rgba(245,181,208,.55) 0%, rgba(245,181,208,0) 100%),
+      radial-gradient(ellipse 70% 14% at calc(90% + var(--bx3,0%)) calc(12% + var(--by3,0%)), rgba(134,194,243,.50) 0%, rgba(134,194,243,0) 100%),
+      radial-gradient(ellipse 60% 16% at calc(100% + var(--bx4,0%)) calc(62% + var(--by4,0%)), rgba(185,166,243,.50) 0%, rgba(185,166,243,0) 100%),
+      radial-gradient(ellipse 60% 14% at calc(20% + var(--bx4,0%)) calc(92% + var(--by4,0%)), rgba(247,193,217,.50) 0%, rgba(247,193,217,0) 100%);
+  }
+  #rd-section-mnhr3s8z::after{height:14%}
+}
+
+
+/* =====================================================================
+   FORMULÁRIO NATIVO DO RD  —  #rd-box-mnhrcpmi (.rd-box)
+   Card branco com anel de vidro + borda em gradiente rosa → roxo → azul (igual ao Figma).
+   ===================================================================== */
+#rd-box-mnhrcpmi{
+  position:relative !important;
+  isolation:isolate;
+  box-sizing:border-box !important;
+  border:16px solid transparent !important;            /* anel em gradiente */
+  background:linear-gradient(#fff,#fff) padding-box,
+             conic-gradient(from var(--sbz-a,0deg),#F59CC0,#A98BF0,#4FA3EA,#A98BF0,#F59CC0) border-box !important;
+  animation:sbz-form-in .8s .35s cubic-bezier(.2,.7,.2,1) both;
+  border-radius:48px !important;
+  padding:30px !important;
+  box-shadow:0 24px 60px rgba(110,90,200,.18) !important;
+  font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif !important;
+  color:#222 !important;
+}
+/* camada de vidro sobre a metade interna do anel */
+#rd-box-mnhrcpmi::after{
+  content:"";position:absolute;inset:-9px;z-index:-1;border-radius:41px;pointer-events:none;
+  background:rgba(255,255,255,.35);
+  border:1.5px solid rgba(255,255,255,.7);
+}
+
+/* textos */
+#rd-box-mnhrcpmi, #rd-box-mnhrcpmi *{font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif !important}
+#rd-box-mnhrcpmi label{
+  display:block;margin:0 0 6px !important;
+  font-size:15px !important;line-height:140% !important;font-weight:600 !important;color:#222 !important;
+}
+#rd-box-mnhrcpmi p,#rd-box-mnhrcpmi span,#rd-box-mnhrcpmi small,#rd-box-mnhrcpmi li{
+  color:#434a50 !important;font-size:13px;line-height:140%;font-weight:500;
+}
+#rd-box-mnhrcpmi a{color:#2f82bc !important;text-decoration:none}
+#rd-box-mnhrcpmi a:hover{text-decoration:underline}
+
+/* campos */
+#rd-box-mnhrcpmi input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=hidden]),
+#rd-box-mnhrcpmi select,
+#rd-box-mnhrcpmi textarea{
+  width:100%;height:46px;box-sizing:border-box;
+  padding:0 16px !important;
+  background:#fff !important;
+  border:1.5px solid #ECE8F8 !important;
+  border-radius:16px !important;
+  box-shadow:none !important;
+  font-size:15px !important;line-height:140% !important;font-weight:400 !important;color:#222 !important;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+#rd-box-mnhrcpmi textarea{height:auto;padding:12px 16px !important}
+#rd-box-mnhrcpmi input::placeholder,#rd-box-mnhrcpmi textarea::placeholder{color:#6F7782 !important;opacity:1}
+#rd-box-mnhrcpmi input:focus,#rd-box-mnhrcpmi select:focus,#rd-box-mnhrcpmi textarea:focus{
+  outline:none !important;
+  border-color:#4FA3EA !important;
+  box-shadow:0 0 0 4px rgba(79,163,234,.18) !important;
+}
+/* telefone com bandeira (intl-tel-input): o próprio .iti vira a caixa do campo e centraliza
+   bandeira + seta + número na mesma linha (alinhados ao meio) */
+#rd-box-mnhrcpmi .iti,
+#rd-box-mnhrcpmi .iti{
+  display:flex !important;align-items:center !important;
+  position:relative !important;width:100% !important;height:46px !important;box-sizing:border-box !important;
+  background:#fff !important;border:1.5px solid #ECE8F8 !important;border-radius:16px !important;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+#rd-box-mnhrcpmi .iti:focus-within,
+#rd-box-mnhrcpmi .intl-tel-input:focus-within{border-color:#4FA3EA !important;box-shadow:0 0 0 4px rgba(79,163,234,.18) !important}
+#rd-box-mnhrcpmi .iti__flag-container,
+#rd-box-mnhrcpmi .iti__country-container,
+#rd-box-mnhrcpmi .flag-container{
+  position:static !important;flex:none !important;
+  display:flex !important;align-items:center !important;align-self:stretch !important;
+  height:auto !important;padding:0 !important;margin:0 !important;
+}
+#rd-box-mnhrcpmi .iti__selected-flag,
+#rd-box-mnhrcpmi .iti__selected-country,
+#rd-box-mnhrcpmi .selected-flag{
+  display:flex !important;align-items:center !important;gap:6px;
+  height:100% !important;padding:0 6px 0 16px !important;background:transparent !important;
+}
+#rd-box-mnhrcpmi .iti__flag,
+#rd-box-mnhrcpmi .iti-flag{margin:0 !important;align-self:center !important}
+#rd-box-mnhrcpmi .iti__arrow,
+#rd-box-mnhrcpmi .iti-arrow{margin:0 !important;border-top-color:#6F7782 !important}
+#rd-box-mnhrcpmi .iti input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=hidden]),
+#rd-box-mnhrcpmi .intl-tel-input input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=hidden]){
+  flex:1 1 auto !important;min-width:0;width:auto !important;height:100% !important;
+  margin:0 !important;padding:0 16px 0 8px !important;
+  border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;
+}
+/* sem bandeira no telefone: esconde o seletor de país e devolve o espaço do campo */
+#rd-box-mnhrcpmi .iti__flag-container,
+#rd-box-mnhrcpmi .iti__country-container,
+#rd-box-mnhrcpmi .flag-container,
+#rd-box-mnhrcpmi .iti__selected-flag,
+#rd-box-mnhrcpmi .selected-flag,
+#rd-box-mnhrcpmi .iti__flag,
+#rd-box-mnhrcpmi .iti-flag,
+#rd-box-mnhrcpmi .iti__country-list,
+#rd-box-mnhrcpmi .country-list{display:none !important}
+#rd-box-mnhrcpmi input[type=tel],
+#rd-box-mnhrcpmi .iti input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=hidden]),
+#rd-box-mnhrcpmi .intl-tel-input input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=hidden]){padding-left:16px !important}
+
+/* checkbox */
+#rd-box-mnhrcpmi input[type=checkbox]{
+  width:18px;height:18px;margin-right:8px;accent-color:#2f82bc;vertical-align:middle;
+}
+
+/* botão "Quero testar agora" */
+#rd-box-mnhrcpmi button,
+#rd-box-mnhrcpmi input[type=submit],
+#rd-box-mnhrcpmi [type=submit]{
+  width:100%;height:52px;
+  display:flex;align-items:center;justify-content:center;
+  padding:0 24px !important;
+  background:#2f82bc !important;
+  border:0 !important;
+  border-radius:100px !important;
+  box-shadow:0 10px 24px rgba(47,130,188,.28) !important;
+  font-size:17px !important;line-height:120% !important;font-weight:600 !important;color:#fff !important;
+  cursor:pointer;
+  transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease;
+}
+#rd-box-mnhrcpmi button:hover,
+#rd-box-mnhrcpmi [type=submit]:hover{
+  background:#2873a8 !important;
+  transform:translateY(-2px);
+  box-shadow:0 16px 32px rgba(47,130,188,.36) !important;
+}
+#rd-box-mnhrcpmi button:active,#rd-box-mnhrcpmi [type=submit]:active{transform:translateY(0)}
+
+/* entrada suave do formulário */
+@keyframes sbz-form-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* o gradiente do anel gira devagar: a rotação (variável --sbz-a) é feita pelo script do bloco HTML do texto */
+@media (prefers-reduced-motion:reduce){#rd-box-mnhrcpmi{animation:none !important}}
+
+@media (max-width:640px){
+  #rd-box-mnhrcpmi{border-width:12px !important;border-radius:40px !important;padding:22px !important}
+  #rd-box-mnhrcpmi::after{inset:-7px;border-radius:35px}
+}
+
+/* ################ 4 · Plataforma faixa  (#rd-section-mx9cc20d) ################ */
+/* ===== 4 · Plataforma (faixa com chips + 3 cards de imagem) — FUNDO (gradiente) =====
+   Colar na EDIÇÃO AVANÇADA (CSS) da seção do RD Station que contém o bloco rd-plataforma-faixa.html.
+   O respiro vertical (110 px) está dentro do bloco HTML; aqui a seção fica sem padding. */
+
+#rd-section-mx9cc20d{
+  position:relative !important;
+  isolation:isolate;
+  overflow:hidden;
+  background:#fff !important;
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+  min-height:0 !important;
+  height:auto !important;
+}
+#rd-section-mx9cc20d > *{position:relative;z-index:1}
+#rd-section-mx9cc20d .bricks--row,
+#rd-section-mx9cc20d .bricks--column{padding-top:0 !important;padding-bottom:0 !important;margin-top:0 !important;margin-bottom:0 !important;min-height:0 !important}
+
+/* manchas de cor (mesmas do hero), animadas pelo script do bloco via --bx1..5 / --by1..5 */
+#rd-section-mx9cc20d::before{
+  content:"";
+  position:absolute;
+  inset:-8%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 30% 40% at calc(13% + var(--bx1,0%)) calc(7% + var(--by1,0%)),  rgba(191,224,250,.75) 0%, rgba(191,224,250,0) 100%),
+    radial-gradient(ellipse 28% 40% at calc(8% + var(--bx2,0%)) calc(84% + var(--by2,0%)),  rgba(245,181,208,.55) 0%, rgba(245,181,208,0) 100%),
+    radial-gradient(ellipse 33% 44% at calc(65% + var(--bx3,0%)) calc(3% + var(--by3,0%)),  rgba(134,194,243,.50) 0%, rgba(134,194,243,0) 100%),
+    radial-gradient(ellipse 26% 40% at calc(85% + var(--bx4,0%)) calc(74% + var(--by4,0%)), rgba(185,166,243,.50) 0%, rgba(185,166,243,0) 100%),
+    radial-gradient(ellipse 18% 28% at calc(94% + var(--bx5,0%)) calc(1% + var(--by5,0%)),  rgba(247,193,217,.50) 0%, rgba(247,193,217,0) 100%);
+}
+/* fades superior e inferior para o branco (160 px no Figma) */
+#rd-section-mx9cc20d::after{
+  content:"";
+  position:absolute;inset:0;
+  z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 160px),
+    linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 160px);
+}
+
+@media (max-width:1023px){
+  #rd-section-mx9cc20d::before{
+    background:
+      radial-gradient(ellipse 70% 12% at calc(15% + var(--bx1,0%)) calc(4% + var(--by1,0%)),  rgba(191,224,250,.80) 0%, rgba(191,224,250,0) 100%),
+      radial-gradient(ellipse 60% 12% at calc(0% + var(--bx2,0%)) calc(40% + var(--by2,0%)),  rgba(245,181,208,.55) 0%, rgba(245,181,208,0) 100%),
+      radial-gradient(ellipse 70% 12% at calc(90% + var(--bx3,0%)) calc(14% + var(--by3,0%)), rgba(134,194,243,.50) 0%, rgba(134,194,243,0) 100%),
+      radial-gradient(ellipse 60% 14% at calc(100% + var(--bx4,0%)) calc(64% + var(--by4,0%)), rgba(185,166,243,.50) 0%, rgba(185,166,243,0) 100%),
+      radial-gradient(ellipse 60% 12% at calc(20% + var(--bx4,0%)) calc(92% + var(--by4,0%)), rgba(247,193,217,.50) 0%, rgba(247,193,217,0) 100%);
+  }
+  #rd-section-mx9cc20d::after{
+    background:
+      linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 80px),
+      linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 80px);
+  }
+}

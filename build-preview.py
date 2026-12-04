@@ -51,9 +51,10 @@ set('d','100%','960px');set('t','768px','1300px');set('m','390px','1250px');
 print("preview.html gerado", len(out)//1024, "KB")
 
 
-# arquivos "completos": CSS do fundo + HTML do bloco juntos (colar tudo em UM bloco HTML do RD)
+# CSS ÚNICO: junta o CSS de todos os blocos num arquivo só (cada trecho já usa o ID da sua seção)
+_partes = ["/* ===== CSS COMPLETO — LP Sizebay × Nuvemshop =====\n   Todos os CSS de fundo juntos. Cada trecho vale só para o ID da sua seção. */\n"]
 for _t, _sid, _css, _htm, _ in BLOCOS:
     if _css:
-        _out = _htm.replace(".html", "-completo.html")
-        (R/_out).write_text("<style>\n" + (R/_css).read_text() + "\n</style>\n\n" + (R/_htm).read_text())
-        print("gerado", _out)
+        _partes.append("\n/* ################ " + _t + "  (#" + _sid + ") ################ */\n" + (R/_css).read_text())
+(R/"rd-css-completo.css").write_text("".join(_partes))
+print("gerado rd-css-completo.css")
