@@ -59,6 +59,7 @@
 
   @media (max-width:1023px){.sbz-logos{--gap:48px;--scale:.85}}
   @media (max-width:640px){.sbz-logos{--gap:40px;--scale:.72;padding:24px 0}}
+  .sbz-logos.is-done .sbz-rise{transition-delay:0s !important}   /* depois da entrada, hover sem atraso */
   @media (prefers-reduced-motion:reduce){
     .sbz-logos.is-marquee .sbz-logos__track{animation:none}
     .sbz-logos.is-marquee .sbz-logos__viewport{overflow-x:auto}
@@ -184,6 +185,18 @@
   addEventListener('resize',layout);addEventListener('load',layout);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 
+  /* o RD fixa altura em px nas caixas (principalmente no mobile) e os blocos se sobrepõem: solta as alturas até a seção, inclusive */
+  (function(el){
+    function unfix(){
+      var e=el;
+      while(e&&e!==document.body){
+        e.style.setProperty('height','auto','important');e.style.setProperty('max-height','none','important');e.style.setProperty('min-height','0','important');
+        if(/^rd-section/.test(e.id||''))break;
+        e=e.parentElement;
+      }
+    }
+    unfix();addEventListener('load',unfix);addEventListener('resize',unfix);[300,900,2000].forEach(function(ms){setTimeout(unfix,ms)});
+  })(root);
   root.classList.add('is-ready');
   function sbzWatch(el,cb){
       var done=false,tm,P,fe=null;
@@ -195,6 +208,6 @@
         var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.15,rootMargin:'0px 0px -12% 0px'});io.observe(el);
       }else fire();
     }
-  sbzWatch(root,function(){root.classList.add('is-in')});
+  sbzWatch(root,function(){root.classList.add('is-in');setTimeout(function(){root.classList.add('is-done')},1800)});
 })();
 </script>

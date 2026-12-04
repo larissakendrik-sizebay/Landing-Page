@@ -28,6 +28,8 @@
                conic-gradient(from var(--sbz-a,0deg),#F59CC0 0%,#A98BF0 25%,#4FA3EA 50%,#A98BF0 75%,#F59CC0 100%) border-box;
     font-size:14px;line-height:120%;font-weight:500;color:var(--accent) !important;
   }
+  .sbz-plat__pill{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease;cursor:default}
+  .sbz-plat__pill:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(110,90,200,.18)}
   .sbz-plat__pill::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;background:linear-gradient(135deg,#F59CC0,#A98BF0)}
   .sbz-plat h2{font-size:40px;line-height:120%;font-weight:500;color:var(--ink) !important}
   .sbz-plat__lead{max-width:500px;font-size:20px;line-height:150%;font-weight:400;color:var(--body) !important}
@@ -78,6 +80,7 @@
     .sbz-plat__icon{width:64px;height:64px;border-radius:18px}
     .sbz-plat h3{font-size:22px}
   }
+  .sbz-plat.is-done .sbz-rise{transition-delay:0s !important}   /* depois da entrada, hover sem atraso */
   @media (prefers-reduced-motion:reduce){
     .sbz-plat__pill::before{animation:none}
     .sbz-plat.is-ready .sbz-rise,.sbz-plat.is-ready .sbz-plat__icon svg *{transition:none}
@@ -125,6 +128,18 @@
     ['padding-top','padding-bottom','margin-top','margin-bottom','min-height'].forEach(function(p){a.style.setProperty(p,'0','important')});
     a=a.parentElement;
   }
+  /* o RD fixa altura em px nas caixas (principalmente no mobile) e os blocos se sobrepõem: solta as alturas até a seção, inclusive */
+  (function(el){
+    function unfix(){
+      var e=el;
+      while(e&&e!==document.body){
+        e.style.setProperty('height','auto','important');e.style.setProperty('max-height','none','important');e.style.setProperty('min-height','0','important');
+        if(/^rd-section/.test(e.id||''))break;
+        e=e.parentElement;
+      }
+    }
+    unfix();addEventListener('load',unfix);addEventListener('resize',unfix);[300,900,2000].forEach(function(ms){setTimeout(unfix,ms)});
+  })(root);
   root.classList.add('is-ready');
   function sbzWatch(el,cb){
       var done=false,tm,P,fe=null;
@@ -136,7 +151,7 @@
         var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.15,rootMargin:'0px 0px -12% 0px'});io.observe(el);
       }else fire();
     }
-  sbzWatch(root,function(){root.classList.add('is-in')});
+  sbzWatch(root,function(){root.classList.add('is-in');setTimeout(function(){root.classList.add('is-done')},1800)});
   /* contorno da tag girando */
   if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){
     var pill=root.querySelector('.sbz-plat__pill'),t0=performance.now();

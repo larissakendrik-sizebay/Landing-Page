@@ -38,7 +38,7 @@
   .sbz-ci__stage{padding:24px;margin:-24px}                       /* folga para a sombra do hover */
   .sbz-ci__card{
     position:relative;overflow:hidden;isolation:isolate;border-radius:40px;background:#fff;
-    min-height:555px;display:grid;grid-template-columns:756px minmax(0,1fr);align-items:center;
+    min-height:555px;display:grid;grid-template-columns:706px minmax(0,1fr);align-items:center;
     box-shadow:0 8px 24px rgba(110,90,200,.08);
     transition:box-shadow .4s ease;
   }
@@ -52,9 +52,8 @@
       radial-gradient(ellipse 22% 40% at calc(100% + var(--bx5,0%)) calc(0% + var(--by5,0%)),  rgba(247,193,217,.55) 0%,rgba(247,193,217,0) 100%),
       radial-gradient(ellipse 30% 50% at calc(30% + var(--bx2,0%)) calc(105% + var(--by2,0%)), rgba(245,181,208,.40) 0%,rgba(245,181,208,0) 100%);
   }
-  .sbz-ci__img{align-self:end;width:756px;max-width:100%;height:auto;aspect-ratio:756/556;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-origin:50% 100%}
-  .sbz-ci__card:hover .sbz-ci__img{transform:scale(1.03)}
-  .sbz-ci__txt{display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:473px;padding:40px 24px 40px 71px;margin:0}
+  .sbz-ci__img{align-self:end;width:756px;max-width:none;margin-left:-50px;height:auto;aspect-ratio:756/556;display:block}   /* 50 px para fora do card, como no Figma */
+  .sbz-ci__txt{display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:578px;padding:40px 24px 40px 115px;margin:0}
   .sbz-ci h2{font-size:40px;line-height:120%;font-weight:500;color:var(--ink) !important}
   .sbz-ci__txt p{font-size:16px;line-height:150%;font-weight:400;color:var(--body) !important}
   .sbz-ci__txt p strong{font-weight:600}
@@ -80,8 +79,8 @@
 
   @media (max-width:1279px){
     .sbz-ci__card{grid-template-columns:minmax(0,.95fr) minmax(0,1fr)}
-    .sbz-ci__img{width:100%}
-    .sbz-ci__txt{padding-left:32px}
+    .sbz-ci__txt{padding-left:48px}
+    .sbz-ci__img{width:calc(100% + 50px);max-width:none}
     .sbz-ci h2{font-size:34px}
   }
   @media (max-width:1023px){
@@ -90,7 +89,7 @@
     .sbz-ci__pills{justify-content:flex-start}
     .sbz-ci__lead{font-size:18px}
     .sbz-ci__card{grid-template-columns:1fr;min-height:0;align-items:start}
-    .sbz-ci__img{width:min(100%,560px);margin:24px auto 0}
+    .sbz-ci__img{width:min(100%,560px);max-width:100%;margin:24px auto 0}
     .sbz-ci__txt{max-width:none;padding:32px 32px 40px}
     .sbz-ci h2{font-size:32px}
   }
@@ -105,6 +104,7 @@
     .sbz-ci h2{font-size:28px}
     .sbz-ci__btn{align-self:stretch}
   }
+  .sbz-ci.is-done .sbz-rise{transition-delay:0s !important}   /* depois da entrada, hover sem atraso */
   @media (prefers-reduced-motion:reduce){
     .sbz-ci.is-ready .sbz-rise,.sbz-ci.is-ready .sbz-ci__img.sbz-rise{transition:none}
     .sbz-ci.is-ready:not(.is-in) .sbz-rise,.sbz-ci.is-ready:not(.is-in) .sbz-ci__img.sbz-rise{opacity:1;transform:none}
@@ -150,6 +150,18 @@
     ['padding-top','padding-bottom','margin-top','margin-bottom','min-height'].forEach(function(p){a.style.setProperty(p,'0','important')});
     a=a.parentElement;
   }
+  /* o RD fixa altura em px nas caixas (principalmente no mobile) e os blocos se sobrepõem: solta as alturas até a seção, inclusive */
+  (function(el){
+    function unfix(){
+      var e=el;
+      while(e&&e!==document.body){
+        e.style.setProperty('height','auto','important');e.style.setProperty('max-height','none','important');e.style.setProperty('min-height','0','important');
+        if(/^rd-section/.test(e.id||''))break;
+        e=e.parentElement;
+      }
+    }
+    unfix();addEventListener('load',unfix);addEventListener('resize',unfix);[300,900,2000].forEach(function(ms){setTimeout(unfix,ms)});
+  })(root);
   root.classList.add('is-ready');
   /* entrada quando aparece na tela (mede pela janela de fora se o RD mostrar a página em iframe) */
   function sbzWatch(el,cb){
@@ -162,7 +174,7 @@
       var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.15,rootMargin:'0px 0px -12% 0px'});io.observe(el);
     }else fire();
   }
-  sbzWatch(root,function(){root.classList.add('is-in')});
+  sbzWatch(root,function(){root.classList.add('is-in');setTimeout(function(){root.classList.add('is-done')},1800)});
   /* botão: rola suave até o formulário do hero e foca o primeiro campo */
   var btn=root.querySelector('[data-sbz-form]');
   btn.addEventListener('click',function(ev){

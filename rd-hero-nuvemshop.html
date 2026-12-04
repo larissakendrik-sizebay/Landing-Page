@@ -99,6 +99,7 @@
   }
   .sbz-hero__sub:hover strong{background-size:100% 2px}
 
+  .sbz-hero.is-done .sbz-rise{transition-delay:0s !important}   /* depois da entrada, hover sem atraso */
   @media (prefers-reduced-motion:reduce){
     .sbz-hero__pill::before{animation:none}
     .sbz-hero.is-ready .sbz-rise{transition:none}
@@ -224,6 +225,18 @@
       requestAnimationFrame(spin);
     })(t0);
   }
+  /* o RD fixa altura em px nas caixas (principalmente no mobile) e os blocos se sobrepõem: solta as alturas até a seção, inclusive */
+  (function(el){
+    function unfix(){
+      var e=el;
+      while(e&&e!==document.body){
+        e.style.setProperty('height','auto','important');e.style.setProperty('max-height','none','important');e.style.setProperty('min-height','0','important');
+        if(/^rd-section/.test(e.id||''))break;
+        e=e.parentElement;
+      }
+    }
+    unfix();addEventListener('load',unfix);addEventListener('resize',unfix);[300,900,2000].forEach(function(ms){setTimeout(unfix,ms)});
+  })(h);
   h.classList.add('is-ready');
   function sbzWatch(el,cb){
       var done=false,tm,P,fe=null;
@@ -235,7 +248,7 @@
         var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.15,rootMargin:'0px 0px -12% 0px'});io.observe(el);
       }else fire();
     }
-  sbzWatch(h,function(){h.classList.add('is-in')});
+  sbzWatch(h,function(){h.classList.add('is-in');setTimeout(function(){h.classList.add('is-done')},1800)});
 })();
 </script>
 
