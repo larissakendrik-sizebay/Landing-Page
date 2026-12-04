@@ -10,7 +10,7 @@
     --speed:60;                      /* px por segundo no carrossel */
     --scale:1;
     position:relative;
-    width:100%;
+    width:100%;max-width:100%;min-width:0;
     box-sizing:border-box;
     padding:32px 0;
     background:transparent;
@@ -19,6 +19,8 @@
   }
   .sbz-logos *{box-sizing:border-box}
   .sbz-logos__viewport{
+    width:100%;max-width:100%;min-width:0;
+    contain:inline-size;             /* a faixa larga NÃO aumenta a largura da página/coluna */
     overflow:hidden;
     padding:14px 0;                  /* folga para o hover subir sem cortar */
     margin:-14px 0;
@@ -162,6 +164,8 @@
   while(a&&a!==document.body&&!/^rd-section/.test(a.id||'')){
     a.style.setProperty('background','transparent','important');
     a.style.setProperty('overflow','visible','important');
+    a.style.setProperty('min-width','0','important');
+    a.style.setProperty('max-width','100%','important');
     a=a.parentElement;
   }
 

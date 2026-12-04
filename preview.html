@@ -481,7 +481,7 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
     --speed:60;                      /* px por segundo no carrossel */
     --scale:1;
     position:relative;
-    width:100%;
+    width:100%;max-width:100%;min-width:0;
     box-sizing:border-box;
     padding:32px 0;
     background:transparent;
@@ -490,6 +490,8 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   }
   .sbz-logos *{box-sizing:border-box}
   .sbz-logos__viewport{
+    width:100%;max-width:100%;min-width:0;
+    contain:inline-size;             /* a faixa larga NÃO aumenta a largura da página/coluna */
     overflow:hidden;
     padding:14px 0;                  /* folga para o hover subir sem cortar */
     margin:-14px 0;
@@ -633,6 +635,8 @@ iframe{display:block;width:100%;height:var(--h,960px);border:0}
   while(a&amp;&amp;a!==document.body&amp;&amp;!/^rd-section/.test(a.id||&#x27;&#x27;)){
     a.style.setProperty(&#x27;background&#x27;,&#x27;transparent&#x27;,&#x27;important&#x27;);
     a.style.setProperty(&#x27;overflow&#x27;,&#x27;visible&#x27;,&#x27;important&#x27;);
+    a.style.setProperty(&#x27;min-width&#x27;,&#x27;0&#x27;,&#x27;important&#x27;);
+    a.style.setProperty(&#x27;max-width&#x27;,&#x27;100%&#x27;,&#x27;important&#x27;);
     a=a.parentElement;
   }
 
