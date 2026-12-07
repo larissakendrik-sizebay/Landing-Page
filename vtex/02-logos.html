@@ -234,8 +234,8 @@
     function show(){if(go)return;go=true;root.classList.add('is-in');setTimeout(function(){root.classList.add('is-done')},1800)}
     (function w(){
       var hero=document.querySelector('.sbz-hero');
-      if(hero&&hero.classList.contains('is-in'))setTimeout(show,900);          /* ~ fim da animação dos textos da hero */
-      else if(Date.now()-t0>7000)show();                                        /* segurança: sem hero, entra sozinho */
+      if(hero&&hero.classList.contains('is-in'))setTimeout(show,250);          /* logo que os textos da hero começam a surgir */
+      else if(Date.now()-t0>3500)show();                                        /* segurança: sem hero, entra sozinho */
       else setTimeout(w,100);
     })();
   })();
