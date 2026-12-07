@@ -91,7 +91,7 @@ Para duas seções seguidas parecerem um fundo só: a seção de cima (`#rd-sect
 | Página | Pasta | Status |
 |---|---|---|
 | Nuvemshop (`conteudos.sizebay.com/parceria-nuvemshop`) | `nuvemshop/` | **Finalizada** (blocos 01–10, gradiente contínuo 03→04) |
-| VTEX | `vtex/` | **HTML gerado** (paleta azul); falta colar os IDs do RD (ver abaixo) |
+| VTEX | `vtex/` | **Finalizada** (paleta azul, botões rosa `#cf8dad`; IDs do RD: hero `mnhr3s8z`, form `mnhrcpmi`, plataforma `mx9cc0oh`, vazia `mxd79b9n`) |
 
 ### Como começar uma página nova a partir da Nuvemshop (ex.: VTEX)
 1. Criar a pasta `vtex/` e copiar **sem alterar** `00-animacoes.html` (já feito); na VTEX o CSS global foi fundido no `00-css-completo.css` (CSS num lugar só).
@@ -110,3 +110,14 @@ Para duas seções seguidas parecerem um fundo só: a seção de cima (`#rd-sect
 > **Entrega:** os códigos são mostrados no chat para copiar (não enviar como download). Ver `CLAUDE.md`.
 
 - **CSS num lugar só (VTEX):** `00-css-completo.css` = único arquivo de CSS da página (campo de CSS do RD). Não há bloco HTML de CSS global. Só o `<style>` interno de cada bloco continua dentro do próprio bloco.
+
+## 10. Lições da VTEX (aplicar na próxima página)
+- **Entrega:** página-artefato com um card por arquivo, botão Copiar e campos de ID no topo (substituem `HERO_ID`/`FORM_ID`/`PLAT_ID`/`VAZIA_ID` na hora; aceitam o ID completo colado). Pré-preencher os IDs conhecidos. Republicar a página a cada mudança.
+- **CSS num lugar só:** `00-css-completo.css` (campo de CSS da página). Sem bloco HTML de CSS global. Ao recolar, apagar o CSS antigo antes.
+- **Figma é a fonte da verdade:** o usuário muda cores no Figma durante o trabalho (ex.: botões viraram rosa `#cf8dad`, benefícios ficou claro). Antes de entregar, reler o Figma (fills por `use_figma`, screenshot em alta) e comparar.
+- **Botões:** todos com a mesma interação (brilho no hover, seta, pulso). Incluir o botão do formulário nativo. Nunca usar `!important` no `box-shadow` do botão: ele bloqueia a animação de pulso.
+- **Formulário sem "pisca":** a caixa inteira fica `opacity:0` até `.sbz-form-ready` (regra dentro do bloco do hero, igual à Nuvemshop). Não esconder só os filhos nem mover a regra para o CSS da página: ficou pior.
+- **Logos (marquee):** as cópias do marquee NÃO podem ser recriadas depois da entrada (nascem sem animação). Só recriar se a quantidade mudar. Ordem de entrada pela posição na tela (esquerda para direita), cópias incluídas. A entrada espera a hero (`.sbz-hero.is-in` + 250 ms), com segurança de 3,5 s; não espera rolar.
+- **Seção vazia do RD** (faixa branca antes do rodapé): some sozinha por CSS (`[id^="rd-section-"]:has(.sbz-cta) + ...:not(:has([class*="sbz-"]))`) e por JS no bloco do CTA, sem depender do ID.
+- **Imagem com zoom no hover:** `overflow:hidden` + `isolation:isolate` na moldura, `scale(1.08)` na `img`, só com `(hover:hover)` e desligado com reduzir movimento.
+- **Teste local:** Playwright com a página isolada; para ver o estado final desligar transições (`*{transition:none!important}`) e esperar ~2,5 s.
