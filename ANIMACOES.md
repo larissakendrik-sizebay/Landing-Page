@@ -84,3 +84,6 @@ Origem: página **Nuvemshop** (`https://conteudos.sizebay.com/parceria-nuvemshop
 4. Rodar a página publicada: esperar ~10 s parado e **só então** rolar devagar; cada item deve animar ao chegar.
 5. Conferir no celular e com `prefers-reduced-motion`.
 6. Mandar sempre os arquivos **já editados** e **todos juntos, em ordem** (00 → 10).
+
+## 8. Gradiente contínuo entre duas seções (03 → 04)
+Para duas seções seguidas parecerem um fundo só: a seção de cima (`#rd-section-mx9cc0oh`) repete no **rodapé** as mesmas manchas do **topo** da seção de baixo (mesma posição/tamanho, ancoradas em `100%`), e a de baixo **não tem fade branco no topo** (só no fim). Ao mudar uma mancha, mude nas duas.

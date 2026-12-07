@@ -271,8 +271,7 @@
   position:absolute;inset:0;
   z-index:0;pointer-events:none;
   background:
-    linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 160px),
-    linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 160px);
+    linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 160px);   /* só o fade de baixo: o topo continua o gradiente da seção 3 */
 }
 
 @media (max-width:1023px){
@@ -286,7 +285,6 @@
   }
   #rd-section-mx9cc20d::after{
     background:
-      linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 80px),
       linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 80px);
   }
 }
@@ -294,3 +292,38 @@
 /* ################ Rodapé · espaço branco  (#rd-section-mxd79b9n) ################ */
 /* seção vazia (só tem uma linha de 50 px) entre "Ative a plataforma" e o rodapé: criava o filete branco. Escondida. */
 #rd-section-mxd79b9n{display:none !important}
+
+/* ################ 3 · Confiança  (#rd-section-mx9cc0oh) ################ */
+/* ===== 3 · Plataforma (cabeçalho + 3 cards + faixa Audaces) — FUNDO (gradiente) =====
+   Mesmas manchas do bloco 4, posicionadas para CONTINUAR o gradiente dele (as manchas de baixo são ancoradas na borda de baixo da seção).
+   Topo: fade branco de 160 px (emenda com as logos). Base: sem fade (o bloco 4 começa sem fade de topo). */
+#rd-section-mx9cc0oh{
+  position:relative !important;
+  isolation:isolate;
+  overflow:hidden;
+  background:#fff !important;
+}
+#rd-section-mx9cc0oh > *{position:relative;z-index:1}
+#rd-section-mx9cc0oh::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  /* as 3 primeiras manchas são a CONTINUAÇÃO das manchas do topo da seção 4 (mesma posição/tamanho, cortadas na emenda) */
+  background:
+    radial-gradient(ellipse 34.8% 538px at 7.1% 100%,   rgba(191,224,250,.75) 0%, rgba(191,224,250,0) 100%),
+    radial-gradient(ellipse 38.3% 592px at 67.4% calc(100% - 52px), rgba(134,194,243,.50) 0%, rgba(134,194,243,0) 100%),
+    radial-gradient(ellipse 20.9% 377px at 101% calc(100% - 81px), rgba(247,193,217,.50) 0%, rgba(247,193,217,0) 100%),
+    radial-gradient(ellipse 430px 520px at 4.7% 80px,   rgba(247,193,217,.50) 0%, rgba(247,193,217,0) 100%)}
+#rd-section-mx9cc0oh::after{
+  content:"";
+  position:absolute;left:0;right:0;top:0;height:160px;
+  z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 100%);
+}
+@media (max-width:1023px){
+  #rd-section-mx9cc0oh::before{
+    background:
+      radial-gradient(ellipse 70% 360px at 10% calc(100% + 20px),  rgba(191,224,250,.75) 0%, rgba(191,224,250,0) 100%),
+      radial-gradient(ellipse 70% 330px at 85% calc(100% - 120px), rgba(134,194,243,.50) 0%, rgba(134,194,243,0) 100%),
+      radial-gradient(ellipse 60% 300px at 100% calc(100% - 60px), rgba(247,193,217,.50) 0%, rgba(247,193,217,0) 100%),
+      radial-gradient(ellipse 60% 260px at 0% 80px,                rgba(247,193,217,.50) 0%, rgba(247,193,217,0) 100%);
+  }
+  #rd-section-mx9cc0oh::after{height:80px}
+}
