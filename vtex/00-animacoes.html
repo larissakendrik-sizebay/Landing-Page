@@ -1,0 +1,71 @@
+<!-- ===== MOTOR GLOBAL DE ANIMAÇÃO DE ENTRADA (Sizebay) — colar em UM bloco HTML no FIM da página =====
+     Faz o que cada bloco antes fazia sozinho: revela cada item (.sbz-rise, .sbz-pop, .sbz-cta__woman)
+     só quando ele chega na tela (adiciona a classe is-vis). O visual de cada bloco continua no CSS do próprio bloco.
+     • Só começa depois que a página assentou (load + fontes), para não revelar blocos lá de baixo enquanto o layout ainda está se montando.
+     • Decide pela posição real do elemento na tela (não depende do IntersectionObserver).
+     • Itens que entram juntos são escalonados (0,1 s cada).
+     • Sem este script, o CSS dos blocos revela tudo sozinho em 4 s (nada fica escondido). -->
+<style>
+  /* com o motor ativo, a "rede de segurança" de 4 s dos blocos (que revelava tudo sozinha, mesmo sem rolar) fica desligada */
+  html.sbz-motor :is(.sbz-rise,.sbz-pop,.sbz-fade,.sbz-cta__woman):not(.is-vis){animation:none !important}
+</style>
+<script>
+(function(){
+  if(window.__sbzMotor)return;window.__sbzMotor=true;
+  document.documentElement.classList.add('sbz-motor');
+  var SEL='.sbz-rise,.sbz-pop,.sbz-fade,.sbz-cta__woman';
+  var SKIP='.sbz-hero,.sbz-logos';           /* esses usam a entrada do próprio bloco (is-in) */
+  var LINE=.78;                                     /* o item anima quando o topo dele passa de 78% da altura da tela */
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var pending=[],ready=false,tick=false,q=[],tm=null;
+
+  function vh(){
+    try{var fe=window.frameElement;if(fe){var P=window.parent;return {h:P.innerHeight,off:fe.getBoundingClientRect().top}}}catch(e){}
+    return {h:window.innerHeight,off:0};
+  }
+  function collect(){
+    pending=[].slice.call(document.querySelectorAll(SEL)).filter(function(el){
+      return !el.classList.contains('is-vis')&&!el.closest(SKIP);
+    });
+  }
+  function flush(){
+    tm=null;
+    q.sort(function(a,b){return a.compareDocumentPosition(b)&4?-1:1});
+    q.forEach(function(el,k){
+      el.style.transitionDelay=(Math.min(k,6)*.1)+'s';
+      el.classList.add('is-vis');
+      setTimeout(function(){el.style.transitionDelay='0s'},2200);
+    });
+    q=[];
+  }
+  function check(){
+    tick=false;if(!ready)return;
+    var v=vh(),left=[];
+    var bottom=(document.documentElement.scrollHeight-(window.pageYOffset+window.innerHeight))<12;   /* chegou no fim da página: o que está na tela (ex.: rodapé) entra */
+    pending.forEach(function(el){
+      var r=el.getBoundingClientRect(),t=v.off+r.top,b=v.off+r.bottom;
+      if(b<=0){el.style.transitionDelay='0s';el.classList.add('is-vis')}   /* já ficou para trás: revela sem esperar */
+      else if(t<v.h*LINE||(bottom&&t<v.h)){q.push(el)}else left.push(el);
+    });
+    pending=left;
+    if(q.length&&!tm)tm=setTimeout(flush,60);
+  }
+  function schedule(){if(!tick){tick=true;requestAnimationFrame(check)}}
+  function start(){
+    collect();
+    if(reduce){pending.forEach(function(el){el.classList.add('is-vis')});pending=[];return}
+    ready=true;check();
+  }
+  /* espera a página assentar: load + fontes (máx. 2,5 s) + um respiro */
+  var started=false;
+  function go(){if(started)return;started=true;setTimeout(start,350)}
+  if(document.readyState==='complete')go();else window.addEventListener('load',go);
+  setTimeout(go,2500);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(document.readyState==='complete')go()});
+
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',function(){collect();schedule()});
+  /* blocos que o RD monta depois: reavalia de tempos em tempos (barato) */
+  setInterval(function(){if(ready){collect();schedule()}},1000);
+})();
+</script>

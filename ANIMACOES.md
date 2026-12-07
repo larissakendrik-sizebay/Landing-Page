@@ -87,3 +87,17 @@ Origem: página **Nuvemshop** (`https://conteudos.sizebay.com/parceria-nuvemshop
 
 ## 8. Gradiente contínuo entre duas seções (03 → 04)
 Para duas seções seguidas parecerem um fundo só: a seção de cima (`#rd-section-mx9cc0oh`) repete no **rodapé** as mesmas manchas do **topo** da seção de baixo (mesma posição/tamanho, ancoradas em `100%`), e a de baixo **não tem fade branco no topo** (só no fim). Ao mudar uma mancha, mude nas duas.
+
+## 9. Páginas feitas com este padrão
+| Página | Pasta | Status |
+|---|---|---|
+| Nuvemshop (`conteudos.sizebay.com/parceria-nuvemshop`) | `nuvemshop/` | **Finalizada** (blocos 01–10, gradiente contínuo 03→04) |
+| VTEX | `vtex/` | **Em andamento**: começa da mesma estrutura da Nuvemshop |
+
+### Como começar uma página nova a partir da Nuvemshop (ex.: VTEX)
+1. Criar a pasta `vtex/` e copiar **sem alterar** `00-animacoes.html` e `00-global-css.html` (já feito).
+2. Copiar `01…10` de `nuvemshop/` como ponto de partida e trocar só textos, imagens, links e a plataforma (ex.: "Integre na sua Nuvemshop" → "Integre na sua VTEX"; logos/prints da VTEX). Manter as classes, `sbz-nofx` e `--i`.
+3. Pegar os **IDs novos** das seções e do formulário no RD (hero, formulário, bloco 03, bloco 04, seção vazia) e gerar o `00-css-completo.css` da página trocando os IDs antigos (`mnhr3s8z`, `mnhrcpmi`, `mx9cc0oh`, `mx9cc20d`, `mxd79b9n`). **Nunca reutilizar os IDs da Nuvemshop.**
+4. Se o Figma tiver gradiente contínuo entre seções, seguir a seção 8.
+5. Testar na página publicada (aba anônima, esperar ~10 s, rolar devagar) e no notebook 1366×650.
+6. Entregar sempre todos os arquivos editados, juntos e em ordem (00 → 10).
