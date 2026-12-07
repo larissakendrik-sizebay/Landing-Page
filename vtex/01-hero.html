@@ -11,6 +11,7 @@
   /* antes do JS rodar, os itens de entrada já ficam escondidos (sem "pisca"); se o JS falhar, aparecem sozinhos em 4 s */
   @keyframes sbz-fs{to{opacity:1;transform:none}}
   /* formulário do RD: fica invisível até o CSS e os campos estarem prontos (evita o "pisca" desconfigurado); se algo falhar, aparece sozinho em 4 s */
+  /* formulário do RD: fica invisível até o CSS e os campos estarem prontos (evita o "pisca" desconfigurado); se algo falhar, aparece sozinho em 4 s */
   #rd-box-FORM_ID:not(.sbz-form-ready){opacity:0;animation:sbz-form-show .5s ease 4s forwards}
   #rd-box-FORM_ID.sbz-form-ready{opacity:1;transition:opacity .5s ease}
   @keyframes sbz-form-show{to{opacity:1}}
