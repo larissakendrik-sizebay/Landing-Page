@@ -92,7 +92,7 @@ Para duas seções seguidas parecerem um fundo só: a seção de cima (`#rd-sect
 | Página | Pasta | Status |
 |---|---|---|
 | Nuvemshop (`conteudos.sizebay.com/parceria-nuvemshop`) | `nuvemshop/` | **Finalizada** (blocos 01–10, gradiente contínuo 03→04) |
-| VTEX | `vtex/` | **Em andamento**: começa da mesma estrutura da Nuvemshop |
+| VTEX | `vtex/` | **HTML gerado** (paleta azul); falta colar os IDs do RD (ver abaixo) |
 
 ### Como começar uma página nova a partir da Nuvemshop (ex.: VTEX)
 1. Criar a pasta `vtex/` e copiar **sem alterar** `00-animacoes.html` e `00-global-css.html` (já feito).
@@ -101,3 +101,9 @@ Para duas seções seguidas parecerem um fundo só: a seção de cima (`#rd-sect
 4. Se o Figma tiver gradiente contínuo entre seções, seguir a seção 8.
 5. Testar na página publicada (aba anônima, esperar ~10 s, rolar devagar) e no notebook 1366×650.
 6. Entregar sempre todos os arquivos editados, juntos e em ordem (00 → 10).
+
+### VTEX — o que mudou em relação à Nuvemshop (`vtex/`)
+- **Blocos:** 01 hero · 02 logos · 03 plataforma-faixa · 04 dúvida · 05 benefícios · 06 integração (substitui o vídeo: foto + 3 passos) · 07 cta · 08 rodapé. Saíram "confiança" e "ciência".
+- **Cores (sistema azul Sizebay):** fundo claro `#eef7ff`/`#dcedfc` com gradiente em azul; textos navy `#07385a` e corpo `#2f4f6b`; acento `#1f6fa8`; **blocos escuros para contraste:** benefícios e CTA (`#07385a → #1f6fa8 → #4299d7`), com botão branco. Sem rosa/lilás (gradientes, anéis, sombras).
+- **IDs a trocar no `00-css-completo.css` e nos blocos 01–03:** `HERO_ID` (seção do hero), `FORM_ID` (caixa do formulário), `PLAT_ID` (seção do bloco 03) e `VAZIA_ID` (seção vazia entre CTA e rodapé, se houver). Use localizar-e-substituir pelo ID real do RD.
+- Logos VTEX são SVG inline (hero/CTA já com o divisor; rodapé só a VTEX).
