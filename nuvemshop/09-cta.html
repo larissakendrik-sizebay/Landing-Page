@@ -95,7 +95,7 @@
 
   /* animações de entrada: só quando o bloco aparece na tela (só com JS; sem JS tudo visível) */
   .sbz-cta.is-ready .sbz-rise,.sbz-cta.is-ready .sbz-pop{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .5s ease,background-color .5s ease;transition-delay:calc(var(--i,0) * .1s)}
-  .sbz-cta:not(.is-in) .sbz-rise{opacity:0;transform:translateY(26px);animation:sbz-fs .01s 4s forwards}
+  .sbz-cta .sbz-rise:not(.is-vis){opacity:0;transform:translateY(26px);animation:sbz-fs .01s 4s forwards}
   .sbz-cta:not(.is-in) .sbz-pop{opacity:0;transform:translateY(30px) scale(.94);animation:sbz-fs .01s 4s forwards}
   .sbz-cta:not(.is-in) .sbz-cta__woman{opacity:0;transform:translateX(40px);animation:sbz-fs .01s 4s forwards}
   .sbz-cta.is-ready .sbz-cta__woman{transition:opacity 1s ease .1s,transform 1.1s cubic-bezier(.2,.7,.2,1) .1s}
@@ -121,7 +121,7 @@
   @media (prefers-reduced-motion:reduce){
     .sbz-cta__sizes,.sbz-cta__pdp,.sbz-cta__datos,.sbz-cta__lines i::after{animation:none}
     .sbz-cta.is-ready .sbz-rise,.sbz-cta.is-ready .sbz-pop,.sbz-cta.is-ready .sbz-cta__woman{transition:none}
-    .sbz-cta.is-ready:not(.is-in) .sbz-rise,.sbz-cta.is-ready:not(.is-in) .sbz-pop,.sbz-cta.is-ready:not(.is-in) .sbz-cta__woman{opacity:1;transform:none}
+    .sbz-cta.is-ready .sbz-rise:not(.is-vis),.sbz-cta.is-ready:not(.is-in) .sbz-pop,.sbz-cta.is-ready:not(.is-in) .sbz-cta__woman{opacity:1;transform:none}
   }
 </style>
 
@@ -243,6 +243,13 @@
   }
   fit();addEventListener('resize',fit);addEventListener('load',fit);
   if(window.ResizeObserver)new ResizeObserver(fit).observe(view);
+  function sbzReveal(root){
+    var els=[].slice.call(root.querySelectorAll('.sbz-rise')),q=[],tm=null;
+    function flush(){tm=null;q.sort(function(a,b){return els.indexOf(a)-els.indexOf(b)});
+      q.forEach(function(el,k){el.style.transitionDelay=(k*.1)+'s';el.classList.add('is-vis');setTimeout(function(){el.style.transitionDelay='0s'},1800)});q=[]}
+    els.forEach(function(el){sbzWatch(el,function(){q.push(el);if(!tm)tm=setTimeout(flush,80)})});
+  }
+  sbzReveal(root);
   sbzWatch(root,function(){root.classList.add('is-in');setTimeout(function(){root.classList.add('is-done')},1800)});
   /* botão: rola suave até o formulário do hero e foca o primeiro campo */
   var btn=root.querySelector('[data-sbz-form]');

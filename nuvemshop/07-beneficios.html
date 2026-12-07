@@ -59,7 +59,7 @@
 
   /* animações de entrada (só com JS; sem JS tudo visível); os números contam até o valor */
   .sbz-bn.is-ready .sbz-rise{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease;transition-delay:calc(var(--i,0) * .1s)}
-  .sbz-bn:not(.is-in) .sbz-rise{opacity:0;transform:translateY(26px);animation:sbz-fs .01s 4s forwards}
+  .sbz-bn .sbz-rise:not(.is-vis){opacity:0;transform:translateY(26px);animation:sbz-fs .01s 4s forwards}
   .sbz-bn.is-done .sbz-rise{transition-delay:0s !important}
 
   @media (max-width:1279px){
@@ -80,7 +80,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     .sbz-bn.is-ready .sbz-rise{transition:none}
-    .sbz-bn.is-ready:not(.is-in) .sbz-rise{opacity:1;transform:none}
+    .sbz-bn.is-ready .sbz-rise:not(.is-vis){opacity:1;transform:none}
   }
 </style>
 
@@ -162,6 +162,13 @@
     });
   }
   if(!reduce)nums.forEach(function(el){fmt(el,0)});
+  function sbzReveal(root){
+    var els=[].slice.call(root.querySelectorAll('.sbz-rise')),q=[],tm=null;
+    function flush(){tm=null;q.sort(function(a,b){return els.indexOf(a)-els.indexOf(b)});
+      q.forEach(function(el,k){el.style.transitionDelay=(k*.1)+'s';el.classList.add('is-vis');setTimeout(function(){el.style.transitionDelay='0s'},1800)});q=[]}
+    els.forEach(function(el){sbzWatch(el,function(){q.push(el);if(!tm)tm=setTimeout(flush,80)})});
+  }
+  sbzReveal(root);
   sbzWatch(root,function(){root.classList.add('is-in');count();setTimeout(function(){root.classList.add('is-done')},1800)});
 
   /* botão: rola suave até o formulário do hero e foca o primeiro campo */
