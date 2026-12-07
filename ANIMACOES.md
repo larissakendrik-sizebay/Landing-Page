@@ -73,6 +73,24 @@ sbzWatch(root,function(){
 - `rootMargin -12%` + `threshold .15`: só dispara quando o bloco já entrou um pouco na tela.
 - Blocos **abaixo da dobra** nunca devem animar no carregamento.
 
+## 2b. Cada item aparece quando ELE entra na tela (importante)
+
+Disparar o bloco inteiro de uma vez faz itens mais abaixo (textos, tags, subtítulos, cards) já estarem animados quando o usuário chega neles. Regra: **não use `.is-in` para esconder/revelar `.sbz-rise`**; use `.is-vis` por item:
+
+```css
+.sbz-xx .sbz-rise:not(.is-vis){opacity:0;transform:translateY(26px);animation:sbz-fs .01s 4s forwards}
+```
+```js
+function sbzReveal(root){
+  var els=[].slice.call(root.querySelectorAll('.sbz-rise,.sbz-pop')),q=[],tm=null;
+  function flush(){tm=null;q.sort(function(a,b){return els.indexOf(a)-els.indexOf(b)});
+    q.forEach(function(el,k){el.style.transitionDelay=(k*.1)+'s';el.classList.add('is-vis')});q=[]}
+  els.forEach(function(el){sbzWatch(el,function(){q.push(el);if(!tm)tm=setTimeout(flush,80)})});
+}
+sbzReveal(root);   // depois de root.classList.add('is-ready')
+```
+Itens que entram juntos na tela são escalonados (0,1 s cada); itens que ficam abaixo esperam o usuário chegar. `.is-in` continua só para o que é do bloco (contagem de números, carrosséis). O hero (topo da página) continua com `sbzSettle`.
+
 ## 3. Esperar o layout assentar (`sbzSettle`) — só no hero
 
 No hero o CSS da seção (no RD) e o formulário nativo demoram a aplicar; animar antes causa "travada". Espera-se (máx. 2,5 s) a seção ter `isolation:isolate` e o formulário a classe `sbz-form-ready`:
