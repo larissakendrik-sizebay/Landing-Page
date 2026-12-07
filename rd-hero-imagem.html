@@ -37,7 +37,7 @@
             backdrop-filter:blur(calc(var(--u)*10)) saturate(1.3);
     border:1px solid rgba(255,255,255,.55);
     box-shadow:0 calc(var(--u)*10) calc(var(--u)*29) rgba(49,37,105,.16);
-    transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease;
+    transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease;
     transition-delay:var(--d,0s);
     cursor:default;
   }
@@ -46,7 +46,7 @@
     box-shadow:0 calc(var(--u)*18) calc(var(--u)*40) rgba(49,37,105,.3);
   }
   /* entrada (só ativa se o JavaScript rodar; sem JS tudo fica visível) */
-  .sbz-hero.is-ready:not(.is-in) .sbz-glass{opacity:0;transform:translateY(calc(var(--u)*18))}
+  .sbz-hero.is-ready:not(.is-in) .sbz-glass{opacity:0;transform:translateY(calc(var(--u)*36))}
   .sbz-hero.is-done .sbz-glass{transition:transform .3s ease,box-shadow .3s ease;transition-delay:0s}
 
   /* ---------- 1) card do produto (PDP) ---------- */
@@ -232,15 +232,15 @@
     function show(){
       root.classList.add('is-in');
       if(!reduce)countUp();
-      setTimeout(function(){root.classList.add('is-done');},1600);
+      setTimeout(function(){root.classList.add('is-done');},2200);
     }
 
     if(reduce||!('IntersectionObserver' in window))return;
     root.classList.add('is-ready');
     var io=new IntersectionObserver(function(es){
       if(es[0].isIntersecting){io.disconnect();show();}
-    },{threshold:.25});
+    },{threshold:0,rootMargin:"0px 0px -18% 0px"});
     io.observe(root);
-    setTimeout(function(){if(!root.classList.contains('is-in')){var r=root.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight){io.disconnect();show();}}},1500);
+    setTimeout(function(){if(!root.classList.contains('is-in')){var r=root.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight*.82){io.disconnect();show();}}},1500);
   })();
 </script>

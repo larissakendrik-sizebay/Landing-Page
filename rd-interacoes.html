@@ -172,10 +172,10 @@ button[id^="rd-button-"],
         (cards do RD pelos IDs + blocos HTML .sbz-cards, .sbz-stats e .sbz-alert)
      ===================================================== */
 #rd-box-mvlbnr70,#rd-box-mvlbpz3b,#rd-box-mvlbss5b,#rd-box-mvlbss5f,#rd-box-mvlct2bs,#rd-box-mvlcul25,#rd-box-mvlcum4l,#rd-box-joq3m2m2,#rd-image-mvlczhfm,.sbz-cards__card,.sbz-stats__card,.sbz-alert{
-  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease;
+  transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease;
 }
-.sbz-rv{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.sbz-pre{opacity:0;transform:translateY(28px)}
+.sbz-rv{transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.sbz-pre{opacity:0;transform:translateY(60px)}
 .sbz-ready{transition:transform .3s ease,box-shadow .3s ease,filter .3s ease !important;transition-delay:0s !important}
 .sbz-fx:hover{
   transform:translateY(-6px);
@@ -187,7 +187,7 @@ button[id^="rd-button-"],
   box-shadow:0 32px 70px rgba(4,42,68,.32),inset 0 0 0 1px rgba(255,255,255,.7) !important;
 }
 /* imagem: salta igual aos cards, com sombra que acompanha o contorno (funciona com PNG transparente) */
-#rd-image-mvlczhfm{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),filter .3s ease}
+#rd-image-mvlczhfm{transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter .3s ease}
 #rd-image-mvlczhfm.sbz-fx:hover{
   transform:translateY(-6px);
   box-shadow:none;
@@ -342,7 +342,7 @@ button[id^="rd-button-"],
         it.el.style.transitionDelay=delay+'ms';
         it.el.classList.remove('sbz-pre');
         Array.prototype.forEach.call(it.el.querySelectorAll('.sbz-stats__number'),count);
-        setTimeout(function(){it.el.style.transitionDelay='';it.el.classList.add('sbz-ready');},delay+800);
+        setTimeout(function(){it.el.style.transitionDelay='';it.el.classList.add('sbz-ready');},delay+1100);
       }
       var io=new IntersectionObserver(function(entries){
         batch=0;
@@ -350,7 +350,7 @@ button[id^="rd-button-"],
           if(!en.isIntersecting)return;
           reveal(items.filter(function(x){return x.el===en.target;})[0]);
         });
-      },{threshold:.12});
+      },{threshold:0,rootMargin:'0px 0px -18% 0px'});
       items.forEach(function(it){io.observe(it.el);});
 
       /* Garantia: se o navegador não avisar que o elemento apareceu (ex.: ele está dentro de um
@@ -361,7 +361,7 @@ button[id^="rd-button-"],
         items.forEach(function(it){
           if(it.done)return;
           var r=it.el.getBoundingClientRect();
-          if(r.bottom>0&&r.top<window.innerHeight*.92)reveal(it);
+          if(r.bottom>0&&r.top<window.innerHeight*.82)reveal(it);
         });
       }
       function schedule(){if(!tick){tick=true;requestAnimationFrame(sweep);}}

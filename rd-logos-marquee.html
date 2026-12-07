@@ -25,8 +25,13 @@
     width:max-content;
     animation:sbz-scroll var(--sbz-speed) linear infinite;
     will-change:transform;
+    animation-play-state:paused;
   }
-  .sbz-logos:hover .sbz-logos__track{animation-play-state:paused}
+  /* escondida até a largura total ser calculada e a faixa chegar na tela (evita carregar um lado antes do outro) */
+  .sbz-logos.is-pending{opacity:0;transform:translateY(40px)}
+  .sbz-logos{transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .sbz-logos.is-in .sbz-logos__track{animation-play-state:running}
+  .sbz-logos.is-in:hover .sbz-logos__track{animation-play-state:paused}
   .sbz-logos__item{
     flex:0 0 auto;
     display:flex;
@@ -187,8 +192,21 @@
       el.style.marginLeft=(best.left-r.left)+'px';
       el.style.width=best.width+'px';
     }
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var canIO='IntersectionObserver' in window&&!reduce;
+    if(canIO)el.classList.add('is-pending');
     fit();
     window.addEventListener('resize',fit);
     window.addEventListener('load',fit);
+    setTimeout(fit,400);setTimeout(fit,1500);
+    if(!canIO){el.classList.add('is-in');return;}
+    function show(){el.classList.remove('is-pending');el.classList.add('is-in');}
+    var io=new IntersectionObserver(function(es){
+      if(es[0].isIntersecting){io.disconnect();fit();show();}
+    },{threshold:0,rootMargin:'0px 0px -15% 0px'});
+    io.observe(el);
+    /* garantia: se nada avisar, mostra quando estiver na tela */
+    function sweep(){var r=el.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight*.85){io.disconnect();fit();show();}}
+    window.addEventListener('scroll',sweep,{passive:true});setTimeout(sweep,2500);
   })();
 </script>
