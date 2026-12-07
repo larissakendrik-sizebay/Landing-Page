@@ -176,14 +176,16 @@
   }
 
   function layout(){
-    [].slice.call(track.querySelectorAll('[data-clone]')).forEach(function(n){n.remove()});
-    root.classList.remove('is-marquee');
-    root.classList.add('is-marquee');                              /* sempre em movimento, mesmo quando cabem na tela */
-    var setW=track.offsetWidth;
+    var oldClones=[].slice.call(track.querySelectorAll('[data-clone]'));
+    var setW=oldClones.length?(oldClones[0].offsetLeft-originals[0].offsetLeft):track.offsetWidth;
     var copies=Math.ceil(vp.clientWidth/setW)+1;                   /* repete até cobrir a tela + 1 volta */
-    /* as cópias entram na mesma sequência (esquerda -> direita) dos originais: mantêm sbz-rise e continuam o --i */
-    for(var k=0;k<copies;k++)originals.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('data-clone','');c.setAttribute('aria-hidden','true');track.appendChild(c)});
-    stagger();
+    root.classList.add('is-marquee');                              /* sempre em movimento, mesmo quando cabem na tela */
+    /* só recria as cópias se a quantidade mudou: refazer depois da entrada faria as cópias surgirem "cruas", sem a animação das originais */
+    if(oldClones.length!==copies*originals.length){
+      oldClones.forEach(function(n){n.remove()});
+      for(var k=0;k<copies;k++)originals.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('data-clone','');c.setAttribute('aria-hidden','true');track.appendChild(c)});
+      if(!root.classList.contains('is-in'))stagger();
+    }
     track.style.setProperty('--shift',setW+'px');
     var speed=parseFloat(getComputedStyle(root).getPropertyValue('--speed'))||60;
     track.style.setProperty('--dur',(setW/speed).toFixed(1)+'s');
