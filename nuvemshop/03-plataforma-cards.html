@@ -162,13 +162,7 @@
   function sbzSettle(cb){var t0=Date.now();(function c(){var hs=document.getElementById('rd-section-mnhr3s8z'),b=document.getElementById('rd-box-mnhrcpmi');var ok=!hs||(getComputedStyle(hs).isolation==='isolate'&&(!b||b.classList.contains('sbz-form-ready')));if(ok||Date.now()-t0>2500)cb();else setTimeout(c,60)})()}
 
   /* cada item aparece SÓ quando ele próprio entra na tela (em lote, com escalonamento curto) */
-  function sbzReveal(root){
-    var els=[].slice.call(root.querySelectorAll('.sbz-rise,.sbz-pop,.sbz-cta__woman,.sbz-dv__view')),q=[],tm=null;
-    function flush(){tm=null;q.sort(function(a,b){return els.indexOf(a)-els.indexOf(b)});
-      q.forEach(function(el,k){el.style.transitionDelay=(k*.1)+'s';el.classList.add('is-vis')});q=[]}
-    els.forEach(function(el){sbzWatch(el,function(){q.push(el);if(!tm)tm=setTimeout(flush,80)})});
-  }
-  sbzReveal(root);
+  /* entrada de cada item (.is-vis): feita pelo motor global 00-animacoes.html */
   sbzWatch(root,function(){sbzSettle(function(){root.classList.add('is-in');setTimeout(function(){root.classList.add('is-done')},1800)})});
   /* contorno da tag girando */
   if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){

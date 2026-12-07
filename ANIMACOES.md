@@ -171,3 +171,11 @@ Ver `nuvemshop/06-duvida.html`. Um painel `position:sticky` fica parado na tela 
 
 ### Por que o script global atrapalha (visto na LP Nuvemshop)
 O script global revela cada `h/p/img` por conta própria (`sbz-pre` → `sbz-rv`) e, ~1,1 s depois, aplica `.sbz-ready{transition:transform .3s,box-shadow .3s,filter .3s !important;transition-delay:0s !important}`. Isso **remove a transição de opacity e o atraso** da animação do nosso bloco: o texto/imagem "já está na tela" ou aparece de uma vez, sem fade. Solução: `sbz-nofx` na raiz + animação própria por item (`.is-vis`). Também: o gatilho dos itens usa `rootMargin -24%` (só anima quando já está bem dentro da tela).
+
+## 11. Motor global (a partir da página Nuvemshop)
+
+A revelação dos itens (`.is-vis`) é feita **uma vez só**, por `nuvemshop/00-animacoes.html`, colado num bloco HTML no FIM da página. Os blocos só trazem o CSS visual (`.sbz-xx .sbz-rise:not(.is-vis){opacity:0;…}`) e marcam os itens com `sbz-rise` / `sbz-pop` / `--i`; **não têm mais `sbzReveal` próprio**.
+- Espera a página assentar (load + fontes + 350 ms) antes de revelar qualquer coisa, e decide pela posição real do item (topo < 78% da tela), não pelo IntersectionObserver.
+- Itens que entram juntos são escalonados em 0,1 s; sem o motor, a rede de segurança de 4 s do CSS revela tudo.
+- Hero, logos e rodapé continuam com `is-in` do próprio bloco; o bloco Dúvidas tem entrada e rolagem próprias.
+- Bloco novo: `sbz-nofx` na raiz + `sbz-rise`/`sbz-pop` nos itens. Não crie JS de entrada dentro do bloco.
