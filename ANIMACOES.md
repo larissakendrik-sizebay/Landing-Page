@@ -54,7 +54,8 @@ Origem: página **Nuvemshop** (`https://conteudos.sizebay.com/parceria-nuvemshop
 6. **Marquee de logos**: clones **mantêm** `sbz-rise` e continuam o `--i` (`Math.min(track.children.length,14)`); pausar até entrar (`.sbz-logos.is-marquee:not(.is-in) .track{animation-play-state:paused}`).
 7. **Prévia do RD** (iframe) engana: confira **na página publicada**, em aba anônima / Ctrl+F5, e só depois de colar os arquivos novos.
 8. **Windows com "Efeitos de animação" desligado** (ou `prefers-reduced-motion`) desliga todas as animações do site (a regra de acessibilidade do bloco global é de propósito). Antes de culpar o código, teste no celular.
-9. Não cole o CSS de fundo (`00-css-completo.css`) no lugar do bloco global, nem o contrário: o gradiente do hero e o formulário somem.
+9. **Seção vazia do RD entre dois blocos** (ex.: `#rd-section-mxd79b9n`, linha de 50 px) cria um filete branco: apague no editor ou esconda com `display:none !important` no CSS da página. Sempre meça o espaço entre as seções no notebook (1366×650 e 1536×730).
+10. Não cole o CSS de fundo (`00-css-completo.css`) no lugar do bloco global, nem o contrário: o gradiente do hero e o formulário somem.
 
 ## 5. Padrões prontos (copiar de `nuvemshop/`)
 
@@ -72,7 +73,7 @@ Origem: página **Nuvemshop** (`https://conteudos.sizebay.com/parceria-nuvemshop
 - `track` com altura `pinH + (N-1)*stepPx`; dentro, `stage` `position:sticky; top:pinTop`. `stepPx = round(vh*.42)`, `pinTop = max(12, round((vh-pinH)/2))`.
 - Progresso `p = (pinTop - track.top)/stepPx`; troca o item quando `|p-ativo| > .55`; `settle()` encaixa 140 ms depois de parar de rolar (respeita a direção); clique em item → `goTo(i)` com scroll suave.
 - Se algum ancestral corta (`overflow`), usa `position:fixed` (`is-fallback`).
-- Desligado no celular (≤1023 px), com reduzir movimento, ou se o painel não cabe na tela. A altura da imagem é limitada para caber.
+- Desligado no celular (≤1023 px) e com reduzir movimento. **Em notebook (tela baixa) o painel inteiro encolhe com `transform:scale(K)`** (K = (altura da tela − 24)/altura do painel, mínimo .6; `transform-origin:top center`, `margin-bottom` negativo) em vez de cortar a imagem ou desligar o efeito. Nunca reduza só a altura da imagem com `object-fit:cover`: corta os balõezinhos.
 - **Entrada: o bloco inteiro entra junto, uma vez** (`[data-rv]` + `is-reveal/is-armed/is-in`), sem animação texto a texto. Imagens trocam com `opacity` + `translateY` (28 px), sem mostrar a própria borda.
 
 ## 7. Checklist da próxima página

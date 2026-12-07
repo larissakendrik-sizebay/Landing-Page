@@ -290,3 +290,7 @@
       linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 80px);
   }
 }
+
+/* ################ Rodapé · espaço branco  (#rd-section-mxd79b9n) ################ */
+/* seção vazia (só tem uma linha de 50 px) entre "Ative a plataforma" e o rodapé: criava o filete branco. Escondida. */
+#rd-section-mxd79b9n{display:none !important}

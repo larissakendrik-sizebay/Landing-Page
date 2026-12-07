@@ -255,7 +255,7 @@
   }
   /* ---------- painel fixo + rolagem troca o item ---------- */
   var track=document.getElementById('sbz-dv-track'),stage=document.getElementById('sbz-dv-stage');
-  var N=items.length,stepPx=300,pinTop=0,pinH=0,pinned=false,fallback=false,idle=null,snapping=false,lastY=window.pageYOffset,dir=1;
+  var N=items.length,K=1,stepPx=300,pinTop=0,pinH=0,pinned=false,fallback=false,idle=null,snapping=false,lastY=window.pageYOffset,dir=1;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   function ancestorsClip(){
     var p=track.parentElement;
@@ -270,14 +270,15 @@
     var vh=window.innerHeight;
     pinned=false;root.classList.remove('is-pin','is-fallback');
     track.style.height='';stage.style.cssText='';
-    view.style.aspectRatio='';view.style.height='';
     if(mq.matches||reduce||vh<420)return;
-    var vw=view.getBoundingClientRect().width,vhImg=vw*701/663,maxImg=vh-190;      /* painel + folga cabem na tela */
-    if(vhImg>maxImg){view.style.aspectRatio='auto';view.style.height=Math.max(280,maxImg)+'px'}
-    pinH=stage.offsetHeight;
+    var nat=stage.offsetHeight;
+    K=1;
+    if(nat>vh-24)K=Math.max(.6,(vh-24)/nat);                 /* telas baixas (notebook): o painel inteiro encolhe junto, nada é cortado */
+    pinH=Math.round(nat*K);
     stepPx=Math.round(vh*.42);
     pinTop=Math.max(12,Math.round((vh-pinH)/2));
     if(pinH>vh-8)return;
+    if(K<1){stage.style.transformOrigin='top center';stage.style.transform='scale('+K+')';stage.style.marginBottom=(-(nat-pinH))+'px'}
     fallback=ancestorsClip();
     root.style.setProperty('--sbz-pin-top',pinTop+'px');
     track.style.height=(pinH+(N-1)*stepPx)+'px';
