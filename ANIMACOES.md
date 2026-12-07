@@ -14,8 +14,7 @@ Origem: página **Nuvemshop** (`https://conteudos.sizebay.com/parceria-nuvemshop
 
 | Arquivo | Onde no RD |
 |---|---|
-| `00-css-completo.css` | Campo de CSS da página (por ID de seção/formulário). **Os IDs mudam a cada página.** |
-| `00-global-css.html` | Bloco HTML no fim da página (fonte Poppins, botões, formulário, reduzir movimento). |
+| `00-css-completo.css` | Campo de CSS da página. **VTEX: todo o CSS global fica só aqui** (fonte, botões, fundos por ID, formulário, reduzir movimento). **Os IDs mudam a cada página.** |
 | `00-animacoes.html` | Bloco HTML no fim da página (motor de entrada). |
 | `01` … `10` | Um bloco HTML por seção, na ordem da página. |
 
@@ -79,7 +78,7 @@ Origem: página **Nuvemshop** (`https://conteudos.sizebay.com/parceria-nuvemshop
 ## 7. Checklist da próxima página
 
 1. Prefixo único por bloco (`.sbz-xx`) e **IDs novos** (seção, formulário) no `00-css-completo.css`.
-2. Copiar `00-animacoes.html` e `00-global-css.html` **sem alterar** (o motor é genérico).
+2. Copiar `00-animacoes.html` **sem alterar** (o motor é genérico); na VTEX o CSS global já está dentro do `00-css-completo.css` (não existe mais `00-global-css.html`).
 3. Cada bloco: `sbz-nofx` na raiz, itens com `sbz-rise`/`sbz-pop`/`sbz-fade` + `--i`, JS só com `is-ready` e efeitos específicos.
 4. Rodar a página publicada: esperar ~10 s parado e **só então** rolar devagar; cada item deve animar ao chegar.
 5. Conferir no celular e com `prefers-reduced-motion`.
@@ -95,7 +94,7 @@ Para duas seções seguidas parecerem um fundo só: a seção de cima (`#rd-sect
 | VTEX | `vtex/` | **HTML gerado** (paleta azul); falta colar os IDs do RD (ver abaixo) |
 
 ### Como começar uma página nova a partir da Nuvemshop (ex.: VTEX)
-1. Criar a pasta `vtex/` e copiar **sem alterar** `00-animacoes.html` e `00-global-css.html` (já feito).
+1. Criar a pasta `vtex/` e copiar **sem alterar** `00-animacoes.html` (já feito); na VTEX o CSS global foi fundido no `00-css-completo.css` (CSS num lugar só).
 2. Copiar `01…10` de `nuvemshop/` como ponto de partida e trocar só textos, imagens, links e a plataforma (ex.: "Integre na sua Nuvemshop" → "Integre na sua VTEX"; logos/prints da VTEX). Manter as classes, `sbz-nofx` e `--i`.
 3. Pegar os **IDs novos** das seções e do formulário no RD (hero, formulário, bloco 03, bloco 04, seção vazia) e gerar o `00-css-completo.css` da página trocando os IDs antigos (`mnhr3s8z`, `mnhrcpmi`, `mx9cc0oh`, `mx9cc20d`, `mxd79b9n`). **Nunca reutilizar os IDs da Nuvemshop.**
 4. Se o Figma tiver gradiente contínuo entre seções, seguir a seção 8.
@@ -109,3 +108,5 @@ Para duas seções seguidas parecerem um fundo só: a seção de cima (`#rd-sect
 - Logos VTEX são SVG inline (hero/CTA já com o divisor; rodapé só a VTEX).
 
 > **Entrega:** os códigos são mostrados no chat para copiar (não enviar como download). Ver `CLAUDE.md`.
+
+- **CSS num lugar só (VTEX):** `00-css-completo.css` = único arquivo de CSS da página (campo de CSS do RD). Não há bloco HTML de CSS global. Só o `<style>` interno de cada bloco continua dentro do próprio bloco.

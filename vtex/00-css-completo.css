@@ -1,5 +1,174 @@
-/* ===== CSS COMPLETO — LP Sizebay × VTEX (azul) =====
-   Todos os CSS de fundo juntos. Cada trecho vale só para o ID da sua seção. */
+/* ===== CSS ÚNICO — LP Sizebay × VTEX (azul) =====
+   TODO o CSS da página fica aqui, no campo de CSS da página do RD (não há mais bloco HTML de CSS global).
+   Ordem: 1) fonte  2) variáveis e botões  3) fundos por seção (usam os IDs)  4) formulário  5) reduzir movimento. */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap");
+
+/* ################ Base: variáveis, botões (todos os rd-button-*) ################ */
+:root{
+    --sbz-navy:#042a44;
+    --sbz-navy-text:#07385a;
+    --sbz-blue:#2f93e0;
+    --sbz-pink-1:#f9cdd9;
+    --sbz-pink-2:#ec9fb8;
+    --sbz-pink-3:#e0829f;
+  }
+
+  html{scroll-behavior:smooth}
+  ::selection{background:var(--sbz-pink-1);color:var(--sbz-navy)}
+
+  /* =====================================================
+     1) BOTÕES: brilho azul, reflexo que passa no hover, pulso suave e seta
+     Vale para TODOS os botões do RD (ids que começam com rd-button-), inclusive os que você criar depois
+     (visual do botão do Figma: degradê azul-claro > lavanda > rosa-claro, texto azul-marinho)
+     Para usar em outro botão qualquer, adicione a classe sbz-btn
+     ===================================================== */
+/* wrapper (quando o ID está numa div em volta do botão): sem fundo próprio */
+[id^="rd-button-"]:not(a):not(button){
+  background:transparent !important;
+  box-shadow:none !important;
+  border:0 !important;
+}
+[id^="rd-button-"] a,
+[id^="rd-button-"] button,
+a[id^="rd-button-"],
+button[id^="rd-button-"],
+.sbz-btn{
+  position:relative !important;
+  isolation:isolate;
+  display:inline-flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+  white-space:nowrap !important;
+  padding:24px 56px !important;
+  background-color:#e3e2f1 !important;
+  background-image:
+    radial-gradient(ellipse 60% 120% at 78% 108%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 50% 110% at 82% -10%,rgba(255,255,255,.7),rgba(255,255,255,0) 70%),
+    linear-gradient(100deg,#bddbf5 0%,#d6e6f7 28%,#eceaf6 52%,#f4e6f1 78%,#f0deea 100%) !important;
+  color:#07385a !important;
+  font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif !important;
+  font-size:20px !important;
+  font-weight:600 !important;
+  line-height:1.2 !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+  text-decoration:none !important;
+  border:0 !important;
+  border-radius:999px !important;
+  cursor:pointer;
+  box-shadow:0 4px 32px rgba(33,105,155,.5),inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 0 rgba(132,196,241,.6) !important;
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease !important;
+  animation:sbz-pulse 2.8s ease-out infinite;
+}
+/* tudo que o RD colocar dentro do botão (span, texto...) herda o rosa e a cor, sem fundo próprio */
+[id^="rd-button-"] a *,
+[id^="rd-button-"] button *,
+a[id^="rd-button-"] *,
+button[id^="rd-button-"] *,
+.sbz-btn *{
+  background:none !important;
+  background-color:transparent !important;
+  box-shadow:none !important;
+  border:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+  color:inherit !important;
+  font:inherit !important;
+  text-shadow:none !important;
+  text-decoration:none !important;
+  display:inline !important;
+}
+[id^="rd-button-"] a *::before,
+[id^="rd-button-"] button *::before,
+a[id^="rd-button-"] *::before,
+button[id^="rd-button-"] *::before,
+.sbz-btn *::before,
+[id^="rd-button-"] a *::after,
+[id^="rd-button-"] button *::after,
+a[id^="rd-button-"] *::after,
+button[id^="rd-button-"] *::after,
+.sbz-btn *::after{display:none !important}
+[id^="rd-button-"] a::before,
+[id^="rd-button-"] button::before,
+a[id^="rd-button-"]::before,
+button[id^="rd-button-"]::before,
+.sbz-btn::before{
+  content:"" !important;
+  position:absolute !important;
+  top:0;
+  left:-80%;
+  width:45%;
+  height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.75),transparent) !important;
+  transform:skewX(-20deg);
+  transition:left .7s ease;
+  pointer-events:none;
+  z-index:1;
+}
+[id^="rd-button-"] a::after,
+[id^="rd-button-"] button::after,
+a[id^="rd-button-"]::after,
+button[id^="rd-button-"]::after,
+.sbz-btn::after{
+  content:"\2192" !important;
+  position:static !important;
+  display:inline-block !important;
+  margin-left:10px !important;
+  font-weight:600 !important;
+  color:inherit !important;
+  transition:transform .3s ease;
+}
+[id^="rd-button-"] a:hover,
+[id^="rd-button-"] button:hover,
+a[id^="rd-button-"]:hover,
+button[id^="rd-button-"]:hover,
+.sbz-btn:hover{
+  transform:translateY(-3px) !important;
+  filter:brightness(1.03);
+  box-shadow:0 10px 44px rgba(33,105,155,.75),inset 0 0 0 1px rgba(255,255,255,.85),0 0 0 4px rgba(236,196,215,.55) !important;
+  animation-play-state:paused;
+}
+[id^="rd-button-"] a:hover::before,
+[id^="rd-button-"] button:hover::before,
+a[id^="rd-button-"]:hover::before,
+button[id^="rd-button-"]:hover::before,
+.sbz-btn:hover::before{left:130%}
+[id^="rd-button-"] a:hover::after,
+[id^="rd-button-"] button:hover::after,
+a[id^="rd-button-"]:hover::after,
+button[id^="rd-button-"]:hover::after,
+.sbz-btn:hover::after{transform:translateX(5px)}
+[id^="rd-button-"] a:active,
+[id^="rd-button-"] button:active,
+a[id^="rd-button-"]:active,
+button[id^="rd-button-"]:active,
+.sbz-btn:active{transform:translateY(0) scale(.97) !important}
+[id^="rd-button-"] a:focus-visible,
+[id^="rd-button-"] button:focus-visible,
+a[id^="rd-button-"]:focus-visible,
+button[id^="rd-button-"]:focus-visible,
+.sbz-btn:focus-visible{outline:3px solid var(--sbz-blue);outline-offset:3px}
+/* botão do formulário ocupa a largura toda */
+
+  @keyframes sbz-pulse{
+    0%{box-shadow:0 4px 32px rgba(33,105,155,.5),inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 0 rgba(132,196,241,.6)}
+    70%{box-shadow:0 4px 32px rgba(33,105,155,.5),inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 16px rgba(132,196,241,0)}
+    100%{box-shadow:0 4px 32px rgba(33,105,155,.5),inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 0 rgba(132,196,241,0)}
+  }
+  @media (max-width:768px){
+[id^="rd-button-"] a,
+[id^="rd-button-"] button,
+a[id^="rd-button-"],
+button[id^="rd-button-"],
+.sbz-btn{font-size:17px !important;padding:18px 36px !important}
+  }
+
+  /* =====================================================
+     2) (removido) CARDS/entrada por script — cada bloco HTML anima a si mesmo
+     ===================================================== */
 
 /* ################ 1 · Hero  (#rd-section-HERO_ID) ################ */
 /* ===== 1 · Hero Sizebay × VTEX — FUNDO (gradiente) =====
@@ -293,3 +462,8 @@
 /* seção vazia (só tem uma linha de 50 px) entre "Ative a plataforma" e o rodapé: criava o filete branco. Escondida. */
 #rd-section-VAZIA_ID{display:none !important}
 
+/* ################ Acessibilidade: sem animações para quem prefere menos movimento ################ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
