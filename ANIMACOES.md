@@ -136,10 +136,35 @@ Correção (ver `nuvemshop/02-logos.html`):
 ## 7. Checklist para a próxima página
 
 1. Definir prefixo único por bloco (`.sbz-xx`) e IDs da seção/formulário da nova página.
-2. Copiar o scaffold: `@keyframes sbz-fs` + regras `is-ready / is-in / is-done`.
+2. Colocar `sbz-nofx` na tag raiz de cada bloco (seção 8) e copiar o scaffold: `@keyframes sbz-fs` + regras `is-ready / is-in / is-done`.
 3. Todo item animado: `sbz-rise` + `--i`.
 4. JS: limpeza das caixas do RD → `unfix()` → `is-ready` → `sbzWatch` → `is-in` → `is-done`.
 5. Hero: adicionar `sbzSettle` e o script `sbz-form-ready`.
 6. Clones (marquee/carrossel) herdam a classe de entrada e pausam até `is-in`.
 7. Testar **na página publicada e na prévia do RD** (iframe), rolando devagar: nada deve estar animado antes de o bloco aparecer.
 8. Conferir `prefers-reduced-motion` e a rede de segurança de 4 s.
+
+## 8. Script global da página × blocos (IMPORTANTE)
+
+A página tem um script global ("Entrada ao rolar a página") que adiciona sozinho `sbz-rv`/`sbz-pre`/`sbz-fx` em `h1–h6`, `p`, `img`, `video` e `[id^=rd-text-|rd-image-|rd-title-|rd-video-|rd-button-]`. Ele ignora o que estiver dentro de `.sbz-hero, .sbz-logos, .sbz-cards, .sbz-stats, .sbz-alert` ou da lista SKIP, que inclui `.sbz-nofx`.
+
+- **Todo bloco novo leva `sbz-nofx` na tag raiz** (`<section class="sbz-xx sbz-nofx">`). Sem isso o texto anima duas vezes (a do bloco e a do script global) e a página fica "esquisita".
+- **Nunca nomeie uma classe `sbz-fx`**: o CSS global dá `.sbz-fx:hover{transform:translateY(-6px);box-shadow:…}` e aparece uma "fita cinza" no hover (aconteceu no bloco 4; renomeado para `sbz-pf`).
+- **Nunca use `clip-path` para revelar**: elemento recortado fica invisível para o `IntersectionObserver` e a rede de segurança de 4 s não restaura (os cards sumiram). Use `opacity` + `transform`.
+
+## 9. Painel fixo com rolagem trocando o item (padrão UOL / bloco Dúvidas)
+
+Ver `nuvemshop/06-duvida.html`. Um painel `position:sticky` fica parado na tela e cada rolagem do mouse avança para o próximo texto + imagem; depois do último item a página rola normal.
+
+- `track` com altura `pinH + (N-1)*stepPx`; dentro, `stage` com `position:sticky; top:pinTop`. `stepPx = round(vh*.42)`, `pinTop = max(12, round((vh-pinH)/2))`.
+- Progresso `p = (pinTop - track.top)/stepPx`; troca o item ativo quando `|p-ativo| > .55`.
+- `settle()`: 140 ms sem rolar, "encaixa" no item mais próximo (respeitando a direção).
+- Clique no item: `goTo(i)` com `scrollBy` suave.
+- Se algum ancestral tem `overflow` cortando, usa `position:fixed` (modo `is-fallback`).
+- Desligado no celular (≤1023px), com `prefers-reduced-motion` ou se o painel não cabe na tela (`pinH > vh-8`); a altura da imagem é limitada para caber.
+- Entrada: o bloco inteiro (cabeçalho + painel) entra **junto**, uma vez, via `[data-rv]` + `.is-reveal/.is-armed/.is-in`; sem animação texto a texto.
+- Imagens trocam com `opacity` + `translateY` (28px), sem mostrar a própria borda.
+
+## 10. Arquivos de referência (`nuvemshop/`)
+
+`00-css-completo.css` (CSS de fundo de cada seção, por ID) e `01`…`10` (blocos HTML). Os IDs `#rd-section-…` / `#rd-box-…` mudam a cada página.
