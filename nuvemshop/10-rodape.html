@@ -17,14 +17,14 @@
   .sbz-ft__nuv{width:136px !important}
   .sbz-ft__sep{width:1px;height:18px;background:rgba(255,255,255,.4);flex:none}
   .sbz-ft.is-ready .sbz-fade{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * .12s)}
-  .sbz-ft:not(.is-in) .sbz-fade{opacity:0;transform:translateY(10px);animation:sbz-fs .01s 4s forwards}
+  .sbz-ft .sbz-fade:not(.is-vis){opacity:0;transform:translateY(10px);animation:sbz-fs .01s 4s forwards}
   @media (max-width:520px){
     .sbz-ft{gap:16px;padding:18px 24px}
     .sbz-ft__siz{width:62px !important}.sbz-ft__nuv{width:112px !important}
   }
   @media (prefers-reduced-motion:reduce){
     .sbz-ft.is-ready .sbz-fade{transition:none}
-    .sbz-ft.is-ready:not(.is-in) .sbz-fade{opacity:1;transform:none}
+    .sbz-ft.is-ready .sbz-fade:not(.is-vis){opacity:1;transform:none}
   }
 </style>
 
@@ -96,8 +96,6 @@
     ['padding-top','padding-bottom','margin-top','margin-bottom'].forEach(function(p){sec.style.setProperty(p,'0','important')});
     sec.style.setProperty('min-height','0','important');sec.style.setProperty('height','auto','important');
   }
-  /* rodapé: entra quando aparece; se o observador falhar, aparece sozinho após 2,5 s (nunca fica escondido) */
-  var shown=false;function show(){if(shown)return;shown=true;root.classList.add('is-in')}
-  sbzWatch(root,show);setTimeout(show,2500);
+  /* entrada dos itens do rodapé (.is-vis): feita pelo motor global 00-animacoes.html (só quando o rodapé aparece na tela) */
 })();
 </script>

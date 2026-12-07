@@ -8,8 +8,8 @@
 <script>
 (function(){
   if(window.__sbzMotor)return;window.__sbzMotor=true;
-  var SEL='.sbz-rise,.sbz-pop,.sbz-cta__woman';
-  var SKIP='.sbz-hero,.sbz-logos,.sbz-ft';           /* esses usam a entrada do próprio bloco (is-in) */
+  var SEL='.sbz-rise,.sbz-pop,.sbz-fade,.sbz-cta__woman';
+  var SKIP='.sbz-hero,.sbz-logos';           /* esses usam a entrada do próprio bloco (is-in) */
   var LINE=.78;                                     /* o item anima quando o topo dele passa de 78% da altura da tela */
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   var pending=[],ready=false,tick=false,q=[],tm=null;
@@ -36,9 +36,11 @@
   function check(){
     tick=false;if(!ready)return;
     var v=vh(),left=[];
+    var bottom=(document.documentElement.scrollHeight-(window.pageYOffset+window.innerHeight))<12;   /* chegou no fim da página: o que está na tela (ex.: rodapé) entra */
     pending.forEach(function(el){
       var r=el.getBoundingClientRect(),t=v.off+r.top,b=v.off+r.bottom;
-      if(b>0&&t<v.h*LINE){q.push(el)}else left.push(el);
+      if(b<=0){el.style.transitionDelay='0s';el.classList.add('is-vis')}   /* já ficou para trás: revela sem esperar */
+      else if(t<v.h*LINE||(bottom&&t<v.h)){q.push(el)}else left.push(el);
     });
     pending=left;
     if(q.length&&!tm)tm=setTimeout(flush,60);
