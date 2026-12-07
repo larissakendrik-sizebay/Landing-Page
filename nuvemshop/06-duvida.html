@@ -1,7 +1,7 @@
 <!-- ===== 6 · Dúvida (cabeçalho + painel com 5 itens que trocam a imagem) – colar em um bloco HTML do RD Station =====
   O fundo azul claro da seção (#EAF5FF) é aplicado pelo próprio bloco (script), sem precisar do ID da seção.
   IMAGENS: a lista IMGS no script tem as 5 imagens (data:image/webp;base64).
-  AJUSTES desta versão: textos entram todos juntos (--i:0); imagens trocam com "cortina" lateral + zoom; sem fita cinza no hover.
+  AJUSTES desta versão: textos entram todos juntos (--i:0); imagens trocam com fade + deslize vertical (padrão da LP anterior); sem fita cinza no hover.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,19 +70,18 @@
   .sbz-dv__body p{font-size:16px;line-height:150%;font-weight:400;color:var(--body) !important}
   .sbz-dv__body p strong{font-weight:600}
 
-  /* quadro da direita: a imagem ativa entra com "cortina" lateral + zoom suave; a anterior sai para a esquerda */
+  /* quadro da direita: as imagens ficam empilhadas; a ativa sobe suavemente (fade + deslize + leve zoom) e a anterior sai para cima */
   .sbz-dv__view{
     position:relative;overflow:hidden;border-radius:32px;border:1.5px solid var(--line);background:var(--soft);
     aspect-ratio:663/701;width:100%;
   }
   .sbz-dv__img{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
-    opacity:0;transform:translateX(7%) scale(1.08);clip-path:inset(0 0 0 100%);
-    transition:opacity .5s ease,transform .9s cubic-bezier(.2,.7,.2,1),clip-path .9s cubic-bezier(.65,0,.25,1);
-    will-change:clip-path,transform;
+    opacity:0;transform:translateY(28px) scale(.97);pointer-events:none;
+    transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1);
   }
-  .sbz-dv__img.is-active{opacity:1;transform:none;clip-path:inset(0 0 0 0);z-index:2}
-  .sbz-dv__img.is-leaving{opacity:1;transform:translateX(-4%) scale(1.02);clip-path:inset(0 0 0 0);z-index:1;transition:opacity .9s ease .1s,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .sbz-dv__img.is-before{transform:translateY(-28px) scale(.97)}
+  .sbz-dv__img.is-active{opacity:1;transform:none}
 
   /* entrada: TODOS os textos juntos (cabeçalho + painel com os 5 itens); a imagem entra um pouco depois, vindo da direita */
   .sbz-dv.is-ready .sbz-rise{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:0s}
@@ -110,7 +109,7 @@
     .sbz-dv__num{display:none}
     .sbz-dv__item:not(.is-active):hover{transform:none}
     .sbz-dv__mv{position:relative;overflow:hidden;flex:0 0 100%;order:3;margin-top:4px;z-index:1;border-radius:24px;border:1.5px solid var(--line);background:var(--soft);aspect-ratio:663/701}
-    .sbz-dv__mv .sbz-dv__img{opacity:1;transform:none;clip-path:none;transition:none}
+    .sbz-dv__mv .sbz-dv__img{opacity:1;transform:none;transition:none}
   }
   @media (max-width:640px){
     .sbz-dv{padding:48px 24px 28px}
@@ -240,15 +239,11 @@
     });
   }
   function set(i,user){
-    var prev=cur;cur=i;
+    cur=i;
     items.forEach(function(it,k){var on=k===i;it.classList.toggle('is-active',on);it.setAttribute('aria-selected',on?'true':'false')});
     imgs.forEach(function(im,k){
-      im.classList.remove('is-leaving');
-      if(k===i)im.classList.add('is-active');
-      else{
-        if(k===prev&&prev!==i&&!mq.matches)im.classList.add('is-leaving');
-        im.classList.remove('is-active');
-      }
+      im.classList.toggle('is-active',k===i);
+      im.classList.toggle('is-before',k<i);
     });
     place();
     if(user)restart();
