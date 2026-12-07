@@ -5,9 +5,14 @@
      • Decide pela posição real do elemento na tela (não depende do IntersectionObserver).
      • Itens que entram juntos são escalonados (0,1 s cada).
      • Sem este script, o CSS dos blocos revela tudo sozinho em 4 s (nada fica escondido). -->
+<style>
+  /* com o motor ativo, a "rede de segurança" de 4 s dos blocos (que revelava tudo sozinha, mesmo sem rolar) fica desligada */
+  html.sbz-motor :is(.sbz-rise,.sbz-pop,.sbz-fade,.sbz-cta__woman):not(.is-vis){animation:none !important}
+</style>
 <script>
 (function(){
   if(window.__sbzMotor)return;window.__sbzMotor=true;
+  document.documentElement.classList.add('sbz-motor');
   var SEL='.sbz-rise,.sbz-pop,.sbz-fade,.sbz-cta__woman';
   var SKIP='.sbz-hero,.sbz-logos';           /* esses usam a entrada do próprio bloco (is-in) */
   var LINE=.78;                                     /* o item anima quando o topo dele passa de 78% da altura da tela */
