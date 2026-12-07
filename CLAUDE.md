@@ -8,3 +8,4 @@
 - Idioma: português do Brasil.
 - **CSS num lugar só:** todo CSS global da página vai em `00-css-completo.css` (campo de CSS da página do RD); sem bloco HTML de CSS global.
 - Para copiar: página-artefato com botões Copiar (clicar = copia), em vez de arquivos para baixar.
+- **Apresentação dos códigos:** sempre usar a página-artefato (cada arquivo separado, botão Copiar, IDs digitados no topo e substituídos automaticamente; aceita colar o ID completo tipo #rd-section-xxxx). Usuário aprovou esse formato.
