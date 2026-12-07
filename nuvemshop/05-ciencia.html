@@ -1,0 +1,196 @@
+<!-- ===== 5 · Ciência (subtítulo + pílulas + card com imagem, título, texto e botão) – colar em um bloco HTML do RD Station =====
+  Não precisa de CSS de seção: o fundo branco é o da seção e o gradiente fica dentro do card (já neste bloco).
+  O botão rola até o formulário do hero (#rd-box-mnhrcpmi).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* antes do JS rodar, os itens de entrada já ficam escondidos (sem "pisca"); se o JS falhar, aparecem sozinhos em 4 s */
+  @keyframes sbz-fs{to{opacity:1;transform:none}}
+  .sbz-ci{
+    --ink:#222222;--body:#434a50;--accent:#2f82bc;
+    position:relative;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+    padding:110px 24px;
+    font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;overflow:visible;
+  }
+  .sbz-ci *{box-sizing:border-box}
+  .sbz-ci__wrap{max-width:1370px;margin:0 auto;display:flex;flex-direction:column;gap:54px}
+  .sbz-ci h2,.sbz-ci p,.sbz-ci ul{margin:0 !important;padding:0}
+
+  /* cabeçalho: subtítulo à esquerda, pílulas à direita (alinhadas pela base) */
+  .sbz-ci__head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+  .sbz-ci__lead{max-width:572px;font-size:20px;line-height:150%;font-weight:400;color:var(--body) !important}
+  .sbz-ci__lead strong{font-weight:600;color:var(--body)}
+  .sbz-ci__pills{list-style:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:14px;padding:10px !important;margin:-10px !important}
+  .sbz-ci__pills li{list-style:none;margin:0;padding:0}
+  .sbz-ci__pill{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 18px;white-space:nowrap;
+    border:1.5px solid transparent;border-radius:100px;
+    background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#F59CC0,#A98BF0 50%,#4FA3EA) border-box;
+    font-size:14px;line-height:120%;font-weight:500;color:var(--accent) !important;
+    transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease;cursor:default;
+  }
+  .sbz-ci__pill::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;background:linear-gradient(135deg,#F59CC0,#A98BF0)}
+  .sbz-ci__pills li:hover .sbz-ci__pill{transform:translateY(-3px);box-shadow:0 8px 18px rgba(110,90,200,.16)}
+
+  /* card: gradiente suave dentro, imagem à esquerda, texto à direita */
+  .sbz-ci__stage{padding:24px;margin:-24px}                       /* folga para a sombra do hover */
+  .sbz-ci__card{
+    position:relative;overflow:hidden;isolation:isolate;border-radius:40px;background:#fff;
+    min-height:555px;display:grid;grid-template-columns:706px minmax(0,1fr);align-items:center;
+    box-shadow:0 8px 24px rgba(110,90,200,.08);
+    transition:box-shadow .4s ease;
+  }
+  .sbz-ci__card:hover{box-shadow:0 20px 48px rgba(110,90,200,.16)}
+  .sbz-ci__card::before{
+    content:"";position:absolute;inset:-6%;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(ellipse 34% 60% at calc(14% + var(--bx1,0%)) calc(0% + var(--by1,0%)),   rgba(191,224,250,.85) 0%,rgba(191,224,250,0) 100%),
+      radial-gradient(ellipse 30% 55% at calc(60% + var(--bx3,0%)) calc(0% + var(--by3,0%)),   rgba(134,194,243,.45) 0%,rgba(134,194,243,0) 100%),
+      radial-gradient(ellipse 34% 70% at calc(92% + var(--bx4,0%)) calc(55% + var(--by4,0%)),  rgba(185,166,243,.55) 0%,rgba(185,166,243,0) 100%),
+      radial-gradient(ellipse 22% 40% at calc(100% + var(--bx5,0%)) calc(0% + var(--by5,0%)),  rgba(247,193,217,.55) 0%,rgba(247,193,217,0) 100%),
+      radial-gradient(ellipse 30% 50% at calc(30% + var(--bx2,0%)) calc(105% + var(--by2,0%)), rgba(245,181,208,.40) 0%,rgba(245,181,208,0) 100%);
+  }
+  .sbz-ci__img{align-self:end;width:756px;max-width:none;margin-left:-50px;height:auto;aspect-ratio:756/556;display:block}   /* 50 px para fora do card, como no Figma */
+  .sbz-ci__txt{display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:578px;padding:40px 24px 40px 115px;margin:0}
+  .sbz-ci h2{font-size:40px;line-height:120%;font-weight:500;color:var(--ink) !important}
+  .sbz-ci__txt p{font-size:16px;line-height:150%;font-weight:400;color:var(--body) !important}
+  .sbz-ci__txt p strong{font-weight:600}
+
+  /* botão (leva ao formulário do hero) */
+  .sbz-ci__btn{
+    display:inline-flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:8px 8px 8px 32px;border-radius:100px;background:var(--accent);
+    color:#fff !important;font-size:17px;line-height:120%;font-weight:600;text-decoration:none !important;
+    box-shadow:0 10px 24px rgba(47,130,188,.30);
+    transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,background-color .25s ease;
+  }
+  .sbz-ci__btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(47,130,188,.38);background:#2874ab}
+  .sbz-ci__arrow{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+  .sbz-ci__arrow svg{width:18px;height:18px;display:block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .sbz-ci__btn:hover .sbz-ci__arrow svg{transform:translate(2px,-2px)}
+
+  /* animações: entrada quando o bloco aparece na tela (só com JS; sem JS tudo visível) */
+  .sbz-ci.is-ready .sbz-rise{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease;transition-delay:calc(var(--i,0) * .1s)}
+  .sbz-ci:not(.is-in) .sbz-rise{opacity:0;transform:translateY(26px);animation:sbz-fs .01s 4s forwards}
+  .sbz-ci.is-ready .sbz-ci__img.sbz-rise{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:.35s}
+  .sbz-ci.is-ready:not(.is-in) .sbz-ci__img.sbz-rise{transform:translateX(-28px)}
+
+  @media (max-width:1279px){
+    .sbz-ci__card{grid-template-columns:minmax(0,.95fr) minmax(0,1fr)}
+    .sbz-ci__txt{padding-left:48px}
+    .sbz-ci__img{width:calc(100% + 50px);max-width:none}
+    .sbz-ci h2{font-size:34px}
+  }
+  @media (max-width:1023px){
+    .sbz-ci{padding:80px 24px}
+    .sbz-ci__head{flex-direction:column;align-items:flex-start;gap:24px}
+    .sbz-ci__pills{justify-content:flex-start}
+    .sbz-ci__lead{font-size:18px}
+    .sbz-ci__card{grid-template-columns:1fr;min-height:0;align-items:start}
+    .sbz-ci__img{width:min(100%,560px);max-width:100%;margin:24px auto 0}
+    .sbz-ci__txt{max-width:none;padding:32px 32px 40px}
+    .sbz-ci h2{font-size:32px}
+  }
+  @media (max-width:640px){
+    .sbz-ci{padding:56px 24px}
+    .sbz-ci__wrap{gap:28px}
+    .sbz-ci__lead{font-size:16px}
+    .sbz-ci__pills{gap:10px}
+    .sbz-ci__card{border-radius:28px}
+    .sbz-ci__img{margin-top:16px}
+    .sbz-ci__txt{padding:28px 24px 32px;gap:20px}
+    .sbz-ci h2{font-size:28px}
+    .sbz-ci__btn{align-self:stretch}
+  }
+  .sbz-ci.is-done .sbz-rise{transition-delay:0s !important}   /* depois da entrada, hover sem atraso */
+  @media (prefers-reduced-motion:reduce){
+    .sbz-ci.is-ready .sbz-rise,.sbz-ci.is-ready .sbz-ci__img.sbz-rise{transition:none}
+    .sbz-ci.is-ready:not(.is-in) .sbz-rise,.sbz-ci.is-ready:not(.is-in) .sbz-ci__img.sbz-rise{opacity:1;transform:none}
+  }
+</style>
+
+<section class="sbz-ci" aria-label="Ciência aplicada à moda">
+  <div class="sbz-ci__wrap">
+    <header class="sbz-ci__head">
+      <p class="sbz-ci__lead sbz-rise" style="--i:0">Combinamos <strong>antropometria, estatística, ciência de dados e expertise</strong> em moda para entender as particularidades de cada corpo e de cada peça.</p>
+      <ul class="sbz-ci__pills">
+        <li class="sbz-rise" style="--i:1"><span class="sbz-ci__pill">Tecnologia inteligente</span></li>
+        <li class="sbz-rise" style="--i:2"><span class="sbz-ci__pill">Expertise humana</span></li>
+        <li class="sbz-rise" style="--i:3"><span class="sbz-ci__pill">Ciência aplicada à moda</span></li>
+      </ul>
+    </header>
+    <div class="sbz-ci__stage">
+      <div class="sbz-ci__card sbz-rise" style="--i:4">
+        <img class="sbz-ci__img sbz-rise" style="--i:5" src="https://d335luupugsy2.cloudfront.net/cms/files/933366/1796408504/$u5kxd62r4yf" alt="Mãos medindo o ombro de um blazer cinza em um manequim com fita métrica" width="756" height="556" loading="lazy" decoding="async">
+        <div class="sbz-ci__txt">
+          <h2 class="sbz-rise" style="--i:6">As recomendações da Sizebay vão além do algoritmo.</h2>
+          <p class="sbz-rise" style="--i:7">Nosso time de <strong>modelagem e catálogo</strong> trabalha continuamente para transformar conhecimento técnico sobre corpos, medidas, modelagens e características dos produtos em dados confiáveis e recomendações mais precisas.</p>
+          <a class="sbz-ci__btn sbz-rise" style="--i:8" href="#rd-box-mnhrcpmi" data-sbz-form>
+            Quero testar agora
+            <span class="sbz-ci__arrow"><svg viewBox="0 0 18 18" fill="none" stroke="#2F82BC" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 13.5L13.5 7.5"/><path d="M8.25 7.5H13.5V12.75"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.currentScript.previousElementSibling;
+  if(!root||!root.classList.contains('sbz-ci'))return;
+  /* caixas do RD ao redor: sem fundo, sem espaço vertical e sem cortar hover/sombra */
+  var a=root.parentElement;
+  while(a&&a!==document.body&&!/^rd-section/.test(a.id||'')){
+    a.style.setProperty('background','transparent','important');
+    a.style.setProperty('overflow','visible','important');
+    a.style.setProperty('min-width','0','important');a.style.setProperty('max-width','100%','important');
+    ['padding-top','padding-bottom','margin-top','margin-bottom','min-height'].forEach(function(p){a.style.setProperty(p,'0','important')});
+    a=a.parentElement;
+  }
+  /* o RD fixa altura em px nas caixas (principalmente no mobile) e os blocos se sobrepõem: solta as alturas até a seção, inclusive */
+  (function(el){
+    function unfix(){
+      var e=el;
+      while(e&&e!==document.body){
+        e.style.setProperty('height','auto','important');e.style.setProperty('max-height','none','important');e.style.setProperty('min-height','0','important');
+        /* no mobile o RD empilha as colunas (flex em coluna) com flex-basis 0: sem altura própria a coluna colapsa a 0 e os blocos se sobrepõem */
+        var pe=e.parentElement,ps=pe&&getComputedStyle(pe);
+        if(ps&&/flex/.test(ps.display)&&/column/.test(ps.flexDirection)){e.style.setProperty('flex','0 0 auto','important');e.setAttribute('data-sbz-fx','1')}
+        else if(e.getAttribute('data-sbz-fx')){e.style.removeProperty('flex');e.removeAttribute('data-sbz-fx')}
+        if(/^rd-section/.test(e.id||''))break;
+        e=e.parentElement;
+      }
+    }
+    unfix();addEventListener('load',unfix);addEventListener('resize',unfix);[300,900,2000].forEach(function(ms){setTimeout(unfix,ms)});
+  })(root);
+  root.classList.add('is-ready');
+  /* entrada quando aparece na tela (mede pela janela de fora se o RD mostrar a página em iframe) */
+  function sbzWatch(el,cb){
+    var done=false,tm,P,fe=null;
+    function fire(){if(done)return;done=true;clearInterval(tm);cb()}
+    try{fe=window.frameElement;P=window.parent;if(fe)void P.innerHeight}catch(e){fe=null}
+    if(fe){
+      tm=setInterval(function(){try{var r=el.getBoundingClientRect(),f=fe.getBoundingClientRect(),t=f.top+r.top,b=f.top+r.bottom;if(b>0&&t<P.innerHeight*.85)fire()}catch(e){fire()}},200);
+    }else if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.15,rootMargin:'0px 0px -12% 0px'});io.observe(el);
+    }else fire();
+  }
+  sbzWatch(root,function(){root.classList.add('is-in');setTimeout(function(){root.classList.add('is-done')},1800)});
+  /* botão: rola suave até o formulário do hero e foca o primeiro campo */
+  var btn=root.querySelector('[data-sbz-form]');
+  btn.addEventListener('click',function(ev){
+    var box=document.getElementById('rd-box-mnhrcpmi')||document.getElementById('rd-section-mnhr3s8z');
+    if(!box)return;                                   /* sem o formulário na página: segue o link normal */
+    ev.preventDefault();
+    var y=box.getBoundingClientRect().top+(window.pageYOffset||0)-24;
+    window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+    setTimeout(function(){var i=box.querySelector('input:not([type=hidden]),select,textarea');if(i)try{i.focus({preventScroll:true})}catch(e){}},700);
+  });
+})();
+</script>

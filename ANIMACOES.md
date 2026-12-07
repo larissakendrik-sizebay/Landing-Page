@@ -1,0 +1,127 @@
+# Padrão de animações — blocos HTML do RD Station
+
+Este é o padrão que funcionou (arquivo de interações da página Nuvemshop). **Use exatamente assim nas próximas páginas.** Exemplos prontos em `nuvemshop/`.
+
+## 1. Estrutura (CSS)
+
+Cada bloco tem uma classe raiz própria (`.sbz-xx`) e três estados, aplicados pelo JS:
+
+| Classe na raiz | Significado |
+|---|---|
+| `is-ready` | JS rodou. Só agora os itens `.sbz-rise` ficam escondidos e ganham `transition`. |
+| `is-in` | O bloco chegou na tela: os itens entram em sequência. |
+| `is-done` | Entrada terminou (~1,8 s depois): zera o `transition-delay` para o hover não ter atraso. |
+
+```css
+@keyframes sbz-fs{to{opacity:1;transform:none}}            /* rede de segurança */
+
+.sbz-xx.is-ready .sbz-rise{
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);
+  transition-delay:calc(var(--i,0) * .1s);                  /* escalonamento via --i */
+}
+.sbz-xx:not(.is-in) .sbz-rise{
+  opacity:0;transform:translateY(26px);
+  animation:sbz-fs .01s 4s forwards;                         /* se o JS falhar, aparece em 4 s */
+}
+.sbz-xx.is-done .sbz-rise{transition-delay:0s !important}
+@media (prefers-reduced-motion:reduce){
+  .sbz-xx.is-ready .sbz-rise{transition:none}
+  .sbz-xx.is-ready:not(.is-in) .sbz-rise{opacity:1;transform:none}
+}
+```
+
+No HTML, cada item animado leva `class="sbz-rise" style="--i:N"` (N = ordem de entrada: 0, 1, 2…).
+
+**Regras**
+- Sem JS tudo fica visível (o estado escondido só vale com `.is-ready`... e o `sbz-fs` revela em 4 s de qualquer forma).
+- Elementos com hover próprio (cards, botões) incluem `box-shadow`/`border-color` na `transition` para não brigar com o `.sbz-rise`.
+- Respeitar `prefers-reduced-motion`.
+
+## 2. Disparo: só quando o bloco chega na tela (`sbzWatch`)
+
+O problema clássico: a animação rodava antes de o usuário chegar no bloco. O RD mostra a prévia em **iframe**, onde `IntersectionObserver` acha que tudo já está visível. Por isso:
+
+```js
+function sbzWatch(el,cb){
+  var done=false,tm,P,fe=null;
+  function fire(){if(done)return;done=true;clearInterval(tm);cb()}
+  try{fe=window.frameElement;P=window.parent;if(fe)void P.innerHeight}catch(e){fe=null}
+  if(fe){   // dentro de iframe: mede pela janela de fora
+    tm=setInterval(function(){try{
+      var r=el.getBoundingClientRect(),f=fe.getBoundingClientRect(),
+          t=f.top+r.top,b=f.top+r.bottom;
+      if(b>0&&t<P.innerHeight*.85)fire()}catch(e){fire()}},200);
+  }else if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(e){
+      if(e[0].isIntersecting){io.disconnect();fire()}
+    },{threshold:.15,rootMargin:'0px 0px -12% 0px'});
+    io.observe(el);
+  }else fire();
+}
+```
+
+Uso:
+
+```js
+root.classList.add('is-ready');
+sbzWatch(root,function(){
+  root.classList.add('is-in');
+  setTimeout(function(){root.classList.add('is-done')},1800);
+});
+```
+
+- `rootMargin -12%` + `threshold .15`: só dispara quando o bloco já entrou um pouco na tela.
+- Blocos **abaixo da dobra** nunca devem animar no carregamento.
+
+## 3. Esperar o layout assentar (`sbzSettle`) — só no hero
+
+No hero o CSS da seção (no RD) e o formulário nativo demoram a aplicar; animar antes causa "travada". Espera-se (máx. 2,5 s) a seção ter `isolation:isolate` e o formulário a classe `sbz-form-ready`:
+
+```js
+function sbzSettle(cb){var t0=Date.now();(function c(){
+  var hs=document.getElementById('rd-section-mnhr3s8z'),b=document.getElementById('rd-box-mnhrcpmi');
+  var ok=!hs||(getComputedStyle(hs).isolation==='isolate'&&(!b||b.classList.contains('sbz-form-ready')));
+  if(ok||Date.now()-t0>2500)cb();else setTimeout(c,60)})()}
+sbzWatch(h,function(){sbzSettle(function(){h.classList.add('is-in');/* … */})});
+```
+
+(Troque os IDs pelos da nova página.)
+
+## 4. Formulário nativo do RD: sem "pisca"
+
+```css
+#rd-box-ID:not(.sbz-form-ready){opacity:0;animation:sbz-form-show .5s ease 4s forwards}
+#rd-box-ID.sbz-form-ready{opacity:1;transition:opacity .5s ease}
+@keyframes sbz-form-show{to{opacity:1}}
+```
+
+Um segundo `<script>` adiciona `sbz-form-ready` quando o CSS da seção e os campos (`input,select`) existem (timeout 6 s).
+
+## 5. Marquee de logos (lição aprendida)
+
+Bug: o lado direito aparecia antes do esquerdo. Causa: os **clones** não tinham `sbz-rise`, então apareciam na hora enquanto os originais entravam em sequência; e o marquee rodava com tudo invisível.
+
+Correção (ver `nuvemshop/02-logos.html`):
+- Clones **mantêm** `sbz-rise` e continuam o escalonamento: `c.style.setProperty('--i',Math.min(track.children.length,14))`.
+- Pausar até entrar: `.sbz-logos.is-marquee:not(.is-in) .sbz-logos__track{animation-play-state:paused}`.
+
+## 6. Outros padrões que já fazem parte
+
+- **Tag (pill) com contorno girando**: `conic-gradient(from var(--sbz-a) …)` em `border-box`; `--sbz-a` atualizado por `requestAnimationFrame` (3,5 s por volta). Bolinha pulsando com `@keyframes` de `box-shadow`.
+- **Números que contam** (`data-to`, `data-pre`, `data-suf`): contam de 0 ao valor com ease-out cúbico, disparados dentro do `sbzWatch`, com atraso `300 + k*120 ms`.
+- **Ícones SVG que se desenham**: `pathLength="1"` + `stroke-dasharray:1` e `stroke-dashoffset:1 → 0`.
+- **Limpeza das caixas do RD** ao redor do bloco (sobe até `rd-section*`): fundo transparente, `overflow:visible`, zera padding/margin vertical; e `unfix()` solta alturas fixas em px e `flex:0 0 auto` em colunas empilhadas (mobile).
+- **Fundo da seção pelo próprio bloco**: `section:has(.sbz-xx){background…!important}` no CSS (sem esperar o JS) + reforço via JS na seção.
+- **Botão "Quero testar agora"**: `href="#rd-box-ID" data-sbz-form`; clique faz scroll suave até o formulário (−24 px) e foca o 1º campo após 700 ms.
+- **Vídeo YouTube**: capa + botão play; o `iframe` (`youtube-nocookie`, `autoplay=1`) só é criado no clique.
+
+## 7. Checklist para a próxima página
+
+1. Definir prefixo único por bloco (`.sbz-xx`) e IDs da seção/formulário da nova página.
+2. Copiar o scaffold: `@keyframes sbz-fs` + regras `is-ready / is-in / is-done`.
+3. Todo item animado: `sbz-rise` + `--i`.
+4. JS: limpeza das caixas do RD → `unfix()` → `is-ready` → `sbzWatch` → `is-in` → `is-done`.
+5. Hero: adicionar `sbzSettle` e o script `sbz-form-ready`.
+6. Clones (marquee/carrossel) herdam a classe de entrada e pausam até `is-in`.
+7. Testar **na página publicada e na prévia do RD** (iframe), rolando devagar: nada deve estar animado antes de o bloco aparecer.
+8. Conferir `prefers-reduced-motion` e a rede de segurança de 4 s.
