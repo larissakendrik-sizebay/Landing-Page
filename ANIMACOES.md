@@ -107,3 +107,5 @@ Para duas seções seguidas parecerem um fundo só: a seção de cima (`#rd-sect
 - **Cores (sistema azul Sizebay):** fundo claro `#eef7ff`/`#dcedfc` com gradiente em azul; textos navy `#07385a` e corpo `#2f4f6b`; acento `#1f6fa8`; **blocos escuros para contraste:** benefícios e CTA (`#07385a → #1f6fa8 → #4299d7`), com botão branco. Sem rosa/lilás (gradientes, anéis, sombras).
 - **IDs a trocar no `00-css-completo.css` e nos blocos 01–03:** `HERO_ID` (seção do hero), `FORM_ID` (caixa do formulário), `PLAT_ID` (seção do bloco 03) e `VAZIA_ID` (seção vazia entre CTA e rodapé, se houver). Use localizar-e-substituir pelo ID real do RD.
 - Logos VTEX são SVG inline (hero/CTA já com o divisor; rodapé só a VTEX).
+
+> **Entrega:** os códigos são mostrados no chat para copiar (não enviar como download). Ver `CLAUDE.md`.

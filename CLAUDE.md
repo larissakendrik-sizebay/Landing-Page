@@ -1,0 +1,8 @@
+# Preferências fixas do usuário (Sizebay – landing pages no RD Station)
+
+- **Nunca enviar os HTMLs/CSS das landing pages como arquivo para download** (SendUserFile). O usuário quer **copiar o código direto no chat**: mostrar cada arquivo em um bloco de código (```html / ```css), um por vez, **em sequência (00 → 10)**, com o nome do arquivo e onde colar logo acima de cada bloco.
+- Sempre **editar os arquivos e entregar já editados** (nunca pedir para o usuário editar à mão), todos juntos e em ordem.
+- Sem PR a menos que o usuário peça. Desenvolver na branch indicada pela sessão.
+- Padrão de animação e estrutura das páginas: ver `ANIMACOES.md`.
+- Páginas feitas: `nuvemshop/` (finalizada) e `vtex/` (paleta azul; falta preencher os IDs do RD).
+- Idioma: português do Brasil.
