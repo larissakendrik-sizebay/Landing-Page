@@ -4,7 +4,7 @@
 - Sempre **editar os arquivos e entregar já editados** (nunca pedir para o usuário editar à mão), todos juntos e em ordem.
 - Sem PR a menos que o usuário peça. Desenvolver na branch indicada pela sessão.
 - Padrão de animação e estrutura das páginas: ver `ANIMACOES.md`.
-- Páginas feitas: `nuvemshop/` (finalizada) e `vtex/` (paleta azul; falta preencher os IDs do RD).
+- Páginas feitas: `nuvemshop/` (finalizada) e `vtex/` (paleta azul, botões rosa #cf8dad; falta preencher os IDs do RD).
 - Idioma: português do Brasil.
 - **CSS num lugar só:** todo CSS global da página vai em `00-css-completo.css` (campo de CSS da página do RD); sem bloco HTML de CSS global.
 - Para copiar: página-artefato com botões Copiar (clicar = copia), em vez de arquivos para baixar.

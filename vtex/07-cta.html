@@ -32,13 +32,13 @@
   /* botão (leva ao formulário do hero) */
   .sbz-cta__btn{
     display:inline-flex;align-items:center;justify-content:space-between;gap:20px;
-    padding:8px 8px 8px 32px;border-radius:100px;background:#fff;
-    color:#07385a !important;font-size:17px;line-height:120%;font-weight:600;text-decoration:none !important;
-    box-shadow:0 10px 24px rgba(4,30,50,.30);
+    padding:8px 8px 8px 32px;border-radius:100px;background:#cf8dad;
+    color:#fff !important;font-size:17px;line-height:120%;font-weight:600;text-decoration:none !important;
+    box-shadow:0 10px 24px rgba(4,30,50,.28);
     transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,background-color .25s ease;
   }
-  .sbz-cta__btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(4,30,50,.40);background:#e3f1fd}
-  .sbz-cta__arrow{width:42px;height:42px;border-radius:50%;background:#2f82bc;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+  .sbz-cta__btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(4,30,50,.38);background:#c27c9d}
+  .sbz-cta__arrow{width:42px;height:42px;border-radius:50%;background:#b87898;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
   .sbz-cta__arrow svg{width:18px;height:18px;display:block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
   .sbz-cta__btn:hover .sbz-cta__arrow svg{transform:translate(2px,-2px)}
 
@@ -184,6 +184,17 @@
     a=a.parentElement;
   }
   var sec=a&&/^rd-section/.test(a.id||'')?a:null;
+  /* seção vazia do RD entre o CTA e o rodapé (faixa branca): esconde sozinha, sem precisar do ID */
+  (function(){
+    function hide(){
+      var n=sec&&sec.nextElementSibling,c=0;
+      while(n&&c<3&&/^rd-section/.test(n.id||'')){
+        if(!n.querySelector('[class*="sbz-"]'))n.style.setProperty('display','none','important');
+        n=n.nextElementSibling;c++;
+      }
+    }
+    hide();[300,900,2000].forEach(function(ms){setTimeout(hide,ms)});
+  })();
   /* o RD fixa altura em px nas caixas e empilha colunas com flex-basis 0 no mobile: solta as alturas até a seção */
   (function(el){
     function unfix(){

@@ -1,5 +1,5 @@
 <!-- ===== 7 · Benefícios (título + 4 números + botão) – colar em um bloco HTML do RD Station =====
-  O fundo azul claro da seção (#EAF5FF) é aplicado pelo próprio bloco (script), sem precisar do ID da seção.
+  O fundo azul claro da seção (#DCEDFC) é aplicado pelo próprio bloco (script), sem precisar do ID da seção.
   O botão rola até o formulário do hero (#rd-box-FORM_ID).
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,9 +11,9 @@
   /* antes do JS rodar, os itens de entrada já ficam escondidos (sem "pisca"); se o JS falhar, aparecem sozinhos em 4 s */
   @keyframes sbz-fs{to{opacity:1;transform:none}}
   /* fundo da seção já no carregamento (sem esperar o JS) */
-  section:has(.sbz-bn){background:linear-gradient(135deg,#07385a 0%,#1f6fa8 55%,#4299d7 100%) !important}
+  section:has(.sbz-bn){background:#dcedfc !important}
   .sbz-bn{
-    --ink:#07385a;--accent:#1f6fa8;--line:#cfe3f5;
+    --ink:#07385a;--accent:#1f6fa8;--line:#b6d3ed;
     position:relative;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
     padding:80px 24px;
     font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
@@ -22,7 +22,7 @@
   .sbz-bn *{box-sizing:border-box}
   .sbz-bn__wrap{max-width:1344px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:36px}
   .sbz-bn h2,.sbz-bn h3,.sbz-bn p,.sbz-bn ul{margin:0 !important;padding:0}
-  .sbz-bn h2{font-size:40px;line-height:120%;font-weight:500;text-align:center;color:#fff !important}
+  .sbz-bn h2{font-size:40px;line-height:120%;font-weight:500;text-align:center;color:#07385a !important}
 
   /* números */
   .sbz-bn__stage{width:calc(100% + 48px);padding:24px;margin:-24px}          /* folga para sombra e hover */
@@ -31,29 +31,26 @@
     list-style:none;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
     min-height:260px;padding:48px 24px 44px;text-align:center;
     background:#fff;border:1.5px solid var(--line);border-radius:32px;
-    box-shadow:0 8px 24px rgba(31,111,168,.10);
+    box-shadow:0 8px 24px rgba(29,120,201,.10);
     transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease;
   }
-  .sbz-bn__stat:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(31,111,168,.18);border-color:#bcd8f2}
+  .sbz-bn__stat:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(29,120,201,.18);border-color:#9cc3e6}
   .sbz-bn__num{
     font-size:90px;line-height:110%;font-weight:600;letter-spacing:0;white-space:nowrap;
-    background-image:linear-gradient(90deg,#5BAAF0 0%,#2F82BC 55%,#1F6FA8 100%) !important;background-repeat:no-repeat;
-    -webkit-background-clip:text !important;background-clip:text !important;-webkit-text-fill-color:transparent !important;color:transparent !important;
-    background-size:100% 100%;transition:background-position .6s ease;
+    color:#2f82bc !important;
   }
-  .sbz-bn__stat:hover .sbz-bn__num{background-size:140% 100%;background-position:100% 0}
   .sbz-bn h3{font-size:20px;line-height:130%;font-weight:500;color:var(--ink) !important}
 
   /* botão (leva ao formulário do hero) */
   .sbz-bn__btn{
     display:inline-flex;align-items:center;justify-content:space-between;gap:20px;
-    padding:8px 8px 8px 32px;border-radius:100px;background:#fff;
-    color:#07385a !important;font-size:17px;line-height:120%;font-weight:600;text-decoration:none !important;
-    box-shadow:0 10px 24px rgba(4,30,50,.30);
+    padding:8px 8px 8px 32px;border-radius:100px;background:#cf8dad;
+    color:#fff !important;font-size:17px;line-height:120%;font-weight:600;text-decoration:none !important;
+    box-shadow:0 10px 24px rgba(184,120,152,.32);
     transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,background-color .25s ease;
   }
-  .sbz-bn__btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(4,30,50,.40);background:#e3f1fd}
-  .sbz-bn__arrow{width:42px;height:42px;border-radius:50%;background:#2f82bc;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+  .sbz-bn__btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(184,120,152,.42);background:#c27c9d}
+  .sbz-bn__arrow{width:42px;height:42px;border-radius:50%;background:#b87898;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
   .sbz-bn__arrow svg{width:18px;height:18px;display:block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
   .sbz-bn__btn:hover .sbz-bn__arrow svg{transform:translate(2px,-2px)}
 
@@ -116,7 +113,7 @@
     ['padding-top','padding-bottom','margin-top','margin-bottom'].forEach(function(p){a.style.setProperty(p,'0','important')});
     a=a.parentElement;
   }
-  if(sec){sec.style.setProperty('background','linear-gradient(135deg,#07385a 0%,#1f6fa8 55%,#4299d7 100%)','important')}
+  if(sec){sec.style.setProperty('background','#dcedfc','important')}
   /* o RD fixa altura em px nas caixas (principalmente no mobile): solta as alturas até a seção */
   (function(el){
     function unfix(){
