@@ -55,7 +55,7 @@ button[id^="rd-button-"],
   border:0 !important;
   border-radius:999px !important;
   cursor:pointer;
-  box-shadow:0 10px 24px rgba(184,120,152,.32),0 0 0 0 rgba(207,141,173,.55) !important;
+  box-shadow:0 10px 24px rgba(184,120,152,.32),0 0 0 0 rgba(207,141,173,.55) ;
   transition:transform .25s ease,box-shadow .25s ease,filter .25s ease !important;
   animation:sbz-pulse 2.8s ease-out infinite;
 }
@@ -375,7 +375,7 @@ button[id^="rd-button-"],
   background:#cf8dad !important;
   border:0 !important;
   border-radius:100px !important;
-  box-shadow:0 10px 24px rgba(184,120,152,.32) !important;
+  box-shadow:0 10px 24px rgba(184,120,152,.32);
   font-size:17px !important;line-height:120% !important;font-weight:600 !important;color:#fff !important;
   cursor:pointer;
   transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease;
@@ -387,6 +387,32 @@ button[id^="rd-button-"],
   box-shadow:0 16px 32px rgba(184,120,152,.42) !important;
 }
 #rd-box-FORM_ID button:active,#rd-box-FORM_ID [type=submit]:active{transform:translateY(0)}
+
+/* formulário: fica invisível até o CSS acima estar aplicado e o RD ter montado os campos (o bloco do hero libera com .sbz-form-ready); sem isso ele aparece "cru" por um instante */
+#rd-box-FORM_ID:not(.sbz-form-ready){opacity:0;animation:sbz-form-show .5s ease 4s forwards}
+#rd-box-FORM_ID.sbz-form-ready{opacity:1;transition:opacity .5s ease}
+@keyframes sbz-form-show{to{opacity:1}}
+
+/* botão do formulário: mesma interação dos outros botões (brilho que passa, seta, pulso) */
+#rd-box-FORM_ID button,
+#rd-box-FORM_ID [type=submit]{
+  position:relative !important;isolation:isolate;overflow:hidden !important;
+  animation:sbz-pulse 2.8s ease-out infinite;
+}
+#rd-box-FORM_ID button::before,
+#rd-box-FORM_ID [type=submit]::before{
+  content:"" !important;position:absolute !important;top:0;left:-80%;width:45%;height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.75),transparent) !important;
+  transform:skewX(-20deg);transition:left .7s ease;pointer-events:none;z-index:1;
+}
+#rd-box-FORM_ID button::after{
+  content:"\2192" !important;position:static !important;display:inline-block !important;
+  margin-left:10px !important;font-weight:600 !important;color:inherit !important;transition:transform .3s ease;
+}
+#rd-box-FORM_ID button:hover::before,
+#rd-box-FORM_ID [type=submit]:hover::before{left:130%}
+#rd-box-FORM_ID button:hover::after{transform:translateX(5px)}
+@media (prefers-reduced-motion:reduce){#rd-box-FORM_ID:not(.sbz-form-ready){animation:none;opacity:1}}
 
 /* entrada suave do formulário */
 /* o anel do formulário é estático (sem movimento, para a página ficar leve); a entrada do formulário (fade) é feita pelo bloco HTML do hero */

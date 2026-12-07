@@ -182,10 +182,18 @@
     var setW=track.offsetWidth;
     var copies=Math.ceil(vp.clientWidth/setW)+1;                   /* repete até cobrir a tela + 1 volta */
     /* as cópias entram na mesma sequência (esquerda -> direita) dos originais: mantêm sbz-rise e continuam o --i */
-    for(var k=0;k<copies;k++)originals.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('data-clone','');c.setAttribute('aria-hidden','true');c.style.setProperty('--i',Math.min(track.children.length,14));track.appendChild(c)});
+    for(var k=0;k<copies;k++)originals.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('data-clone','');c.setAttribute('aria-hidden','true');track.appendChild(c)});
+    stagger();
     track.style.setProperty('--shift',setW+'px');
     var speed=parseFloat(getComputedStyle(root).getPropertyValue('--speed'))||60;
     track.style.setProperty('--dur',(setW/speed).toFixed(1)+'s');
+  }
+  /* a ordem de entrada segue a posição na tela (esquerda -> direita), cópias incluídas: tudo entra na mesma sequência; o que está fora da tela não espera fila */
+  function stagger(){
+    var vw=vp.clientWidth,rank=0;
+    [].slice.call(track.children).forEach(function(n){
+      if(n.offsetLeft<vw){n.style.setProperty('--i',rank);rank++}else n.style.setProperty('--i',0);
+    });
   }
   layout();
   addEventListener('resize',layout);addEventListener('load',layout);
