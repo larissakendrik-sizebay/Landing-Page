@@ -153,9 +153,9 @@
       function fire(){if(done)return;done=true;clearInterval(tm);cb()}
       try{fe=window.frameElement;P=window.parent;if(fe)void P.innerHeight}catch(e){fe=null}
       if(fe){  /* prévia do RD dentro de iframe: mede pela janela de fora, senão tudo "já está visível" */
-        tm=setInterval(function(){try{var r=el.getBoundingClientRect(),f=fe.getBoundingClientRect(),t=f.top+r.top,b=f.top+r.bottom;if(b>0&&t<P.innerHeight*.85)fire()}catch(e){fire()}},200);
+        tm=setInterval(function(){try{var r=el.getBoundingClientRect(),f=fe.getBoundingClientRect(),t=f.top+r.top,b=f.top+r.bottom;if(b>0&&t<P.innerHeight*.76)fire()}catch(e){fire()}},200);
       }else if('IntersectionObserver' in window){
-        var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.15,rootMargin:'0px 0px -12% 0px'});io.observe(el);
+        var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.05,rootMargin:'0px 0px -24% 0px'});io.observe(el);
       }else fire();
     }
   /* espera o layout da página assentar (CSS do hero + formulário) antes de animar: sem travada */

@@ -98,7 +98,7 @@
   }
 </style>
 
-<section class="sbz-vd" aria-label="Como instalar o provador virtual na sua loja Nuvemshop">
+<section class="sbz-vd sbz-nofx" aria-label="Como instalar o provador virtual na sua loja Nuvemshop">
   <div class="sbz-vd__wrap">
     <header class="sbz-vd__head">
       <p class="sbz-vd__kicker sbz-rise" style="--i:0">Tecnologia especializada em moda, integração simples com sua loja.</p>
@@ -166,9 +166,9 @@
     function fire(){if(done)return;done=true;clearInterval(tm);cb()}
     try{fe=window.frameElement;P=window.parent;if(fe)void P.innerHeight}catch(e){fe=null}
     if(fe){
-      tm=setInterval(function(){try{var r=el.getBoundingClientRect(),f=fe.getBoundingClientRect(),t=f.top+r.top,b=f.top+r.bottom;if(b>0&&t<P.innerHeight*.85)fire()}catch(e){fire()}},200);
+      tm=setInterval(function(){try{var r=el.getBoundingClientRect(),f=fe.getBoundingClientRect(),t=f.top+r.top,b=f.top+r.bottom;if(b>0&&t<P.innerHeight*.76)fire()}catch(e){fire()}},200);
     }else if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.15,rootMargin:'0px 0px -12% 0px'});io.observe(el);
+      var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();fire()}},{threshold:.05,rootMargin:'0px 0px -24% 0px'});io.observe(el);
     }else fire();
   }
   function sbzReveal(root){

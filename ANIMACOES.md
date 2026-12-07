@@ -148,7 +148,7 @@ Correção (ver `nuvemshop/02-logos.html`):
 
 A página tem um script global ("Entrada ao rolar a página") que adiciona sozinho `sbz-rv`/`sbz-pre`/`sbz-fx` em `h1–h6`, `p`, `img`, `video` e `[id^=rd-text-|rd-image-|rd-title-|rd-video-|rd-button-]`. Ele ignora o que estiver dentro de `.sbz-hero, .sbz-logos, .sbz-cards, .sbz-stats, .sbz-alert` ou da lista SKIP, que inclui `.sbz-nofx`.
 
-- **Todo bloco novo leva `sbz-nofx` na tag raiz** (`<section class="sbz-xx sbz-nofx">`). Sem isso o texto anima duas vezes (a do bloco e a do script global) e a página fica "esquisita".
+- **Todo bloco novo leva `sbz-nofx` na tag raiz, e TODOS os seus elementos precisam ter animação própria** (`sbz-rise`/`sbz-pop`/`sbz-fade`); com a classe, o script global não anima nada ali dentro (`<section class="sbz-xx sbz-nofx">`). Sem isso o texto anima duas vezes (a do bloco e a do script global) e a página fica "esquisita".
 - **Nunca nomeie uma classe `sbz-fx`**: o CSS global dá `.sbz-fx:hover{transform:translateY(-6px);box-shadow:…}` e aparece uma "fita cinza" no hover (aconteceu no bloco 4; renomeado para `sbz-pf`).
 - **Nunca use `clip-path` para revelar**: elemento recortado fica invisível para o `IntersectionObserver` e a rede de segurança de 4 s não restaura (os cards sumiram). Use `opacity` + `transform`.
 
@@ -168,3 +168,6 @@ Ver `nuvemshop/06-duvida.html`. Um painel `position:sticky` fica parado na tela 
 ## 10. Arquivos de referência (`nuvemshop/`)
 
 `00-css-completo.css` (CSS de fundo de cada seção, por ID) e `01`…`10` (blocos HTML). Os IDs `#rd-section-…` / `#rd-box-…` mudam a cada página.
+
+### Por que o script global atrapalha (visto na LP Nuvemshop)
+O script global revela cada `h/p/img` por conta própria (`sbz-pre` → `sbz-rv`) e, ~1,1 s depois, aplica `.sbz-ready{transition:transform .3s,box-shadow .3s,filter .3s !important;transition-delay:0s !important}`. Isso **remove a transição de opacity e o atraso** da animação do nosso bloco: o texto/imagem "já está na tela" ou aparece de uma vez, sem fade. Solução: `sbz-nofx` na raiz + animação própria por item (`.is-vis`). Também: o gatilho dos itens usa `rootMargin -24%` (só anima quando já está bem dentro da tela).
